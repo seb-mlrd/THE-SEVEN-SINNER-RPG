@@ -1,0 +1,130 @@
+// Affichage placeholder d'une unité : rectangle, nom, PV, mana, statuts.
+import Phaser from "phaser";
+import type { Character } from "../../core/Character";
+import type { HeroData, MonsterData } from "../../core/types";
+import { t } from "../../core/i18n";
+import type { AnimState } from "../sprites";
+import { BOSS_COLOR, COLORS, FONT, MONSTER_COLOR, ROLE_COLORS, fitOneLine } from "../ui";
+import { UnitSprite } from "./UnitSprite";
+
+export type Highlight = "none" | "active" | "target" | "affected";
+
+/** Ligne du sol : les pieds de toutes les unités s'y posent. */
+export const FEET_Y = 238;
+export const UNIT_SPACING = 62;
+const CENTER_X = 320;
+/** Écart entre le centre de l'écran et la position 1 de chaque camp. */
+const FRONT_GAP = 50;
+const NAME_MAX_WIDTH = UNIT_SPACING - 4;
+
+export function unitX(side: Character["side"], index: number): number {
+  // Symétrie : héros à gauche, ennemis à droite, la position 1 de chaque camp au plus près du centre.
+  const offset = FRONT_GAP + index * UNIT_SPACING;
+  return side === "hero" ? CENTER_X - offset : CENTER_X + offset;
+}
+
+export class UnitView extends Phaser.GameObjects.Container {
+  readonly unit: Character;
+  private readonly shape: Phaser.GameObjects.Rectangle;
+  private readonly frame: Phaser.GameObjects.Rectangle;
+  private readonly hpFill: Phaser.GameObjects.Rectangle;
+  private readonly manaFill: Phaser.GameObjects.Rectangle;
+  private readonly hpText: Phaser.GameObjects.Text;
+  private readonly statusText: Phaser.GameObjects.Text;
+  private readonly boxW: number;
+  private readonly boxH: number;
+  /** Sprite animé si le manifeste en fournit un pour cette unité ; sinon on garde le rectangle placeholder. */
+  private readonly anim: UnitSprite | null;
+  private readonly shadow: Phaser.GameObjects.Ellipse;
+
+  constructor(scene: Phaser.Scene, unit: Character, displayName: string, index: number, onClick: (v: UnitView) => void, onHover: (v: UnitView | null) => void) {
+    const boss = unit.side === "enemy" && (unit.data as MonsterData).tier === "boss";
+    const boxH = boss ? 84 : 60;
+    super(scene, unitX(unit.side, index), FEET_Y - boxH / 2);
+    this.unit = unit;
+    this.boxW = boss ? 56 : 44;
+    this.boxH = boxH;
+    const color = unit.side === "hero" ? ROLE_COLORS[(unit.data as HeroData).role] : boss ? BOSS_COLOR : MONSTER_COLOR;
+
+    this.frame = scene.add.rectangle(0, 0, this.boxW + 6, this.boxH + 6).setStrokeStyle(1, COLORS.highlight).setVisible(false);
+    this.shape = scene.add.rectangle(0, 0, this.boxW, this.boxH, color).setStrokeStyle(1, 0x000000);
+    this.shadow = scene.add.ellipse(0, this.boxH / 2 - 1, this.boxW + 16, 10, 0x000000, 0.4);
+    const name = scene.add.text(0, -this.boxH / 2 - 8, displayName, { fontFamily: FONT, fontSize: "8px", color: COLORS.text, stroke: "#000000", strokeThickness: 2 }).setOrigin(0.5, 0.5);
+    fitOneLine(name, displayName, NAME_MAX_WIDTH);
+    const top = this.boxH / 2 + 4;
+    const hpBack = scene.add.rectangle(-this.boxW / 2, top, this.boxW, 4, COLORS.barBack).setOrigin(0);
+    this.hpFill = scene.add.rectangle(-this.boxW / 2, top, this.boxW, 4, COLORS.hpBar).setOrigin(0);
+    const manaBack = scene.add.rectangle(-this.boxW / 2, top + 6, this.boxW, 3, COLORS.barBack).setOrigin(0);
+    this.manaFill = scene.add.rectangle(-this.boxW / 2, top + 6, this.boxW, 3, COLORS.manaBar).setOrigin(0);
+    this.hpText = scene.add.text(0, top + 12, "", { fontFamily: FONT, fontSize: "8px", color: COLORS.text, stroke: "#000000", strokeThickness: 2 }).setOrigin(0.5, 0);
+    this.statusText = scene.add.text(0, top + 22, "", { fontFamily: FONT, fontSize: "8px", color: COLORS.gold, align: "center", wordWrap: { width: 60 }, stroke: "#000000", strokeThickness: 2 }).setOrigin(0.5, 0);
+    this.add([this.shadow, this.frame, this.shape, name, hpBack, this.hpFill, manaBack, this.manaFill, this.hpText, this.statusText]);
+
+    this.anim = UnitSprite.create(scene, unit.data.id, unit.side === "enemy");
+    if (this.anim) {
+      // Le rectangle reste comme zone cliquable invisible ; les pieds du sprite se posent sur son bord bas.
+      this.shape.setFillStyle(color, 0).setStrokeStyle();
+      this.anim.sprite.setPosition(0, this.boxH / 2);
+      this.addAt(this.anim.sprite, 2);
+    }
+
+    this.shape.setInteractive({ useHandCursor: true });
+    this.shape.on("pointerdown", () => onClick(this));
+    this.shape.on("pointerover", () => onHover(this));
+    this.shape.on("pointerout", () => onHover(null));
+    scene.add.existing(this);
+  }
+
+  refresh(): void {
+    const u = this.unit;
+    const maxHp = u.getStat("maxHp"), maxMana = u.getStat("maxMana");
+    this.hpFill.width = this.boxW * Math.max(0, u.combat.hp) / Math.max(1, maxHp);
+    this.manaFill.width = maxMana > 0 ? (this.boxW * u.combat.mana) / maxMana : 0;
+    this.hpText.setText(`${Math.max(0, u.combat.hp)}/${maxHp}`);
+    this.statusText.setText(
+      u.combat.statuses
+        .map((s) => `${t(`status.short.${s.dataId}`)}${s.stacks > 1 ? `×${s.stacks}` : ""}:${s.turnsLeft}`)
+        .join(" "),
+    );
+  }
+
+  setHighlight(h: Highlight): void {
+    this.frame.setVisible(h !== "none");
+    const color = h === "active" ? COLORS.highlight : h === "target" ? COLORS.target : 0xa33a32;
+    this.frame.setStrokeStyle(h === "active" ? 2 : 1, color);
+  }
+
+  moveToIndex(index: number, delay = 0): void {
+    this.scene.tweens.add({ targets: this, x: unitX(this.unit.side, index), duration: 250, delay, ease: "Quad.easeOut" });
+  }
+
+  shake(): void {
+    const x = this.x;
+    this.scene.tweens.add({ targets: this, x: x + 3, duration: 40, yoyo: true, repeat: 2, onComplete: () => { this.x = x; } });
+  }
+
+  floatText(value: string, color: string): void {
+    const label = this.scene.add.text(this.x, this.y - this.boxH / 2, value, { fontFamily: FONT, fontSize: "12px", color, stroke: "#000000", strokeThickness: 2 }).setOrigin(0.5);
+    this.scene.tweens.add({ targets: label, y: label.y - 22, alpha: 0, duration: 900, ease: "Quad.easeOut", onComplete: () => label.destroy() });
+  }
+
+  playAnim(state: AnimState): void {
+    this.anim?.play(state);
+  }
+
+  /** Joue la mort puis efface l'unité ; renvoie la durée de l'animation de mort (0 sans sprite). */
+  fadeOut(): number {
+    this.shape.disableInteractive();
+    let delay = 200;
+    let deathMs = 0;
+    if (this.anim) {
+      // On cache barres et textes, on laisse l'animation de mort se jouer, puis le corps s'efface.
+      for (const child of this.list) if (child !== this.anim.sprite && child !== this.shadow) (child as Phaser.GameObjects.Components.Visible & Phaser.GameObjects.GameObject).setVisible(false);
+      this.anim.play("death");
+      deathMs = this.anim.deathDuration();
+      delay = deathMs + 400;
+    }
+    this.scene.tweens.add({ targets: this, alpha: 0, duration: 500, delay, onComplete: () => this.setVisible(false) });
+    return deathMs;
+  }
+}
