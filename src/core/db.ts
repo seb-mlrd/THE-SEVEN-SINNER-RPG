@@ -1,0 +1,121 @@
+// Charge, indexe et valide le contenu JSON.
+import type { Effect, HeroData, ItemData, MonsterData, RulesData, SinData, SkillData, StatusEffectData } from "./types";
+import itemsJson from "../data/items.json";
+import statusesJson from "../data/statuses.json";
+import skillsJson from "../data/skills.json";
+import heroesJson from "../data/heroes.json";
+import monstersJson from "../data/monsters.json";
+import sinsJson from "../data/sins.json";
+import rulesJson from "../data/rules.json";
+
+export interface RawData {
+  items: ItemData[];
+  statuses: StatusEffectData[];
+  skills: SkillData[];
+  heroes: HeroData[];
+  monsters: MonsterData[];
+  sins: SinData[];
+  rules: RulesData;
+}
+
+export class Db {
+  readonly items: ReadonlyMap<string, ItemData>;
+  readonly statuses: ReadonlyMap<string, StatusEffectData>;
+  readonly skills: ReadonlyMap<string, SkillData>;
+  readonly heroes: ReadonlyMap<string, HeroData>;
+  readonly monsters: ReadonlyMap<string, MonsterData>;
+  readonly sins: readonly SinData[];
+  readonly rules: RulesData;
+
+  constructor(raw: RawData) {
+    const errors = validateData(raw);
+    if (errors.length > 0) throw new Error(`Données invalides :\n- ${errors.join("\n- ")}`);
+    this.items = indexById(raw.items);
+    this.statuses = indexById(raw.statuses);
+    this.skills = indexById(raw.skills);
+    this.heroes = indexById(raw.heroes);
+    this.monsters = indexById(raw.monsters);
+    this.sins = raw.sins;
+    this.rules = raw.rules;
+  }
+
+  item(id: string): ItemData { return get(this.items, id, "objet"); }
+  status(id: string): StatusEffectData { return get(this.statuses, id, "statut"); }
+  skill(id: string): SkillData { return get(this.skills, id, "compétence"); }
+  hero(id: string): HeroData { return get(this.heroes, id, "héros"); }
+  monster(id: string): MonsterData { return get(this.monsters, id, "monstre"); }
+}
+
+function indexById<T extends { id: string }>(list: T[]): Map<string, T> {
+  return new Map(list.map((e) => [e.id, e]));
+}
+
+function get<T>(map: ReadonlyMap<string, T>, id: string, label: string): T {
+  const v = map.get(id);
+  if (!v) throw new Error(`${label} inconnu : "${id}"`);
+  return v;
+}
+
+/** Validation minimale : ids en double, références vers des ids inexistants, valeurs hors bornes. */
+export function validateData(raw: RawData): string[] {
+  const errors: string[] = [];
+  const collections: [string, { id: string }[]][] = [
+    ["items", raw.items], ["statuses", raw.statuses], ["skills", raw.skills],
+    ["heroes", raw.heroes], ["monsters", raw.monsters], ["sins", raw.sins],
+  ];
+  for (const [name, list] of collections) {
+    const seen = new Set<string>();
+    for (const e of list) {
+      if (seen.has(e.id)) errors.push(`${name} : id en double "${e.id}"`);
+      seen.add(e.id);
+    }
+  }
+
+  const ids = (list: { id: string }[]) => new Set(list.map((e) => e.id));
+  const itemIds = ids(raw.items), statusIds = ids(raw.statuses), skillIds = ids(raw.skills);
+  const heroIds = ids(raw.heroes), monsterIds = ids(raw.monsters);
+
+  const checkEffects = (where: string, effects: Effect[] | undefined) => {
+    for (const e of effects ?? []) {
+      if (e.type === "applyStatus" && !statusIds.has(e.statusId)) errors.push(`${where} : statut inconnu "${e.statusId}"`);
+    }
+  };
+  const checkRef = (where: string, set: Set<string>, id: string, label: string) => {
+    if (!set.has(id)) errors.push(`${where} : ${label} inconnu "${id}"`);
+  };
+
+  for (const item of raw.items) {
+    if (item.maxStack < 1) errors.push(`objet ${item.id} : maxStack doit être ≥ 1`);
+    if (item.slot && item.maxStack !== 1) errors.push(`objet ${item.id} : un équipement doit avoir maxStack = 1`);
+    checkEffects(`objet ${item.id}`, item.onUse);
+  }
+  for (const skill of raw.skills) checkEffects(`compétence ${skill.id}`, skill.effects);
+  for (const hero of raw.heroes) for (const s of hero.skills) checkRef(`héros ${hero.id}`, skillIds, s, "compétence");
+  for (const m of raw.monsters) {
+    for (const s of m.skills) checkRef(`monstre ${m.id}`, skillIds, s, "compétence");
+    for (const l of m.loot ?? []) checkRef(`monstre ${m.id}`, itemIds, l.itemId, "objet");
+    checkEffects(`monstre ${m.id}`, m.onTurnStart);
+    if (m.sin && !raw.sins.some((sin) => sin.id === m.sin)) errors.push(`monstre ${m.id} : péché inconnu "${m.sin}"`);
+    if (m.positions.length === 0 || m.positions.some((p) => p < 1 || p > 4)) errors.push(`monstre ${m.id} : positions invalides`);
+  }
+  for (const sin of raw.sins) if (sin.bossId) checkRef(`péché ${sin.id}`, monsterIds, sin.bossId, "boss");
+  for (const h of raw.rules.start.heroes) checkRef("rules.start", heroIds, h, "héros");
+  for (const s of [...raw.rules.start.hallChest, ...raw.rules.start.runInventory]) checkRef("rules.start", itemIds, s.itemId, "objet");
+  return errors;
+}
+
+export const defaultRawData: RawData = {
+  items: itemsJson as unknown as ItemData[],
+  statuses: statusesJson as unknown as StatusEffectData[],
+  skills: skillsJson as unknown as SkillData[],
+  heroes: heroesJson as unknown as HeroData[],
+  monsters: monstersJson as unknown as MonsterData[],
+  sins: sinsJson as unknown as SinData[],
+  rules: rulesJson as unknown as RulesData,
+};
+
+let cached: Db | null = null;
+/** Base de données du jeu, construite (et validée) une seule fois. */
+export function getDb(): Db {
+  return (cached ??= new Db(defaultRawData));
+}

@@ -1,0 +1,88 @@
+[
+  { "id": "frappe_bouclier", "name": "Frappe au bouclier", "description": "Le bord du bouclier, porté droit à la gorge.", "icon": "skill_frappe_bouclier", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.0 }] },
+  { "id": "coup_assommant", "name": "Coup assommant", "description": "Un coup sourd au casque qui peut laisser l'ennemi hébété.", "icon": "skill_coup_assommant", "manaCost": 5,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 },
+      { "type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.6 }
+    ] },
+  { "id": "provocation", "name": "Provocation", "description": "Le Gardien frappe son bouclier et attire tous les coups sur lui.", "icon": "skill_provocation", "manaCost": 4,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "self", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "applyStatus", "statusId": "provocation", "turns": 2 }] },
+
+  { "id": "taillade", "name": "Taillade", "description": "Une entaille rapide, sans fioritures.", "icon": "skill_taillade", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.0 }] },
+  { "id": "entaille", "name": "Entaille profonde", "description": "Une lame qui s'enfonce et laisse la plaie ouverte.", "icon": "skill_entaille", "manaCost": 5,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2, 3], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6 },
+      { "type": "applyStatus", "statusId": "saignement", "turns": 3, "scaling": "ad", "ratio": 0.3 }
+    ] },
+  { "id": "fureur", "name": "Fureur", "description": "La Lame se laisse emporter : son attaque grimpe pour quelques tours.", "icon": "skill_fureur", "manaCost": 6,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "self", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "applyStatus", "statusId": "rage", "turns": 3 }] },
+  { "id": "couteau_lance", "name": "Couteau lancé", "description": "Un couteau lancé depuis l'arrière-garde.", "icon": "skill_couteau_lance", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [2, 3, 4], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 }] },
+
+  { "id": "chatiment", "name": "Châtiment", "description": "Une lumière froide qui brûle les impurs.", "icon": "skill_chatiment", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.7 }] },
+  { "id": "priere_soin", "name": "Prière de soin", "description": "Une prière murmurée referme les plaies d'un allié.", "icon": "skill_priere_soin", "manaCost": 5,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "heal", "scaling": "ap", "ratio": 1.2 }] },
+  { "id": "purification", "name": "Purification", "description": "Chasse poisons, saignements et étourdissements, et soigne un peu.", "icon": "skill_purification", "manaCost": 4,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "cleanse" }, { "type": "heal", "scaling": "ap", "ratio": 0.4 }] },
+  { "id": "benediction", "name": "Bénédiction", "description": "Toute l'équipe régénère ses forces pendant quelques tours.", "icon": "skill_benediction", "manaCost": 9,
+    "usableFrom": [3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": true },
+    "effects": [{ "type": "applyStatus", "statusId": "regeneration", "turns": 3, "scaling": "ap", "ratio": 0.25 }] },
+
+  { "id": "trait_ombre", "name": "Trait d'ombre", "description": "Un trait d'ombre qui atteint n'importe quelle rangée.", "icon": "skill_trait_ombre", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.8 }] },
+  { "id": "nuee_toxique", "name": "Nuée toxique", "description": "Un nuage vénéneux qui ronge les rangs arrière.", "icon": "skill_nuee_toxique", "manaCost": 8,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [2, 3, 4], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.35 },
+      { "type": "applyStatus", "statusId": "poison", "turns": 3, "scaling": "ap", "ratio": 0.25 }
+    ] },
+  { "id": "eclat_arcanique", "name": "Éclat arcanique", "description": "Une déflagration qui frappe les deux premiers ennemis.", "icon": "skill_eclat_arcanique", "manaCost": 7,
+    "usableFrom": [2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": true },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.6 }] },
+
+  { "id": "coup_de_bourse", "name": "Coup de bourse", "description": "Une bourse lestée de pièces, abattue sans retenue.", "icon": "skill_coup_de_bourse", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.0 }] },
+  { "id": "coup_bas", "name": "Coup bas", "description": "Un coup sournois qui fait souvent saigner.", "icon": "skill_coup_bas", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2, 3], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 },
+      { "type": "applyStatus", "statusId": "saignement", "turns": 2, "chance": 0.5, "scaling": "ad", "ratio": 0.3 }
+    ] },
+  { "id": "morsure_du_coffre", "name": "Morsure du coffre", "description": "Le couvercle s'ouvre sur des crocs.", "icon": "skill_morsure_du_coffre", "manaCost": 0,
+    "usableFrom": [1], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.2 }] },
+  { "id": "couvercle_brutal", "name": "Couvercle brutal", "description": "Le coffre se referme d'un coup et peut étourdir.", "icon": "skill_couvercle_brutal", "manaCost": 0,
+    "usableFrom": [1], "targets": { "side": "enemy", "positions": [1], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.8 },
+      { "type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.3 }
+    ] },
+  { "id": "carreau", "name": "Carreau d'arbalète", "description": "Un carreau d'arbalète tiré depuis l'arrière.", "icon": "skill_carreau", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.9 }] },
+  { "id": "coup_de_crosse", "name": "Coup de crosse", "description": "Un coup de crosse maladroit, faute de recul.", "icon": "skill_coup_de_crosse", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5 }] },
+
+  { "id": "coup_sceptre", "name": "Coup de sceptre", "description": "Le sceptre du Thésaurier, lourd de rapines.", "icon": "skill_coup_sceptre", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.1 }] },
+  { "id": "pluie_or", "name": "Pluie d'or fondu", "description": "De l'or fondu se déverse sur toute l'équipe.", "icon": "skill_pluie_or", "manaCost": 10,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": true },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5 }] }
+]

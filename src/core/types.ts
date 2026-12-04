@@ -1,0 +1,185 @@
+// core/types.ts
+
+// ─── Identifiants ────────────────────────────────────────────────
+// De simples alias pour la lisibilité : on sait ce que l'id référence.
+export type ItemId = string;
+export type StatusId = string;
+export type SkillId = string;
+
+export type DamageType = "physical" | "magic";
+
+// ─── Stats ───────────────────────────────────────────────────────
+export interface Stats {
+  maxHp: number;
+  maxMana: number;
+  ad: number;         // Attack Damage
+  ap: number;         // Ability Power
+  defense: number;    // réduit les dégâts physiques
+  magicRes: number;   // réduit les dégâts magiques
+  speed: number;
+  // après le MVP :
+  // critChance: number; critDamage: number;
+  // accuracy: number; dodge: number;
+}
+
+export type StatKey = keyof Stats;
+
+/** Ordre d'application : base + tous les "flat", puis × (1 + somme des "percent" / 100). */
+export interface StatModifier {
+  stat: StatKey;
+  type: "flat" | "percent";
+  value: number;      // percent : 20 = +20 %
+}
+
+// ─── Équipement ──────────────────────────────────────────────────
+/** Type d'objet équipable (ce qui est écrit dans items.json). */
+export type EquipSlot = "helmet" | "chest" | "arm" | "legs" | "weapon" | "shield";
+
+/** Emplacement réel sur le personnage : deux emplacements pour les bras. */
+export type EquipmentSlotKey = "helmet" | "chest" | "arm1" | "arm2" | "legs" | "weapon" | "shield";
+
+export type Equipment = Record<EquipmentSlotKey, ItemId | null>;
+
+// ─── Effets (partagés par les objets, les compétences et les boss) ─
+export type Effect =
+  | { type: "damage"; damageType: DamageType; scaling: StatKey; ratio: number } // ex. 120 % de l'AD
+  | { type: "heal"; scaling?: StatKey; ratio?: number; flat?: number }
+  | { type: "restoreMana"; flat: number }
+  // power du statut = flat + stat(scaling) × ratio du lanceur, calculée à la pose ; chance : 0 à 1
+  | { type: "applyStatus"; statusId: StatusId; turns: number; chance?: number; scaling?: StatKey; ratio?: number; flat?: number }
+  | { type: "cleanse" }                                                          // retire les statuts néfastes
+  | { type: "stealItem" };                                                       // vole 1 objet de l'inventaire de run, rendu à la mort du voleur
+
+// ─── Objets ──────────────────────────────────────────────────────
+export interface ItemData {
+  id: ItemId;
+  name: string;
+  icon: string;
+  slot?: EquipSlot;          // absent = objet d'inventaire (potion, torche...)
+  maxStack: number;          // 1 pour un équipement, 3 pour une potion, par exemple
+  modifiers: StatModifier[]; // bonus quand l'objet est équipé
+  onUse?: Effect[];          // pour les consommables : ce que fait l'objet quand on l'utilise
+  lootWeight?: number;       // poids dans les coffres ; absent ou 0 = jamais tiré
+}
+
+/** Une pile d'objets (case d'inventaire, coffre, objets volés). */
+export interface ItemStack {
+  itemId: ItemId;
+  qty: number;
+}
+
+// ─── Effets de statut ────────────────────────────────────────────
+export type StatusKind = "dot" | "hot" | "modifier" | "stun" | "taunt"; // taunt : les ennemis doivent cibler ce personnage
+
+export interface StatusEffectData {   // la définition, dans statuses.json
+  id: StatusId;              // "poison", "saignement", "rage"...
+  name: string;
+  kind: StatusKind;
+  damageType?: DamageType;   // pour "dot"
+  modifiers?: StatModifier[];// pour "modifier"
+  stackable: boolean;
+  maxStacks?: number;
+  harmful: boolean;          // true = retiré par "cleanse"
+}
+
+export interface StatusEffect {       // l'instance, posée sur un personnage
+  dataId: StatusId;          // renvoie à StatusEffectData
+  turnsLeft: number;
+  stacks: number;
+  power: number;             // valeur calculée au moment où l'effet est posé (ex. 30 % de l'AP du lanceur)
+  sourceId: string;          // qui l'a lancé
+}
+
+// ─── Compétences ─────────────────────────────────────────────────
+export type Position = 1 | 2 | 3 | 4;   // 1 = devant, 4 = derrière
+
+export interface SkillData {
+  id: SkillId;
+  name: string;
+  description: string;       // texte d'ambiance affiché dans l'infobulle
+  icon: string;
+  manaCost: number;
+  usableFrom: Position[];    // depuis quelles positions le lanceur peut l'utiliser
+  targets: {
+    side: "enemy" | "ally" | "self";
+    positions: Position[];   // positions ciblables
+    aoe: boolean;            // true = touche toutes les positions listées
+  };
+  effects: Effect[];
+}
+
+// ─── Personnages et monstres ─────────────────────────────────────
+export type Role = "tank" | "dps" | "healer" | "mage";
+
+export interface HeroData {    // la classe de héros, dans heroes.json
+  id: string;
+  name: string;
+  role: Role;
+  sprite: string;
+  baseStats: Stats;
+  skills: SkillId[];
+}
+
+export interface MonsterData { // dans monsters.json
+  id: string;
+  name: string;
+  sprite: string;
+  baseStats: Stats;
+  skills: SkillId[];
+  loot?: { itemId: ItemId; chance: number }[];
+  tier: "normal" | "boss";
+  sin?: string;              // péché dont il porte le thème ; ses donjons ne tirent que ses monstres
+  positions: Position[];     // positions où il se bat : placement dans les rencontres
+  threatCost: number;        // coût dans le budget de menace d'un combat
+  gold?: { min: number; max: number };
+  onTurnStart?: Effect[];    // effets appliqués au début de chacun de ses tours (mécaniques de boss)
+}
+
+// État de combat, séparé des stats
+export interface CombatState {
+  hp: number;
+  mana: number;
+  statuses: StatusEffect[];
+  stolenItems: ItemStack[];  // objets volés pendant le combat, rendus à sa mort
+}
+
+// ─── Péchés ──────────────────────────────────────────────────────
+export interface SinData {     // dans sins.json, dans l'ordre des donjons boss
+  id: string;
+  name: string;
+  color: string;             // couleur dominante, ex. "#c9a227"
+  bossId?: string;           // absent = boss pas encore conçu
+}
+
+// ─── Donjon ──────────────────────────────────────────────────────
+export type RoomType = "monsters" | "loot" | "heal" | "companion" | "elite" | "boss";
+
+/** Réglages chiffrés du jeu, dans rules.json. */
+export interface RulesData {
+  manaRegenPerTurn: number;
+  dungeonsPerSin: number;
+  map: {
+    floors: number;
+    roomsPerFloor: { min: number; max: number };
+    extraEdgeChance: number;  // chance qu'une salle reliée à 1 salle le soit à une 2e
+    roomWeights: Record<"monsters" | "loot" | "heal" | "companion", number>;
+  };
+  threat: {
+    base: number;
+    perDungeon: number;
+    perFloor: number;
+    eliteMultiplier: number;
+    maxEnemies: number;
+  };
+  healRoomPercent: number;
+  loot: {
+    gold: { min: number; max: number };
+    itemCount: { min: number; max: number };
+  };
+  start: {
+    heroes: string[];
+    hallChest: ItemStack[];
+    runInventory: ItemStack[];
+    gold: number;
+  };
+}

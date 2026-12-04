@@ -1,0 +1,14 @@
+[
+  { "id": "gardien", "name": "Gardien", "role": "tank", "sprite": "hero_gardien",
+    "baseStats": { "maxHp": 60, "maxMana": 20, "ad": 9, "ap": 2, "defense": 25, "magicRes": 15, "speed": 3 },
+    "skills": ["frappe_bouclier", "coup_assommant", "provocation"] },
+  { "id": "lame", "name": "Lame", "role": "dps", "sprite": "hero_lame",
+    "baseStats": { "maxHp": 42, "maxMana": 20, "ad": 14, "ap": 2, "defense": 10, "magicRes": 8, "speed": 6 },
+    "skills": ["taillade", "entaille", "fureur", "couteau_lance"] },
+  { "id": "pretresse", "name": "Prêtresse", "role": "healer", "sprite": "hero_pretresse",
+    "baseStats": { "maxHp": 34, "maxMana": 40, "ad": 4, "ap": 14, "defense": 6, "magicRes": 18, "speed": 4 },
+    "skills": ["chatiment", "priere_soin", "purification", "benediction"] },
+  { "id": "arcaniste", "name": "Arcaniste", "role": "mage", "sprite": "hero_arcaniste",
+    "baseStats": { "maxHp": 30, "maxMana": 45, "ad": 3, "ap": 16, "defense": 5, "magicRes": 12, "speed": 5 },
+    "skills": ["trait_ombre", "nuee_toxique", "eclat_arcanique"] }
+]

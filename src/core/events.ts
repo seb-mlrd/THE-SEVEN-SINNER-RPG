@@ -1,0 +1,58 @@
+// EventBus typé : seul canal de communication core → scènes.
+import type { DamageType, ItemId, ItemStack, SkillId, StatusId } from "./types";
+
+export type ActionKind = "skill" | "item" | "swap" | "pass";
+
+/** Carte des événements : nom → contenu. Les unités sont désignées par leur uid. */
+export interface GameEvents {
+  combat_started: { heroIds: string[]; enemyIds: string[] };
+  round_started: { round: number; order: string[] };
+  turn_started: { unitId: string };
+  turn_skipped: { unitId: string; reason: "stun" };
+  action_used: { unitId: string; kind: ActionKind; skillId?: SkillId; itemId?: ItemId; targetIds: string[] };
+  damage: { sourceId: string; targetId: string; amount: number; damageType: DamageType; statusId?: StatusId };
+  heal: { sourceId: string; targetId: string; amount: number; statusId?: StatusId };
+  mana_changed: { unitId: string; mana: number };
+  status_applied: { sourceId: string; targetId: string; statusId: StatusId; stacks: number; turnsLeft: number };
+  status_resisted: { targetId: string; statusId: StatusId };
+  status_removed: { targetId: string; statusId: StatusId };
+  unit_died: { unitId: string };
+  positions_changed: { heroIds: string[]; enemyIds: string[] };
+  item_stolen: { thiefId: string; itemId: ItemId };
+  items_returned: { thiefId: string; items: ItemStack[] };
+  inventory_changed: Record<string, never>;
+  combat_ended: { victory: boolean };
+}
+
+export type EventName = keyof GameEvents;
+export type Handler<K extends EventName> = (payload: GameEvents[K]) => void;
+
+export class EventBus {
+  private handlers: { [K in EventName]?: Handler<K>[] } = {};
+
+  on<K extends EventName>(type: K, handler: Handler<K>): void {
+    const list = (this.handlers[type] ??= []) as Handler<K>[];
+    list.push(handler);
+  }
+
+  off<K extends EventName>(type: K, handler: Handler<K>): void {
+    const list = this.handlers[type] as Handler<K>[] | undefined;
+    if (!list) return;
+    const i = list.indexOf(handler);
+    if (i >= 0) list.splice(i, 1);
+  }
+
+  emit<K extends EventName>(type: K, payload: GameEvents[K]): void {
+    const list = this.handlers[type] as Handler<K>[] | undefined;
+    if (!list) return;
+    for (const h of [...list]) h(payload);
+  }
+
+  /** Retire tous les abonnements (à appeler quand une scène se ferme). */
+  clear(): void {
+    this.handlers = {};
+  }
+}
+
+/** Bus partagé par le jeu. Les tests créent leur propre EventBus. */
+export const gameEvents = new EventBus();

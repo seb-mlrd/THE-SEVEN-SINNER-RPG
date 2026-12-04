@@ -1,0 +1,30 @@
+{
+  "manaRegenPerTurn": 2,
+  "dungeonsPerSin": 5,
+  "map": {
+    "floors": 10,
+    "roomsPerFloor": { "min": 2, "max": 3 },
+    "extraEdgeChance": 0.35,
+    "roomWeights": { "monsters": 50, "loot": 20, "heal": 15, "companion": 15 }
+  },
+  "threat": { "base": 3, "perDungeon": 0.75, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4 },
+  "healRoomPercent": 40,
+  "loot": {
+    "gold": { "min": 10, "max": 25 },
+    "itemCount": { "min": 1, "max": 2 }
+  },
+  "start": {
+    "heroes": ["gardien", "lame", "pretresse"],
+    "hallChest": [
+      { "itemId": "casque_fer", "qty": 1 },
+      { "itemId": "epee_rouillee", "qty": 1 },
+      { "itemId": "bracelet_runique", "qty": 1 },
+      { "itemId": "potion_soin", "qty": 2 }
+    ],
+    "runInventory": [
+      { "itemId": "potion_soin", "qty": 3 },
+      { "itemId": "elixir_mana", "qty": 1 }
+    ],
+    "gold": 0
+  }
+}
