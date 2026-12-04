@@ -15,6 +15,7 @@ import { skillTooltipText } from "./combat/SkillTooltip";
 import { TurnOrderBar } from "./combat/TurnOrderBar";
 import { FEET_Y, UnitView, type Highlight } from "./combat/UnitView";
 import { itemTooltipText } from "./ItemTooltip";
+import { combatTrack, playJingle, playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, H, W, panel, text } from "./ui";
@@ -67,6 +68,7 @@ export class CombatScene extends Phaser.Scene {
     this.hoverSkillId = null;
     this.moveDelay = 0;
 
+    playMusic(this, combatTrack(data.enemyIds));
     const setup = combatSetup(db, state, data.nodeId, data.enemyIds);
     this.heroes = setup.heroes;
     this.bus = new EventBus();
@@ -271,6 +273,7 @@ export class CombatScene extends Phaser.Scene {
   private nextStep(): void {
     if (this.cm.phase === "END") {
       this.hint.setText(t(this.cm.result === "victory" ? "combat.victory" : "combat.defeat"));
+      playJingle(this, this.cm.result === "victory" ? "victory" : "defeat");
       this.time.delayedCall(1400, () => this.finish());
       return;
     }

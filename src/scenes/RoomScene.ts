@@ -5,6 +5,7 @@ import { collectGold, collectItem, healParty, recruitHero, replaceRunSlot, type 
 import { completeRoom, finishDungeon, type RoomContent } from "../core/run";
 import type { ItemStack } from "../core/types";
 import { itemTooltipText } from "./ItemTooltip";
+import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, panel, text } from "./ui";
@@ -34,6 +35,7 @@ export class RoomScene extends Phaser.Scene {
     this.lines = [];
     this.dynamic = [];
     this.tooltip = new Tooltip(this);
+    playMusic(this, "dungeon");
     panel(this, 60, 30, W - 120, 300);
     const c = data.content;
     text(this, W / 2, 44, t(`roomScene.title.${c.kind}`), { size: 14, origin: 0.5, originY: 0, color: COLORS.gold });

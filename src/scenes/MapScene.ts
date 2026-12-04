@@ -6,6 +6,7 @@ import { sinForDungeon } from "../core/dungeon/encounters";
 import { t } from "../core/i18n";
 import { accessibleNodes, roomContent, runMap } from "../core/run";
 import { itemTooltipText } from "./ItemTooltip";
+import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, H, ROOM_COLORS, bar, panel, text } from "./ui";
@@ -28,6 +29,7 @@ export class MapScene extends Phaser.Scene {
     const run = state.run;
     if (!run) { this.scene.start("HallScene"); return; }
     session.save(); // sauvegarde automatique entre les salles
+    playMusic(this, "dungeon");
 
     const map = runMap(db, run);
     const accessible = new Set(accessibleNodes(db, run).map((n) => n.id));

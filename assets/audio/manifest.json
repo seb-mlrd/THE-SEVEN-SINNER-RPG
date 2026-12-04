@@ -1,0 +1,15 @@
+{
+  "tracks": {
+    "hall": "music/hall.mp3",
+    "dungeon": "music/dungeon.mp3",
+    "combat": "music/combat.mp3",
+    "boss_greed": "music/boss_greed.mp3"
+  },
+  "jingles": {
+    "victory": "music/victory.mp3",
+    "defeat": "music/defeat.mp3"
+  },
+  "bosses": {
+    "boss_avarice": "boss_greed"
+  }
+}

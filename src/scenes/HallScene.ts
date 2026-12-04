@@ -10,6 +10,7 @@ import { startRun } from "../core/run";
 import { STAT_KEYS } from "../core/stats";
 import type { ItemData } from "../core/types";
 import { itemTooltipText, type ItemComparison } from "./ItemTooltip";
+import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, H, W, panel, text } from "./ui";
@@ -34,6 +35,7 @@ export class HallScene extends Phaser.Scene {
     const { db, state } = session;
     if (state.run) { this.scene.start("MapScene", {}); return; }
     session.save(); // sauvegarde automatique au hall
+    playMusic(this, "hall");
     const selected = data.selected && state.heroes.some((h) => h.uid === data.selected) ? data.selected : state.party[0];
     this.data_ = { ...data, selected };
 

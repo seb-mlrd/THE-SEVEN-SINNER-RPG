@@ -3,6 +3,7 @@ import Phaser from "phaser";
 import { t } from "../core/i18n";
 import { session } from "./session";
 import { preloadBackgrounds } from "./backgrounds";
+import { preloadMusic, playMusic } from "./music";
 import { createSpriteAnimations, preloadSprites } from "./sprites";
 import { Button, COLORS, W, text } from "./ui";
 
@@ -14,10 +15,12 @@ export class BootScene extends Phaser.Scene {
   preload(): void {
     preloadSprites(this);
     preloadBackgrounds(this);
+    preloadMusic(this);
   }
 
   create(): void {
     createSpriteAnimations(this);
+    playMusic(this, "hall");
     text(this, W / 2, 110, t("title.name"), { size: 24, origin: 0.5, color: COLORS.gold });
     text(this, W / 2, 140, t("title.subtitle"), { size: 9, origin: 0.5, color: COLORS.dim });
     const hasSave = session.hasSave();
