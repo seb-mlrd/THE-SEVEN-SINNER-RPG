@@ -1,0 +1,200 @@
+# DESIGN.md — Document de game design
+
+Référence pour le thème, les règles et la direction artistique. En cas de doute, ce document fait foi. Les points marqués **[À confirmer]** sont des choix provisoires.
+
+---
+
+## 1. Vision
+
+Le joueur dirige une équipe de 4 héros au maximum, qui part d'un **hall** de préparation pour conquérir des donjons de plus en plus difficiles. Tous les 5 donjons, un **donjon boss** incarne l'un des **7 péchés capitaux**. Après les 7 péchés, l'équipe atteint le **manoir du boss final**.
+
+**Piliers :**
+1. **Tension tactique** : chaque combat demande de réfléchir aux positions, aux ressources et aux statuts.
+2. **Choix risqués** : la carte force à arbitrer entre danger et récompense.
+3. **Identité des péchés** : chaque boss change les règles du jeu, il n'est pas juste « un monstre avec plus de PV ».
+4. **Préparation** : ce qu'on emporte depuis le hall (équipement, 8 cases d'inventaire) compte vraiment.
+
+## 2. Ton
+
+Dark fantasy grave et oppressante. Le monde est corrompu par les péchés. Les textes sont courts, sobres, un peu solennels. Pas d'humour parodique, pas de références modernes.
+
+## 3. Structure d'une partie
+
+```
+Hall → Donjon 1 → Donjon 2 → Donjon 3 → Donjon 4 → DONJON BOSS (péché 1)
+     → Donjon 6 → ... → DONJON BOSS (péché 2) → ... → 7 péchés → MANOIR FINAL
+```
+
+- 7 × 5 = 35 donjons, puis le manoir.
+- Entre deux donjons, retour au hall (équiper, réorganiser l'inventaire, soigner).
+- Ordre des péchés : fixe pour le MVP. **[À confirmer]** ordre aléatoire par run plus tard.
+
+### Mort et méta-progression — [À confirmer]
+Choix provisoire pour le MVP : si toute l'équipe meurt, le run est perdu, l'inventaire du run est perdu et on revient au hall. L'or et les objets déjà rapportés au hall sont conservés. La progression (numéro du prochain donjon) recule au dernier boss vaincu.
+
+## 4. Carte d'un donjon (style Slay the Spire)
+
+- **10 étages** organisés en graphe orienté de bas en haut.
+- Étage 1 : 1 salle de départ. Étages 2 à 9 : 2 ou 3 salles chacun. Étage 10 : 1 salle finale (combat d'élite, ou le boss dans un donjon boss).
+- Chaque salle est reliée à 1 ou 2 salles de l'étage suivant. Les chemins peuvent se croiser mais jamais revenir en arrière. Toute salle doit être accessible et mener à la salle finale.
+- Le joueur voit toute la carte et le type de chaque salle dès l'entrée.
+
+### Types de salles
+
+| Type | Effet | Poids indicatif |
+|---|---|---|
+| Monstres | Combat contre 1 à 4 ennemis, loot à la victoire | 50 % |
+| Loot | Coffre : or et/ou objets | 20 % |
+| Soin | Soigne l'équipe (PV et mana) de X % | 15 % |
+| Compagnon | Recrute un héros si l'équipe en compte moins de 4 ; sinon, propose un bonus | 15 % |
+
+Contraintes : pas deux salles de soin consécutives sur un même chemin, au moins une salle de soin accessible avant l'étage 10.
+
+### Difficulté
+Chaque combat dispose d'un **budget de menace** qui augmente avec le numéro du donjon et l'étage. Chaque monstre a un coût. Le générateur tire des monstres jusqu'à épuiser le budget, avec 4 ennemis au maximum.
+
+## 5. Personnages
+
+### Équipe
+4 héros au maximum, placés en **positions 1 à 4** (1 = à l'avant, 4 = à l'arrière). On choisit l'ordre au hall et on peut le modifier entre deux combats.
+
+### Rôles (MVP)
+
+| Héros (provisoire) | Rôle | Position idéale | Profil |
+|---|---|---|---|
+| Gardien | Tank | 1 | PV et défense élevés, provocation |
+| Lame | DPS physique | 1–2 | AD élevée, saignement |
+| Prêtresse | Soigneur | 3–4 | AP, soins, purification |
+| Arcaniste | Mage | 3–4 | AP élevée, dégâts de zone, poison ou brûlure |
+
+### Stats
+
+| Stat | Rôle |
+|---|---|
+| maxHp / hp | Points de vie (0 = mort) |
+| maxMana / mana | Ressource dépensée par les compétences |
+| ad | Attack Damage : dégâts physiques |
+| ap | Ability Power : puissance des sorts et des soins |
+| defense | Réduit les dégâts physiques |
+| magicRes | Réduit les dégâts magiques |
+| speed | Ordre des tours |
+
+Après le MVP : critique, précision et esquive, résistances aux statuts.
+
+Ressource des sorts : la **mana**. **[À confirmer]** On pourra ajouter des temps de recharge sur certaines compétences.
+
+### Calcul des stats
+`stat finale = (base + somme des bonus fixes) × (1 + somme des pourcentages / 100)`
+Sources des modificateurs : équipement porté et statuts de type `modifier` actifs.
+
+## 6. Équipement et inventaire
+
+### Emplacements d'équipement (par héros)
+`helmet` (casque), `chest` (plastron), `arm1` et `arm2` (gantelets ou bracelets, orientés AP), `legs` (pantalon), `weapon` (arme), `shield` (bouclier).
+Un objet de type `arm` peut aller dans `arm1` ou `arm2`.
+
+### Inventaire de run
+- **8 cases** partagées par l'équipe, emportées dans le donjon.
+- Les objets peuvent s'empiler jusqu'à leur `maxStack` **par case**. Un objet peut occuper plusieurs cases. **[À confirmer]** On pourra passer à une limite globale par objet.
+- Les équipements ont `maxStack = 1`.
+- Quand l'inventaire est plein, le loot propose de jeter ou remplacer un objet.
+
+## 7. Combat
+
+- **Tour par tour**. Au début de chaque round, l'ordre des tours est calculé : `speed + 1d4`, du plus haut au plus bas, ennemis et héros mélangés.
+- Au début du tour d'une unité : application de ses statuts (dégâts et soins sur la durée), décompte de leur durée, puis vérification de l'étourdissement (une unité étourdie passe son tour).
+- Pendant son tour, une unité peut : **utiliser une compétence**, **utiliser un objet** de l'inventaire (héros seulement), **changer de position** avec un allié voisin, ou **passer**.
+- Chaque compétence précise les positions depuis lesquelles on peut l'utiliser (`usableFrom`), les positions ciblables (`targets`), si elle touche une zone (`aoe`) et son coût en mana.
+- Quand une unité meurt, les unités derrière elle avancent d'une position.
+- Fin du combat quand un camp est entièrement mort.
+
+### Formule de dégâts
+```
+brut     = stat_de_scaling × ratio
+réduction = defense (physique) ou magicRes (magique)
+dégâts   = round(brut × 100 / (100 + réduction)), minimum 1
+```
+
+### Statuts
+`dot` (dégâts sur la durée : poison, saignement, brûlure), `hot` (régénération), `modifier` (bonus ou malus de stats), `stun` (passe son tour).
+La puissance d'un statut est calculée **au moment où il est posé**. Les statuts cumulables s'additionnent jusqu'à `maxStacks` ; sinon, un nouveau statut identique remplace l'ancien et sa durée repart à zéro.
+
+### IA ennemie (MVP)
+Elle choisit au hasard parmi les compétences utilisables, en préférant les cibles à PV bas. Elle cible le héros qui a posé une provocation, s'il y en a un.
+
+## 8. Les 7 péchés — boss
+
+Chaque boss impose une **règle** qui modifie le combat. Les 4 donjons avant un boss annoncent son thème : monstres liés, statuts associés, nom et ambiance des salles.
+
+| Péché | Boss (nom provisoire) | Mécanique |
+|---|---|---|
+| Avarice | Le Thésaurier | Vole un objet de l'inventaire à chaque tour ; le tuer rend les objets volés. **Boss du MVP.** |
+| Paresse | La Torpeur | Toute l'équipe subit −30 % de vitesse ; les héros qui passent leur tour gagnent un bonus. |
+| Gourmandise | L'Insatiable | Dévore les potions et les soins (vole les soins reçus, consomme des objets) et grandit à chaque fois. |
+| Orgueil | Le Couronné | Punit le héros qui a fait le plus de dégâts au tour précédent (riposte, marque). |
+| Colère | Le Furieux | Gagne de l'AD à chaque coup reçu ; il faut le frapper fort mais rarement. |
+| Envie | Le Miroir | Copie les buffs de l'équipe et imite la dernière compétence utilisée contre lui. |
+| Luxure | La Charmeresse | Charme un héros, qui se bat pour le boss pendant 2 tours. |
+
+Le boss final et le manoir ne sont pas encore conçus (hors périmètre pour l'instant).
+
+### Monstres de l'Avarice (donjons 1 à 5)
+
+Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un péché n'a pas de monstres, ses donjons utilisent tous les monstres normaux.
+
+| Monstre | Rôle | Positions | Profil |
+|---|---|---|---|
+| Gobelin thésauriseur | Corps à corps | 1–2 | Rapide et fragile ; frappe avec sa bourse lestée, coups bas qui font saigner. Laisse plus d'or que les autres. |
+| Mimique | Corps à corps | 1 | Coffre vivant à gros PV, lent ; morsure puissante, son couvercle peut étourdir. |
+| Percepteur d'os | Distance (arbalète) | 3–4 | Squelette mineur qui prélève son dû à coups de carreaux ; coup de crosse faible s'il est poussé devant. |
+
+## 9. Hall
+
+- Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
+- Organiser l'ordre de l'équipe (positions 1 à 4).
+- Préparer l'inventaire de run (8 cases) depuis le coffre du hall.
+- Lancer le prochain donjon (affiche le numéro et le péché à venir).
+- Après le MVP : boutique, recrutement, améliorations permanentes.
+
+## 10. Direction artistique
+
+- **Pixel art dark fantasy**, palette sombre et désaturée : bruns, gris froids, rouges sang, avec des accents dorés pour le loot et une couleur dominante propre à chaque péché.
+- **Une palette unique** pour tout le jeu, choisie sur Lospec (à fixer en phase Graphismes), avec un maximum de 32 couleurs.
+- **Résolution interne 640×360**, agrandie en nombres entiers (`pixelArt: true`, `roundPixels: true`). Aucun lissage.
+- Tailles : héros et monstres en 64×64, boss en 96×96 ou 128×128, icônes d'objets et de statuts en 32×32, tuiles en 16×16.
+- Vue de combat **de côté** : héros à gauche (position 1 au centre), ennemis à droite, comme dans Darkest Dungeon.
+- Une police pixel lisible pour l'interface, une autre plus gothique réservée aux titres.
+- Couleurs de péché (indicatives) : Orgueil violet, Avarice or, Luxure rose sombre, Envie vert, Gourmandise orange, Colère rouge, Paresse bleu-gris.
+- Avant la phase Graphismes : uniquement des placeholders (rectangles de couleur selon le rôle, texte du nom, barres PV et mana).
+
+## 11. Décisions à confirmer
+
+Claude Code ajoute ici chaque choix qu'il a dû faire sans indication.
+
+- [ ] Méta-progression à la mort (voir § 3)
+- [ ] Limite de pile par case ou globale (voir § 6)
+- [ ] Temps de recharge en plus de la mana (voir § 5)
+- [ ] Ordre des péchés fixe ou aléatoire (voir § 3)
+
+Choix faits pendant le MVP (phases 0 à 8) :
+
+- [ ] **Arrondi des stats** : la stat finale est arrondie à l'entier le plus proche (§ 5).
+- [ ] **Régénération de mana** : +2 mana au début du tour de chaque unité (`rules.json`). Chaque héros a une compétence à 0 mana.
+- [ ] **Cumul d'un statut** : une nouvelle pile remet la durée au maximum et la puissance devient celle du dernier lanceur.
+- [ ] **Dégâts sur la durée** : réduits par la défense ou la résistance magique de la cible, avec la formule de dégâts habituelle.
+- [ ] **Étourdissement** : l'unité vérifie l'étourdissement *avant* le décompte, sinon un étourdissement d'un tour n'aurait aucun effet.
+- [ ] **Provocation** : nouveau type de statut `taunt` (+20 % de défense). Il s'applique aux deux camps : une compétence ennemie à cible unique doit viser un provocateur s'il est à portée. Les compétences de zone l'ignorent.
+- [ ] **IA ennemie** : elle évite les soins quand personne n'est blessé et les buffs déjà actifs. Si elle n'a aucune compétence utilisable, elle avance d'une case, sinon elle passe son tour.
+- [ ] **Salle de départ** : c'est un combat. Elle est reliée à *toutes* les salles de l'étage 2 (jusqu'à 3, exception à la règle « 1 ou 2 »).
+- [ ] **« Au moins une salle de soin avant l'étage 10 »** : interprété comme au moins une salle de soin sur la carte, pas forcément sur chaque chemin.
+- [ ] **Salle finale d'élite** : pas de monstre d'élite dédié. C'est un combat normal avec un budget de menace × 1,5.
+- [ ] **Héros à 0 PV pendant un run** : il reste « à terre » jusqu'à la fin du run. Les salles de soin ne le relèvent pas, et il revient au hall avec tous ses PV. Pas de mort définitive.
+- [ ] **Équipe de départ** : Gardien, Lame et Prêtresse. L'Arcaniste se recrute dans une salle Compagnon : la classe pas encore possédée en priorité, sinon un doublon.
+- [ ] **Salle Compagnon avec une équipe pleine** : choix entre un soin complet et un objet tiré au hasard.
+- [ ] **Or** : l'or gagné pendant un run n'est ajouté au hall qu'à la fin du donjon, et il est perdu en cas de défaite. L'inventaire de run est conservé après une victoire.
+- [ ] **Sauvegarde** : uniquement au hall et à l'arrivée sur la carte. Recharger en plein combat ramène sur la carte avant la salle, dont le contenu est identique car il dépend de la seed.
+- [ ] **Vol de l'Avarice** : effet générique `stealItem` dans `onTurnStart` du boss. Il vole 1 objet par tour, et tout est rendu à sa mort. Aucun code dans `core/bosses/`.
+- [ ] **Donjons boss sans boss conçu** (donjon 10 et suivants) : la salle finale est une élite.
+- [ ] **Équilibrage** : provisoire. Une simulation où l'IA joue les héros, sans objets, perd souvent sur les élites des donjons 2 à 4. Un joueur équipé devrait s'en sortir mieux.
+- [ ] **Chiffres des monstres de l'Avarice** (provisoires) : Gobelin thésauriseur 26 PV, AD 9, vitesse 6, menace 2 ; Mimique 55 PV, AD 11, défense 12, vitesse 2, menace 4 ; Percepteur d'os 22 PV, AD 10, vitesse 5, menace 2. Compétences : « Coup de bourse » et « Coup bas » (saignement 50 %) ; « Morsure du coffre » et « Couvercle brutal » (étourdissement 30 %) ; « Carreau d'arbalète » (positions 3–4, cible 1–4) et « Coup de crosse » (positions 1–2).
+- [ ] **Placement dans les rencontres** : chaque monstre déclare ses positions. Le générateur ne tire pas un monstre s'il n'a plus de place à ses positions (donc un seul Mimique par combat, au plus deux monstres de corps à corps strict), puis range les monstres de l'avant vers l'arrière.
