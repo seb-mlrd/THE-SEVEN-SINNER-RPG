@@ -11,11 +11,13 @@ export type Highlight = "none" | "active" | "target" | "affected";
 
 /** Ligne du sol : les pieds de toutes les unités s'y posent. */
 export const FEET_Y = 238;
-export const UNIT_SPACING = 62;
+/** Agrandissement des feuilles de sprites. Un facteur non entier rend certains pixels plus larges que d'autres. */
+export const SPRITE_SCALE = 1.5;
+export const UNIT_SPACING = 70;
 const CENTER_X = 320;
 /** Écart entre le centre de l'écran et la position 1 de chaque camp. */
-const FRONT_GAP = 50;
-const NAME_MAX_WIDTH = UNIT_SPACING - 4;
+const FRONT_GAP = 48;
+const NAME_MAX_WIDTH = UNIT_SPACING - 2;
 
 export function unitX(side: Character["side"], index: number): number {
   // Symétrie : héros à gauche, ennemis à droite, la position 1 de chaque camp au plus près du centre.
@@ -39,10 +41,10 @@ export class UnitView extends Phaser.GameObjects.Container {
 
   constructor(scene: Phaser.Scene, unit: Character, displayName: string, index: number, onClick: (v: UnitView) => void, onHover: (v: UnitView | null) => void) {
     const boss = unit.side === "enemy" && (unit.data as MonsterData).tier === "boss";
-    const boxH = boss ? 84 : 60;
+    const boxH = boss ? 120 : 84;
     super(scene, unitX(unit.side, index), FEET_Y - boxH / 2);
     this.unit = unit;
-    this.boxW = boss ? 56 : 44;
+    this.boxW = boss ? 70 : 54;
     this.boxH = boxH;
     const color = unit.side === "hero" ? ROLE_COLORS[(unit.data as HeroData).role] : boss ? BOSS_COLOR : MONSTER_COLOR;
 
@@ -64,7 +66,7 @@ export class UnitView extends Phaser.GameObjects.Container {
     if (this.anim) {
       // Le rectangle reste comme zone cliquable invisible ; les pieds du sprite se posent sur son bord bas.
       this.shape.setFillStyle(color, 0).setStrokeStyle();
-      this.anim.sprite.setPosition(0, this.boxH / 2);
+      this.anim.sprite.setPosition(0, this.boxH / 2).setScale(SPRITE_SCALE);
       this.addAt(this.anim.sprite, 2);
     }
 

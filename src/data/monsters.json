@@ -9,7 +9,7 @@
     "baseStats": { "maxHp": 55, "maxMana": 0, "ad": 11, "ap": 0, "defense": 12, "magicRes": 8, "speed": 2 },
     "skills": ["morsure_du_coffre", "couvercle_brutal"], "gold": { "min": 10, "max": 20 },
     "loot": [{ "itemId": "elixir_mana", "chance": 0.2 }, { "itemId": "jambieres_mailles", "chance": 0.1 }] },
-  { "id": "percepteur_os", "name": "Percepteur d'os", "sprite": "monster_percepteur_os", "tier": "normal",
+  { "id": "percepteur_os", "name": "Squelette mineur", "sprite": "monster_percepteur_os", "tier": "normal",
     "sin": "avarice", "positions": [3, 4], "threatCost": 2,
     "baseStats": { "maxHp": 22, "maxMana": 0, "ad": 10, "ap": 0, "defense": 5, "magicRes": 10, "speed": 5 },
     "skills": ["carreau", "coup_de_crosse"], "gold": { "min": 3, "max": 6 },

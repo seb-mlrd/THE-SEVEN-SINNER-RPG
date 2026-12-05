@@ -146,7 +146,7 @@ Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un p�
 |---|---|---|---|
 | Gobelin thésauriseur | Corps à corps | 1–2 | Rapide et fragile ; frappe avec sa bourse lestée, coups bas qui font saigner. Laisse plus d'or que les autres. |
 | Mimique | Corps à corps | 1 | Coffre vivant à gros PV, lent ; morsure puissante, son couvercle peut étourdir. |
-| Percepteur d'os | Distance (arbalète) | 3–4 | Squelette mineur qui prélève son dû à coups de carreaux ; coup de crosse faible s'il est poussé devant. |
+| Squelette mineur | Distance (arbalète) | 3–4 | Squelette qui prélève son dû à coups de carreaux ; coup de crosse faible s'il est poussé devant. |
 
 ## 9. Hall
 
@@ -196,6 +196,6 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Vol de l'Avarice** : effet générique `stealItem` dans `onTurnStart` du boss. Il vole 1 objet par tour, et tout est rendu à sa mort. Aucun code dans `core/bosses/`.
 - [ ] **Donjons boss sans boss conçu** (donjon 10 et suivants) : la salle finale est une élite.
 - [ ] **Équilibrage** : provisoire. Une simulation où l'IA joue les héros, sans objets, perd souvent sur les élites des donjons 2 à 4. Un joueur équipé devrait s'en sortir mieux.
-- [ ] **Chiffres des monstres de l'Avarice** (provisoires) : Gobelin thésauriseur 26 PV, AD 9, vitesse 6, menace 2 ; Mimique 55 PV, AD 11, défense 12, vitesse 2, menace 4 ; Percepteur d'os 22 PV, AD 10, vitesse 5, menace 2. Compétences : « Coup de bourse » et « Coup bas » (saignement 50 %) ; « Morsure du coffre » et « Couvercle brutal » (étourdissement 30 %) ; « Carreau d'arbalète » (positions 3–4, cible 1–4) et « Coup de crosse » (positions 1–2).
+- [ ] **Chiffres des monstres de l'Avarice** (provisoires) : Gobelin thésauriseur 26 PV, AD 9, vitesse 6, menace 2 ; Mimique 55 PV, AD 11, défense 12, vitesse 2, menace 4 ; Squelette mineur 22 PV, AD 10, vitesse 5, menace 2. Compétences : « Coup de bourse » et « Coup bas » (saignement 50 %) ; « Morsure du coffre » et « Couvercle brutal » (étourdissement 30 %) ; « Carreau d'arbalète » (positions 3–4, cible 1–4) et « Coup de crosse » (positions 1–2).
 - [ ] **Placement dans les rencontres** : chaque monstre déclare ses positions. Le générateur ne tire pas un monstre s'il n'a plus de place à ses positions (donc un seul Mimique par combat, au plus deux monstres de corps à corps strict), puis range les monstres de l'avant vers l'arrière.
 - [ ] **Musique** : l'écran titre joue la musique du hall. Après le jingle de victoire, l'écran de récompenses reprend la musique du donjon ; après celui de défaite, le hall reprend sa musique. La carte et les salles hors combat partagent la musique du donjon. La musique d'un boss est liée à son id dans `assets/audio/manifest.json`.

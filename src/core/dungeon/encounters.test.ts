@@ -53,7 +53,7 @@ describe("encounters", () => {
     expect(generateEncounter(db, new Rng(1), 6, "paresse").length).toBeGreaterThan(0);
   });
 
-  it("place chaque monstre à ses positions : Mimique devant, Percepteur derrière", () => {
+  it("place chaque monstre à ses positions : Mimique devant, Squelette mineur derrière", () => {
     const m = (id: string) => db.monster(id);
     expect(orderByPosition([m("percepteur_os"), m("gobelin_thesauriseur"), m("mimique")]).map((x) => x.id))
       .toEqual(["mimique", "gobelin_thesauriseur", "percepteur_os"]);

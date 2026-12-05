@@ -6,6 +6,7 @@ export class UnitSprite {
   readonly sprite: Phaser.GameObjects.Sprite;
   private readonly id: string;
   private readonly defs: Partial<Record<AnimState, SpriteAnimDef>>;
+  private readonly faceLeft: boolean;
   private state: AnimState = "idle";
 
   /** null si aucune animation idle n'est chargée pour cette unité (on garde alors le placeholder). */
@@ -18,8 +19,8 @@ export class UnitSprite {
   private constructor(scene: Phaser.Scene, id: string, defs: Partial<Record<AnimState, SpriteAnimDef>>, faceLeft: boolean) {
     this.id = id;
     this.defs = defs;
-    // Les feuilles sont dessinées tournées vers la droite (côté héros) : on retourne celles des ennemis.
-    this.sprite = scene.add.sprite(0, 0, textureKey(id, "idle")).setFlipX(faceLeft);
+    this.faceLeft = faceLeft;
+    this.sprite = scene.add.sprite(0, 0, textureKey(id, "idle"));
     this.sprite.on(Phaser.Animations.Events.ANIMATION_COMPLETE, () => {
       if (this.state === "attack" || this.state === "hit") this.play("idle");
     });
@@ -36,6 +37,8 @@ export class UnitSprite {
     const def = this.defs[state];
     if (!def) return;
     this.state = state;
+    // On retourne la feuille si son sens de dessin (droite par défaut) n'est pas celui voulu.
+    this.sprite.setFlipX(this.faceLeft !== (def.facing === "left"));
     // Ancrage sur les pieds ; quand le sprite est retourné, l'ancrage horizontal l'est aussi.
     const ox = (def.footX ?? def.frameWidth / 2) / def.frameWidth;
     this.sprite.setOrigin(this.sprite.flipX ? 1 - ox : ox, (def.footY ?? def.frameHeight) / def.frameHeight);

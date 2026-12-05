@@ -14,6 +14,7 @@ export interface SpriteAnimDef {
   reverse?: boolean;     // joue les frames de la dernière à la première
   footX?: number;        // colonne de pixels du centre du personnage dans une frame ; défaut : milieu de la frame
   footY?: number;        // ligne de pixels des pieds dans une frame (ancrage au sol) ; défaut : bas de la frame
+  facing?: "left" | "right"; // sens dans lequel la feuille est dessinée ; défaut : droite
 }
 
 /** Clé du manifeste (id du héros ou du monstre) → animations disponibles. */
