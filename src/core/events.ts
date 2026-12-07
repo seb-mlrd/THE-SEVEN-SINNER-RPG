@@ -3,10 +3,26 @@ import type { DamageType, ItemId, ItemStack, SkillId, StatusId } from "./types";
 
 export type ActionKind = "skill" | "item" | "swap" | "pass";
 
+/** Famille d'une intention ennemie, pour son icône. */
+export type IntentKind = "attack" | "attack_aoe" | "debuff" | "heal" | "buff" | "move" | "pass";
+
+/** Intention annoncée par un ennemi (DESIGN.md § 7), décrite avec l'état actuel du combat. */
+export interface IntentInfo {
+  unitId: string;
+  kind: IntentKind;
+  skillId?: SkillId;
+  /** Unités visées (toute la zone pour une compétence de zone). */
+  targetIds: string[];
+  /** Dégâts prévus par cible, avant tirage et statuts. */
+  damage: { min: number; max: number } | null;
+}
+
 /** Carte des événements : nom → contenu. Les unités sont désignées par leur uid. */
 export interface GameEvents {
   combat_started: { heroIds: string[]; enemyIds: string[] };
   round_started: { round: number; order: string[] };
+  /** Intentions ennemies encore à jouer ce round (annoncées, consommées ou annulées). */
+  intents_changed: { intents: IntentInfo[] };
   turn_started: { unitId: string };
   turn_skipped: { unitId: string; reason: "stun" };
   action_used: { unitId: string; kind: ActionKind; skillId?: SkillId; itemId?: ItemId; targetIds: string[] };

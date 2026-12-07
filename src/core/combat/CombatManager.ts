@@ -1,14 +1,15 @@
 // Machine à états du combat :
-// START → ROUND_START → TURN_START → AWAIT_ACTION → RESOLVE → CHECK_END → TURN_START ... → END
+// START → ROUND_START (intentions ennemies) → TURN_START → AWAIT_ACTION → RESOLVE → CHECK_END → TURN_START ... → END
 import type { Character } from "../Character";
 import type { Db } from "../db";
-import type { EventBus } from "../events";
+import type { EventBus, IntentInfo } from "../events";
 import type { Inventory } from "../Inventory";
 import type { Rng } from "../rng";
 import type { MonsterData, Position } from "../types";
 import { chooseAiAction } from "./ai";
 import type { EffectContext } from "./context";
 import { applyEffects, returnStolenItems } from "./effects";
+import { describeIntent } from "./intents";
 import { tickStatuses } from "./statuses";
 import { previewSkill, type SkillPreview } from "./preview";
 import { affectedTargets, canSwap, canUseSkill, lineOf, positionOf, skillBlocker, validTargets, type Lines, type SkillBlocker } from "./targeting";
@@ -45,6 +46,8 @@ export class CombatManager implements Lines {
   readonly ctx: EffectContext;
   private readonly queue = new TurnQueue();
   private readonly units = new Map<string, Character>();
+  /** Intentions ennemies du round : annoncées au début du round, jouées au tour de l'ennemi (DESIGN.md § 7). */
+  private readonly planned = new Map<string, CombatAction>();
 
   constructor(opts: CombatOptions) {
     this.heroes = opts.heroes.filter((h) => h.alive);
@@ -101,15 +104,29 @@ export class CombatManager implements Lines {
     if (!inv) return [];
     return inv.slots.flatMap((s, i) => (s && this.ctx.db.item(s.itemId).onUse?.length ? [i] : []));
   }
+  /** Intentions ennemies encore à jouer ce round, dans l'ordre de la ligne ennemie. */
+  intents(): IntentInfo[] {
+    return this.enemies.flatMap((e) => {
+      const action = this.planned.get(e.uid);
+      return action ? [describeIntent(this, e, action, this.ctx, (uid) => this.unit(uid))] : [];
+    });
+  }
   /** Le tour courant attend-il une décision du joueur ? */
   isPlayerTurn(): boolean {
     return this.phase === "AWAIT_ACTION" && this.active?.side === "hero";
   }
 
-  /** Joue le tour de l'unité active avec l'IA (ennemis, ou héros en simulation). */
+  /**
+   * Joue le tour de l'unité active avec l'IA (ennemis, ou héros en simulation).
+   * Un ennemi joue l'intention qu'il a annoncée ; si elle n'est plus possible (cible morte,
+   * mauvaise position, provocation posée entre-temps), il choisit de nouveau.
+   */
   playAiTurn(): ActionResult {
-    if (this.phase !== "AWAIT_ACTION" || !this.active) return { ok: false, reason: "no_active_unit" };
-    return this.act(chooseAiAction(this, this.active, this.ctx));
+    const unit = this.active;
+    if (this.phase !== "AWAIT_ACTION" || !unit) return { ok: false, reason: "no_active_unit" };
+    const planned = this.planned.get(unit.uid);
+    const action = planned && this.validate(unit, planned) === null ? planned : chooseAiAction(this, unit, this.ctx);
+    return this.act(action);
   }
 
   // ─── Actions ────────────────────────────────────────────────────
@@ -120,6 +137,7 @@ export class CombatManager implements Lines {
     if (error) return { ok: false, reason: error };
 
     this.phase = "RESOLVE";
+    this.dropIntent(unit);
     this.resolve(unit, action);
     this.phase = "CHECK_END";
     this.advance();
@@ -194,6 +212,7 @@ export class CombatManager implements Lines {
           this.round++;
           const order = this.queue.newRound([...this.heroes, ...this.enemies], this.ctx.rng);
           this.ctx.bus.emit("round_started", { round: this.round, order });
+          this.planIntents();
           this.phase = "TURN_START";
           break;
         }
@@ -201,6 +220,7 @@ export class CombatManager implements Lines {
           const uid = this.queue.next((id) => this.isInCombat(id));
           if (!uid) { this.phase = "ROUND_START"; break; }
           if (this.beginTurn(this.unit(uid)!)) { this.phase = "AWAIT_ACTION"; return; }
+          this.dropIntent(this.unit(uid)!); // étourdi ou mort en début de tour : l'intention est perdue
           this.phase = "CHECK_END";
           break;
         }
@@ -244,6 +264,21 @@ export class CombatManager implements Lines {
     return unit.alive;
   }
 
+  /** Chaque ennemi choisit son action du round avec l'IA ; le tirage passe par la RNG du combat. */
+  private planIntents(): void {
+    this.planned.clear();
+    for (const e of this.enemies) if (e.alive) this.planned.set(e.uid, chooseAiAction(this, e, this.ctx));
+    this.emitIntents();
+  }
+
+  private dropIntent(unit: Character): void {
+    if (this.planned.delete(unit.uid)) this.emitIntents();
+  }
+
+  private emitIntents(): void {
+    this.ctx.bus.emit("intents_changed", { intents: this.intents() });
+  }
+
   private isInCombat(uid: string): boolean {
     const u = this.unit(uid);
     return !!u && u.alive && (this.heroes.includes(u) || this.enemies.includes(u));
@@ -259,10 +294,14 @@ export class CombatManager implements Lines {
         if (dead.side === "enemy") this.fallen.push(dead);
         this.ctx.bus.emit("unit_died", { unitId: dead.uid });
         returnStolenItems(dead, this.ctx);
+        this.planned.delete(dead.uid);
         changed = true;
       }
     }
-    if (changed) this.emitPositions();
+    if (changed) {
+      this.emitPositions();
+      this.emitIntents(); // cibles et zones à jour après les morts
+    }
   }
 
   private emitPositions(): void {

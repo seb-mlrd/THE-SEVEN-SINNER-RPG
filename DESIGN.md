@@ -265,6 +265,7 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
 - [ ] **Niveaux** : niveau max 10, choix entre 2 améliorations par niveau, 4 compétences actives au plus (§ 5)
 - [ ] **Objets à contrepartie et objets maudits**, prix des objets (§ 6)
 - [ ] **Intentions ennemies** : choisies au début du round, nouveau choix si l'intention devient impossible (§ 7)
+  - Implémenté (phase 10). Choix faits : une intention jouée, ou perdue (étourdissement, mort), disparaît aussitôt. La cible et les dégâts prévus sont recalculés à chaque affichage (buffs, morts) ; une compétence de zone affiche « → N cibles ». Le badge au-dessus de l'ennemi montre la famille d'action (Frappe, Frappe de zone, Maléfice, Soin, Renfort, Avance, Attend), les dégâts prévus et la cible. Au survol, l'infobulle détaille la compétence et les cibles sont encadrées. Les héros joués par l'IA (simulation) n'annoncent rien.
 - [ ] **Déplacements** `push` et `pull`, boss immobiles (§ 7)
 - [ ] **Thésaurier revu** : vol annoncé, appel de Gobelins sous 50 % de PV (§ 8)
 - [ ] **Monstres de soutien et de l'arrière** pour chaque péché (§ 8)

@@ -1,4 +1,4 @@
-// Affichage placeholder d'une unité : rectangle, nom, PV, mana, statuts.
+// Affichage d'une unité : sprite (ou rectangle placeholder), nom, PV, mana, statuts, intention.
 import Phaser from "phaser";
 import type { Character } from "../../core/Character";
 import type { HeroData, MonsterData } from "../../core/types";
@@ -38,6 +38,8 @@ export class UnitView extends Phaser.GameObjects.Container {
   private readonly nameText: Phaser.GameObjects.Text;
   private readonly hpText: Phaser.GameObjects.Text;
   private readonly statusText: Phaser.GameObjects.Text;
+  /** Intention annoncée (ennemis), au-dessus du nom. */
+  private readonly intentText: Phaser.GameObjects.Text;
   private readonly boxW: number;
   private readonly boxH: number;
   /** Sprite animé si le manifeste en fournit un pour cette unité ; sinon on garde le rectangle placeholder. */
@@ -66,7 +68,8 @@ export class UnitView extends Phaser.GameObjects.Container {
     this.manaFill = scene.add.rectangle(-this.boxW / 2, top + 6, this.boxW, 3, COLORS.manaBar).setOrigin(0);
     this.hpText = scene.add.text(0, top + 12, "", { fontFamily: FONT, fontSize: "8px", color: COLORS.text, stroke: "#000000", strokeThickness: 2 }).setOrigin(0.5, 0);
     this.statusText = scene.add.text(0, top + 22, "", { fontFamily: FONT, fontSize: "8px", color: COLORS.gold, align: "center", wordWrap: { width: 60 }, stroke: "#000000", strokeThickness: 2 }).setOrigin(0.5, 0);
-    this.add([this.shadow, this.frame, this.shape, name, hpBack, this.hpFill, manaBack, this.manaFill, this.hpText, this.statusText]);
+    this.intentText = scene.add.text(0, -this.boxH / 2 - NAME_OFFSET - 6, "", { fontFamily: FONT, fontSize: "8px", color: COLORS.text, align: "center", stroke: "#000000", strokeThickness: 2 }).setOrigin(0.5, 1);
+    this.add([this.shadow, this.frame, this.shape, name, hpBack, this.hpFill, manaBack, this.manaFill, this.hpText, this.statusText, this.intentText]);
 
     this.anim = UnitSprite.create(scene, unit.data.id, unit.side === "enemy");
     if (this.anim) {
@@ -94,6 +97,18 @@ export class UnitView extends Phaser.GameObjects.Container {
         .map((s) => `${t(`status.short.${s.dataId}`)}${s.stacks > 1 ? `×${s.stacks}` : ""}:${s.turnsLeft}`)
         .join(" "),
     );
+  }
+
+  /** Affiche l'intention (deux lignes au plus : action, cible) ; null l'efface. */
+  setIntent(lines: [string, string] | null, color: string = COLORS.text): void {
+    if (!lines) { this.intentText.setText(""); return; }
+    // Chaque ligne tient dans la largeur d'une position, comme le nom.
+    const fitted = lines.map((l) => {
+      this.intentText.setText(l);
+      fitOneLine(this.intentText, l, NAME_MAX_WIDTH);
+      return this.intentText.text;
+    });
+    this.intentText.setText(fitted.filter((l) => l !== "").join("\n")).setColor(color);
   }
 
   setHighlight(h: Highlight): void {

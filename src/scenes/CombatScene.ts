@@ -13,6 +13,7 @@ import { findNode } from "../core/dungeon/MapGenerator";
 import { sinForDungeon } from "../core/dungeon/encounters";
 import { addBackground } from "./backgrounds";
 import { CombatLog } from "./combat/CombatLog";
+import { intentBadge, intentTooltipLines } from "./combat/intentText";
 import { skillTooltipText } from "./combat/SkillTooltip";
 import { TurnOrderBar } from "./combat/TurnOrderBar";
 import { FEET_Y, UnitView, type Highlight } from "./combat/UnitView";
@@ -147,7 +148,19 @@ export class CombatScene extends Phaser.Scene {
     const active = this.cm.active;
     this.header.setText(active ? t("combat.header", { round: this.cm.round, name: this.name(active.uid) }) : t("combat.headerRound", { round: this.cm.round }));
     this.renderTurnOrder();
+    this.renderIntents();
     this.updateHighlights(null);
+  }
+
+  /** Intentions annoncées par les ennemis (core/ les calcule), au-dessus de chacun. */
+  private renderIntents(): void {
+    const intents = this.cm.intents();
+    for (const v of this.views.values()) {
+      if (v.unit.side !== "enemy") continue;
+      const intent = intents.find((i) => i.unitId === v.unit.uid);
+      const badge = intent ? intentBadge(intent, (uid) => this.name(uid)) : null;
+      v.setIntent(badge?.lines ?? null, badge?.color);
+    }
   }
 
   /** L'ordre vient de core/ (CombatManager.turnOrder) ; la scène se contente de l'afficher. */
@@ -157,9 +170,13 @@ export class CombatScene extends Phaser.Scene {
 
   private updateHighlights(hovered: Character | null): void {
     const targets = this.targetables();
+    // Survol d'un ennemi hors ciblage : on encadre les héros que vise son intention.
+    const intentTargets = hovered?.side === "enemy" && targets.length === 0
+      ? this.cm.intents().find((i) => i.unitId === hovered.uid)?.targetIds ?? []
+      : [];
     const affected = hovered && targets.includes(hovered) && this.mode.kind === "skill" && this.cm.active
       ? this.cm.affectedTargets(this.cm.active, this.mode.skillId, hovered)
-      : [];
+      : intentTargets.map((uid) => this.cm.unit(uid)!).filter((u) => u.alive);
     for (const v of this.views.values()) {
       let h: Highlight = "none";
       if (v.unit === this.cm.active) h = "active";
@@ -267,10 +284,14 @@ export class CombatScene extends Phaser.Scene {
   // ─── Entrées ────────────────────────────────────────────────────
   private onUnitHover(unit: Character | null): void {
     this.updateHighlights(unit);
-    // Description du monstre survolé, en haut de l'écran sous la barre d'ordre des tours.
-    const description = unit?.side === "enemy" ? (unit.data as MonsterData).description : undefined;
+    // Description et intention du monstre survolé, en haut de l'écran sous la barre d'ordre des tours.
     const view = unit ? this.views.get(unit.uid) : undefined;
-    if (description && view) this.tooltip.show({ title: this.name(unit!.uid), body: description, warning: null }, view.x - 118, 42, 0, 0);
+    const intent = unit?.side === "enemy" ? this.cm.intents().find((i) => i.unitId === unit.uid) : undefined;
+    const body = [
+      unit?.side === "enemy" ? (unit.data as MonsterData).description ?? "" : "",
+      intent ? intentTooltipLines(session.db, intent, (uid) => this.name(uid)).join("\n") : "",
+    ].filter((l) => l !== "").join("\n\n");
+    if (body && view) this.tooltip.show({ title: this.name(unit!.uid), body, warning: null }, view.x - 118, 42, 0, 0);
     else this.tooltip.hide();
   }
 
