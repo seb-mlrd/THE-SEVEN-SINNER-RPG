@@ -130,7 +130,7 @@ Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cu
 
 ---
 
-# MONSTRES — Thème : Avarice (donjons 1 à 5)
+# MONSTRES — Thème : Avarice (donjons 1 à 3)
 
 Exporter en direction **West** (les monstres regardent vers la gauche, vers les héros). Animations minimales : idle, attaque, coup reçu. La mort est un fondu en transparence dans Phaser.
 
@@ -288,11 +288,108 @@ Keep the exact same creature design, proportions, colors and details in every fr
 The creature faces left the whole time. Side view, legs stay on the same ground line.
 ```
 
+
+## 8. Prêteur sur gages — soutien, positions 2-3
+
+Il soigne et protège ses alliés (Remise de dette, Caution) ; il frappe peu, avec son registre.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a gaunt elderly pawnbroker, hunched in a long threadbare dark coat with tarnished gold buttons,
+a heavy iron-bound ledger held open in one hand, a quill and a small brass scale hanging from his belt,
+round cracked spectacles, thin greedy smile, ink-stained bony fingers, several pawned rings on every finger,
+narrow stooped silhouette.
+Muted desaturated palette: dark browns, cold greys, tarnished gold accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque (sort de soutien) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+Une seule animation d'attaque sert à toutes ses compétences : soin, protection et coup de registre. Le geste doit donc rester neutre, comme un trait de plume dans le registre.
+
+**Attaque :**
+```
+A hunched elderly pawnbroker holding an open iron-bound ledger performs a writing gesture.
+He starts standing still, the ledger open in his left hand, the quill in his right hand.
+He raises the quill high with a theatrical flourish, leaning slightly backwards,
+then he strikes a long firm line across the open page of the ledger, a faint dull gold glow rising from the page,
+and he snaps the ledger shut with a sharp motion, holding it out in front of him to the left.
+He then lowers the ledger and returns to his original pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A hunched elderly pawnbroker holding an iron-bound ledger is struck by a blow from the left.
+He staggers backwards to the right, his spectacles slip down his nose,
+he hugs the ledger tightly against his chest to protect it, a few loose pages flutter out,
+then he pushes his spectacles back up and returns to his standing pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 9. Huissier spectral — à l'arrière, pose des statuts, positions 3-4
+
+Un fantôme d'huissier, mort en saisissant les biens d'une veuve. Il affaiblit (Sommation) et fait brûler (Fièvre de l'or).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a translucent ghostly bailiff floating slightly above the ground, pale grey-blue spectral body fading into wisps below the waist,
+an old-fashioned bailiff's coat and a tall crumpled hat, a long rolled seizure warrant sealed with tarnished gold wax in one hand,
+a heavy iron key ring hanging from the other hand, hollow glowing dull gold eyes, grim emaciated face,
+tall thin eerie silhouette.
+Muted desaturated palette: cold greys, pale spectral blue-grey, dark browns, tarnished gold accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) : il flotte, le template marcherait mal | [ ] |
+| Attaque (sort) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A translucent ghostly bailiff floats in place, bobbing slowly up and down,
+the wisps of his lower body drifting and curling, his key ring swaying gently,
+his rolled warrant held against his chest. The motion is slow and eerie, looping smoothly.
+He does not move from his spot.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view.
+```
+
+**Attaque :**
+```
+A translucent ghostly bailiff casts a curse by reading a warrant.
+He starts floating still, the rolled warrant held against his chest.
+He unrolls the long warrant with one sharp motion and holds it out in front of him to the left,
+his glowing eyes flare brighter, a wave of dull gold dust and pale spectral mist blows off the page toward the left,
+then he rolls the warrant back up and returns to his floating pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view.
+```
+
+**Coup reçu :**
+```
+A translucent ghostly bailiff is struck by a blow from the left.
+His spectral body flickers and partially dissolves into mist, jolting backwards to the right,
+his hat tilts and his key ring rattles, then his body reforms and he returns to his floating pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view.
+```
+
 ---
 
 # BOSS
 
-## 8. Le Thésaurier — Avarice (donjon 5)
+## 10. Le Thésaurier — Avarice (donjon 3)
 
 Taille : la plus grande disponible. Si c'est 64px, il sera agrandi ×2 dans le jeu. Canvas des animations : agrandir au maximum, ses bras dépassent facilement.
 
@@ -311,7 +408,7 @@ Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cu
 |---|---|---|
 | Idle | Custom (prompt ci-dessous) | [ ] |
 | Attaque | Custom (prompt ci-dessous) | [ ] |
-| **Vol** (mécanique) | Custom (prompt ci-dessous) — PRIORITAIRE | [ ] |
+| **Vol** (mécanique) | Custom (prompt ci-dessous) — PRIORITAIRE ; joué par sa compétence Main avide (vol annoncé un tour à l'avance) | [ ] |
 | Coup reçu | Custom, ou flash rouge dans Phaser | [ ] |
 | Mort | Custom (prompt ci-dessous) | [ ] |
 
@@ -392,4 +489,5 @@ Les 6 autres péchés : leurs monstres thématiques et leurs boss. Couleur d'acc
 |---|---|---|---|---|
 | 2026-12-04 | Gardien | Text, v3 | — | ✅ retenu |
 | 2026-12-05 | Monstres et boss | — | prompts d'action détaillés (départ → préparation → coup → retour) | — |
+| 2026-12-07 | Prêteur sur gages, Huissier spectral | — | prompts ajoutés (nouveaux monstres de l'Avarice, phase 14) | — |
 | | | | | |

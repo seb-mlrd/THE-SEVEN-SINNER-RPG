@@ -24,7 +24,7 @@
     "baseStats": { "maxHp": 24, "maxMana": 0, "ad": 4, "ap": 11, "defense": 4, "magicRes": 14, "speed": 5 },
     "skills": ["sommation", "fievre_de_l_or", "toucher_glacial"], "gold": { "min": 8, "max": 14 },
     "loot": [{ "itemId": "elixir_mana", "chance": 0.2 }, { "itemId": "baton_ossements", "chance": 0.04 }] },
-  { "id": "boss_avarice", "name": "Le Thésaurier", "sprite": "boss_avarice", "tier": "boss",
+  { "id": "boss_avarice", "name": "Le Thésaurier", "description": "Il a tout amassé, jusqu'à la lumière. Ce qu'il touche cesse d'appartenir au monde.", "sprite": "boss_avarice", "tier": "boss",
     "sin": "avarice", "positions": [1, 2, 3, 4], "threatCost": 0,
     "baseStats": { "maxHp": 330, "maxMana": 40, "ad": 17, "ap": 14, "defense": 20, "magicRes": 20, "speed": 4 },
     "skills": ["coup_sceptre", "pluie_or", "main_avide"], "gold": { "min": 80, "max": 120 },

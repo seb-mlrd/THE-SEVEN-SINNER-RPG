@@ -1,4 +1,5 @@
 // Déroulé d'un run : départ du hall, progression sur la carte, fin du donjon, défaite.
+import { recordSeen } from "./bestiary";
 import { Character } from "./Character";
 import { addCorruption, type CorruptionResult } from "./corruption";
 import type { Db } from "./db";
@@ -105,6 +106,7 @@ export interface CombatSetup {
 /** Personnages d'un combat : héros encore debout (dans l'ordre de l'équipe) et ennemis de la salle. */
 export function combatSetup(db: Db, state: GameState, nodeId: string, enemyIds: string[]): CombatSetup {
   const run = requireRun(state);
+  recordSeen(state, enemyIds);
   return {
     nodeId,
     heroes: standingHeroes(state).map((uid) => heroCharacter(db, state, uid)),

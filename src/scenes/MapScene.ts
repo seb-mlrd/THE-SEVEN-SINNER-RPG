@@ -7,6 +7,7 @@ import { sinForDungeon } from "../core/dungeon/encounters";
 import { t } from "../core/i18n";
 import { accessibleNodes, roomContent, runMap } from "../core/run";
 import { Dialog } from "./Dialog";
+import { GameMenu } from "./GameMenu";
 import { itemTooltipText } from "./ItemTooltip";
 import { dungeonLore, dungeonTitle } from "./lore";
 import { playMusic } from "./music";
@@ -46,6 +47,7 @@ export class MapScene extends Phaser.Scene {
     if (sin) text(this, 8, 22, t("map.sin", { sin: sin.name }), { size: 9, color: COLORS.dim });
     text(this, 8, 36, t("map.gold", { gold: run.gold }), { size: 9, color: COLORS.gold });
     this.drawLegend();
+    new Button(this, PANEL_X - 56, 6, 50, 16, t("hall.menu"), () => new GameMenu(this, { from: "MapScene" }), 8);
 
     const pos = (n: MapNode) => ({
       x: MAP_X + (n.index - (map.floors[n.floor - 1].length - 1) / 2) * ROOM_GAP,

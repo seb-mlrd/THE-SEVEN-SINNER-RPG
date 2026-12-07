@@ -55,6 +55,7 @@ export interface GameState {
   indulgencesBought?: number;   // indulgences achetées au Colporteur depuis le début : leur prix monte
   records?: { dungeonsCleared: number; flawlessDungeons: number; defeats: number }; // pour les jalons
   milestones?: string[];        // jalons atteints (milestones.json) : leurs bonus de hall sont permanents
+  bestiary?: string[];          // monstres déjà affrontés : seuls eux figurent au bestiaire
   run: RunState | null;
 }
 

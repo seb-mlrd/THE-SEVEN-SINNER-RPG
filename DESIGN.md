@@ -401,3 +401,7 @@ Choix faits pendant le MVP (phases 0 à 8) :
   Les combats durent 3,5 rounds au donjon 1, et 4,9 contre le Thésaurier.
 
   **À refaire** quand on passera à 3 donjons par péché (phase 14) : le Thésaurier arrivera au donjon 3, avec moins de matériel.
+
+- [ ] **Bestiaire** (hall) : un monstre y est inscrit dès qu'un combat contre lui **commence** (même perdu ou abandonné), y compris quand il est appelé en renfort. Les 7 péchés restent affichés, même sans monstre vu. Les statistiques montrées sont celles du premier donjon. Les sauvegardes antérieures partent d'un bestiaire vide.
+
+- [ ] **Menu** (hall et carte) : Bestiaire, Jalons, volume de la musique et des effets (10 crans chacun), Écran titre (la partie est sauvegardée avant ; « Continuer » la reprend). Les volumes sont une préférence de l'appareil, gardée hors de la sauvegarde de partie. Au hall, la barre du bas ne garde que Colporteur et Partir.

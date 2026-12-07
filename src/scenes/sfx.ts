@@ -1,6 +1,7 @@
 // Effets sonores. Un effet listé dans assets/audio/manifest.json (« sfx ») joue son fichier ;
 // sinon un son de remplacement est synthétisé avec Web Audio (aucun fichier, aucun asset externe).
 import Phaser from "phaser";
+import { volumeFactor } from "./audioSettings";
 import manifestJson from "../../assets/audio/manifest.json";
 
 export type SfxId = "hit_physical" | "hit_magic" | "hit_status" | "heal" | "death" | "steal" | "summon" | "buff" | "click";
@@ -26,11 +27,12 @@ export function preloadSfx(scene: Phaser.Scene): void {
 }
 
 export function playSfx(scene: Phaser.Scene, id: SfxId): void {
+  if (volumeFactor("sfx") === 0) return;
   const now = scene.time.now;
   if (now - (lastPlayed.get(id) ?? -Infinity) < MIN_GAP_MS) return;
   lastPlayed.set(id, now);
   if (scene.cache.audio.exists(key(id))) {
-    scene.sound.play(key(id), { volume: SFX_VOLUME });
+    scene.sound.play(key(id), { volume: SFX_VOLUME * volumeFactor("sfx") });
     return;
   }
   const ctx = (scene.sound as Partial<Phaser.Sound.WebAudioSoundManager>).context;
@@ -67,7 +69,7 @@ function synth(ctx: AudioContext, id: SfxId): void {
     osc.type = tone.type;
     osc.frequency.setValueAtTime(tone.from, t0 + tone.start);
     osc.frequency.exponentialRampToValueAtTime(tone.to, t0 + tone.start + tone.length);
-    gain.gain.setValueAtTime(tone.gain * SFX_VOLUME, t0 + tone.start);
+    gain.gain.setValueAtTime(tone.gain * SFX_VOLUME * volumeFactor("sfx"), t0 + tone.start);
     gain.gain.exponentialRampToValueAtTime(0.001, t0 + tone.start + tone.length);
     osc.connect(gain).connect(ctx.destination);
     osc.start(t0 + tone.start);

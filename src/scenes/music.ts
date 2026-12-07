@@ -2,6 +2,7 @@
 // Le gestionnaire de son de Phaser est global : la musique continue d'une scène à l'autre.
 import Phaser from "phaser";
 import manifestJson from "../../assets/audio/manifest.json";
+import { volumeFactor } from "./audioSettings";
 
 interface AudioManifest {
   tracks: Record<string, string>;   // id → fichier relatif à assets/audio/
@@ -55,7 +56,7 @@ export function playMusic(scene: Phaser.Scene, id: string): void {
   if (current?.id === id) return;
   stopCurrent(scene);
   if (!scene.cache.audio.exists(key(id))) return;
-  const sound = scene.sound.add(key(id), { loop: true, volume: MUSIC_VOLUME });
+  const sound = scene.sound.add(key(id), { loop: true, volume: MUSIC_VOLUME * volumeFactor("music") });
   sound.play();
   current = { id, sound };
 }
@@ -66,7 +67,7 @@ export function playJingle(scene: Phaser.Scene, id: string): void {
   jingle?.destroy();
   jingle = null;
   if (!scene.cache.audio.exists(key(id))) return;
-  const sound = scene.sound.add(key(id), { volume: JINGLE_VOLUME });
+  const sound = scene.sound.add(key(id), { volume: JINGLE_VOLUME * volumeFactor("music") });
   jingle = sound;
   sound.once(Phaser.Sound.Events.COMPLETE, () => {
     sound.destroy();
@@ -77,4 +78,12 @@ export function playJingle(scene: Phaser.Scene, id: string): void {
     if (next) playMusic(scene.game.scene.getScenes(true)[0] ?? scene, next);
   });
   sound.play();
+}
+
+/** Applique tout de suite le réglage de volume de la musique à la piste et au jingle en cours. */
+export function applyMusicVolume(): void {
+  const f = volumeFactor("music");
+  // Les sons Web Audio, HTML5 et muets exposent tous un volume modifiable.
+  if (current) (current.sound as unknown as { volume: number }).volume = MUSIC_VOLUME * f;
+  if (jingle) (jingle as unknown as { volume: number }).volume = JINGLE_VOLUME * f;
 }

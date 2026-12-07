@@ -14,10 +14,10 @@ import { heroLevel, upgradeOffers } from "../core/progression";
 import { STAT_KEYS } from "../core/stats";
 import { viceLines } from "./corruptionText";
 import { Dialog } from "./Dialog";
+import { GameMenu } from "./GameMenu";
 import { heroComparison, itemTooltipText } from "./ItemTooltip";
 import { dungeonLore, dungeonTitle, sinDefinite } from "./lore";
 import { playMusic } from "./music";
-import { milestoneList } from "./progressText";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, goTo, panel, text } from "./ui";
@@ -78,7 +78,7 @@ export class HallScene extends Phaser.Scene {
     const { state } = session;
     text(this, 8, 6, t("hall.title"), { size: 14, color: COLORS.gold });
     this.drawRoute();
-    new Button(this, W - 56, 6, 50, 16, t("hall.menu"), () => goTo(this, "BootScene"), 8);
+    new Button(this, W - 56, 6, 50, 16, t("hall.menu"), () => new GameMenu(this, { from: "HallScene", hero: this.data_.selected }), 8);
     text(this, W - 64, 9, t("hall.gold", { gold: state.gold }), { size: 10, origin: 1, originY: 0, color: COLORS.gold });
   }
 
@@ -108,10 +108,7 @@ export class HallScene extends Phaser.Scene {
   private drawActions(selected: string): void {
     const { state } = session;
     const ambience = hallVariant(state, variantCount("hall.ambience"));
-    if (ambience > 0) text(this, 8, ACTIONS_Y + 8, t(`hall.ambience.${ambience}`), { size: 8, color: COLORS.dim, wrap: W - 400 });
-    new Button(this, W - 384, ACTIONS_Y, 120, 28, t("hall.milestones"), () => new Dialog(this, {
-      title: t("hall.milestonesTitle"), body: milestoneList(session.db, session.state), width: 460, buttons: [{ label: t("hall.continue"), onClick: () => {} }],
-    }));
+    if (ambience > 0) text(this, 8, ACTIONS_Y + 8, t(`hall.ambience.${ambience}`), { size: 8, color: COLORS.dim, wrap: W - 272 });
     new Button(this, W - 256, ACTIONS_Y, 120, 28, t("hall.shop"), () => goTo(this, "ShopScene", { selected }));
     new Button(this, W - 128, ACTIONS_Y, 120, 28, t("hall.depart"), () => this.confirmDepart());
   }

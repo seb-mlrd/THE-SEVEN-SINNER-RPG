@@ -7,6 +7,7 @@ import { runInventory } from "../core/GameState";
 import { t } from "../core/i18n";
 import { Rng } from "../core/rng";
 import type { MonsterData } from "../core/types";
+import { recordSeen } from "../core/bestiary";
 import { combatSetup } from "../core/run";
 import { buildActionBar, targetsFor, type Mode } from "./combat/ActionBar";
 import { drawArena, introLine } from "./combat/arena";
@@ -292,6 +293,7 @@ export class CombatScene extends Phaser.Scene {
       renderTurnOrder: () => this.renderTurnOrder(),
       addSummoned: (unit) => {
         this.names.set(unit.uid, summonedName(this.names, unit));
+        recordSeen(session.state, [unit.data.id]);
         this.addView(unit, Math.max(0, this.cm.enemies.indexOf(unit)));
       },
     });
