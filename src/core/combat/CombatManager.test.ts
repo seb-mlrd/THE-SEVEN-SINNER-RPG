@@ -205,4 +205,19 @@ describe("CombatManager", () => {
     cm.act({ type: "pass" });
     expect(cm.turnOrder()[0]).toBe(cm.active);
   });
+
+  it("objet maudit : son effet de début de combat s'applique à son porteur", () => {
+    const { cm, heroes } = setup(["gardien", "lame"], ["percepteur_os"]);
+    heroes[0].equip(db.item("couronne_thesaurier"), "helmet");
+    cm.start();
+    expect(heroes[0].combat.corruption).toBe(5);
+    expect(heroes[1].combat.corruption).toBe(0);
+  });
+
+  it("une compétence hors des compétences actives du héros est refusée", () => {
+    const hero = new Character(db, { uid: "h1", side: "hero", data: db.hero("lame"), skills: ["taillade"] });
+    const cm = new CombatManager({ db, rng: new Rng(1), bus: new EventBus(), heroes: [hero], enemies: [new Character(db, { uid: "e1", side: "enemy", data: db.monster("percepteur_os") })] });
+    expect(cm.canUseSkill(hero, "entaille")).toBe(false);
+    expect(hero.skills.map((sk) => sk.id)).toEqual(["taillade"]);
+  });
 });

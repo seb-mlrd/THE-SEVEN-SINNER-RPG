@@ -1,0 +1,7 @@
+[
+  {"id": "premier_retour", "name": "Premier retour", "description": "Revenir vivant d'un donjon.", "condition": {"type": "dungeonsCleared", "count": 1}, "reward": {"type": "shopOffers", "amount": 1}},
+  {"id": "cendres", "name": "Ce qui reste des cendres", "description": "Subir une première défaite.", "condition": {"type": "defeats", "count": 1}, "reward": {"type": "defeatGoldKept", "percent": 25}},
+  {"id": "sans_un_mort", "name": "Sans un mort", "description": "Finir un donjon sans qu'aucun héros ne tombe.", "condition": {"type": "flawlessDungeons", "count": 1}, "reward": {"type": "xpPercent", "percent": 20}},
+  {"id": "veterans", "name": "Vétérans", "description": "Revenir de trois donjons.", "condition": {"type": "dungeonsCleared", "count": 3}, "reward": {"type": "xpPercent", "percent": 10}},
+  {"id": "premier_peche", "name": "Le premier péché", "description": "Abattre le gardien d'un péché.", "condition": {"type": "sinsDefeated", "count": 1}, "reward": {"type": "shopOffers", "amount": 1}}
+]

@@ -45,7 +45,7 @@ export function displaceLine(type: "push" | "pull", distance: number, chance?: n
   return line;
 }
 
-function effectLine(db: Db, e: Effect): string {
+export function effectLine(db: Db, e: Effect): string {
   switch (e.type) {
     case "damage": return t("itemTip.effect.damage", { amount: scaled(undefined, e.scaling, e.ratio), type: t(`tooltip.damageType.${e.damageType}`) });
     case "heal": return t("itemTip.effect.heal", { amount: scaled(e.flat, e.scaling, e.ratio) });
@@ -76,6 +76,10 @@ export function itemTooltipText(db: Db, item: ItemData, compare: ItemComparison 
   if (item.onUse && item.onUse.length > 0) {
     lines.push("", t("itemTip.onUse"));
     for (const e of item.onUse) lines.push(`• ${effectLine(db, e)}`);
+  }
+  if (item.onCombatStart && item.onCombatStart.length > 0) {
+    lines.push("", t("itemTip.onCombatStart"));
+    for (const e of item.onCombatStart) lines.push(`• ${effectLine(db, e)}`);
   }
   if (item.flavor) lines.push("", t("itemTip.flavor", { text: item.flavor }));
   if (compare) {

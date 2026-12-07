@@ -8,7 +8,10 @@ import { emptySlots } from "./Inventory";
 import { heroCharacter, type GameState, type RunState } from "./GameState";
 import { Rng, deriveSeed } from "./rng";
 import { companionOffer, rollChest, rollCombatRewards, standingHeroes, type CompanionOffer, type Rewards } from "./rooms";
+import { checkMilestones, hallBonus, records } from "./milestones";
+import { grantXp, type LevelUp } from "./progression";
 import { pickTemptation } from "./temptations";
+import type { StatModifier } from "./types";
 
 export type RoomContent =
   | { kind: "combat"; enemyIds: string[] }
@@ -85,6 +88,13 @@ export function roomContent(db: Db, state: GameState, nodeId: string): RoomConte
   }
 }
 
+/** Les monstres gagnent en PV, AD et AP de donjon en donjon, pour suivre les niveaux des héros. */
+export function monsterScaling(db: Db, dungeon: number): StatModifier[] {
+  const value = db.rules.threat.monsterStatsPerDungeon * (dungeon - 1);
+  if (value <= 0) return [];
+  return (["maxHp", "ad", "ap"] as const).map((stat) => ({ stat, type: "percent", value }));
+}
+
 export interface CombatSetup {
   nodeId: string;
   heroes: Character[];
@@ -98,7 +108,7 @@ export function combatSetup(db: Db, state: GameState, nodeId: string, enemyIds: 
   return {
     nodeId,
     heroes: standingHeroes(state).map((uid) => heroCharacter(db, state, uid)),
-    enemies: enemyIds.map((id, i) => new Character(db, { uid: `${nodeId}_e${i + 1}`, side: "enemy", data: db.monster(id) })),
+    enemies: enemyIds.map((id, i) => new Character(db, { uid: `${nodeId}_e${i + 1}`, side: "enemy", data: db.monster(id), modifiers: monsterScaling(db, run.dungeon) })),
     seed: roomSeed(run, nodeId, "combat"),
   };
 }
@@ -140,27 +150,54 @@ export interface DungeonOutcome {
   dungeon: number;
   gold: number;
   sinDefeated: string | null;
+  levelUps: LevelUp[];
+  milestones: string[]; // jalons atteints à cette occasion
 }
 
-/** Donjon terminé : l'or du run rejoint le hall, boss vaincu enregistré, donjon suivant. */
+/** Expérience de fin de donjon pour chaque héros de l'équipe, augmentée par les jalons. */
+function partyXp(db: Db, state: GameState, run: RunState, base: (standing: boolean) => number): LevelUp[] {
+  const factor = 1 + hallBonus(db, state, "xpPercent") / 100;
+  return state.party.map((uid) => grantXp(db, state, uid, base((run.heroes[uid]?.hp ?? 0) > 0) * factor));
+}
+
+/** Donjon terminé : l'or du run rejoint le hall, boss vaincu enregistré, expérience, jalons, donjon suivant. */
 export function finishDungeon(db: Db, state: GameState): DungeonOutcome {
   const run = requireRun(state);
   const sin = isBossDungeon(db, run.dungeon) ? sinForDungeon(db, run.dungeon) : null;
   if (sin && !state.defeatedSins.includes(sin.id)) state.defeatedSins.push(sin.id);
   state.gold += run.gold;
+  const rec = records(state);
+  rec.dungeonsCleared++;
+  if (state.party.every((uid) => (run.heroes[uid]?.hp ?? 0) > 0)) rec.flawlessDungeons++;
+  const { cleared, standingBonus } = db.rules.progression.xp;
+  const levelUps = partyXp(db, state, run, (standing) => cleared + (standing ? standingBonus : 0));
   state.dungeon = run.dungeon + 1;
   state.run = null;
-  return { dungeon: run.dungeon, gold: run.gold, sinDefeated: sin?.id ?? null };
+  return { dungeon: run.dungeon, gold: run.gold, sinDefeated: sin?.id ?? null, levelUps, milestones: checkMilestones(db, state) };
+}
+
+export interface DefeatOutcome {
+  goldKept: number;
+  levelUps: LevelUp[];
+  milestones: string[];
 }
 
 /**
- * Défaite (DESIGN.md § 3, provisoire) : inventaire et or du run perdus, retour au hall,
- * la progression recule au donjon qui suit le dernier boss vaincu. Le coffre et l'or du hall sont conservés.
+ * Défaite (DESIGN.md § 3) : l'inventaire du run est perdu, une part de son or rejoint le hall,
+ * un peu d'expérience est gagnée, et la progression recule au donjon qui suit le dernier boss vaincu.
+ * Le coffre et l'or du hall sont conservés.
  */
-export function failRun(db: Db, state: GameState): void {
+export function failRun(db: Db, state: GameState): DefeatOutcome {
+  const run = requireRun(state);
   state.runInventory.splice(0, state.runInventory.length, ...emptySlots());
+  const share = Math.min(1, db.rules.defeat.goldKept + hallBonus(db, state, "defeatGoldKept") / 100);
+  const goldKept = Math.floor(run.gold * share);
+  state.gold += goldKept;
+  records(state).defeats++;
+  const levelUps = partyXp(db, state, run, () => db.rules.progression.xp.defeat);
   state.dungeon = state.defeatedSins.length * db.rules.dungeonsPerSin + 1;
   state.run = null;
+  return { goldKept, levelUps, milestones: checkMilestones(db, state) };
 }
 
 function requireRun(state: GameState): RunState {

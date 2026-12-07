@@ -16,8 +16,8 @@
     "text": "Un coffre cerclé de fer, scellé de cire noire. Quelque chose cliquette à l'intérieur, comme des dents ou des bijoux.",
     "choices": [
       { "label": "Briser le sceau",
-        "outcome": { "text": "Le sceau cède. Au fond du coffre, une pièce d'équipement ouvragée, tiède comme si quelqu'un venait de l'ôter.",
-          "effects": [{ "type": "loot", "count": 1, "equipment": true }, { "type": "corruption", "amount": 10, "target": "chosen" }] },
+        "outcome": { "text": "Le sceau cède. Au fond du coffre, une pièce d'or ouvragé, tiède comme si quelqu'un venait de l'ôter. Elle porte une malédiction : on le sent en la touchant.",
+          "effects": [{ "type": "loot", "count": 1, "pool": ["couronne_thesaurier", "anneau_dore", "ecu_avare"] }, { "type": "corruption", "amount": 5, "target": "chosen" }] },
         "risk": { "chance": 0.33, "text": "Le couvercle se soulève de lui-même. Le coffre a faim.",
           "effects": [{ "type": "combat", "enemyIds": ["mimique"] }] } }
     ]

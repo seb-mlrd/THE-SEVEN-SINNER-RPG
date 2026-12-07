@@ -10,6 +10,7 @@ import type { ItemStack } from "../core/types";
 import type { HallReport } from "./HallScene";
 import { itemTooltipText } from "./ItemTooltip";
 import { playMusic } from "./music";
+import { progressLines } from "./progressText";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, panel, text } from "./ui";
@@ -227,6 +228,7 @@ export class RoomScene extends Phaser.Scene {
       lines.push(`${defeated} ${left}`);
     }
     lines.push(t("hall.dungeonCleared", { dungeon: outcome.dungeon, gold: outcome.gold }));
+    lines.push(...progressLines(db, state, outcome.levelUps, outcome.milestones));
     const report: HallReport = { title: t("hall.return.title"), lines };
     this.scene.start("HallScene", { report });
   }

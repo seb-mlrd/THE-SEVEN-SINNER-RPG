@@ -12,6 +12,7 @@ import { collectGold, collectItem, healParty, recruitHero } from "../rooms";
 import { accessibleNodes, combatRewards, combatSetup, completeRoom, failRun, finishDungeon, roomContent, startRun, storeCombatResult } from "../run";
 import { buy, shopStock } from "../shop";
 import { corruptionOf } from "../corruption";
+import { chooseUpgrade, upgradeOffers } from "../progression";
 import { needsHeroChoice, resolveTemptation } from "../temptations";
 
 export interface SimOptions {
@@ -98,8 +99,14 @@ function startingState(db: Db, seed: number, party: string[] | undefined): GameS
 }
 
 // ─── IA de hall ───────────────────────────────────────────────────
-/** Entre deux donjons : équiper les emplacements vides, acheter ce qui les remplit, garnir le sac de potions. */
+/** Entre deux donjons : choisir les améliorations, équiper les emplacements vides, acheter ce qui les remplit, garnir le sac de potions. */
 function hallStep(db: Db, state: GameState): void {
+  // Améliorations : toujours la première proposée.
+  for (const h of state.heroes) {
+    for (let offers = upgradeOffers(db, state, h.uid); offers.length > 0; offers = upgradeOffers(db, state, h.uid)) {
+      chooseUpgrade(db, state, h.uid, offers[0].skill);
+    }
+  }
   equipEmptySlots(db, state);
   for (const offer of shopStock(db, state)) {
     if (offer.kind !== "equipment" || offer.soldOut || state.gold < offer.price) continue;

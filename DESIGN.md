@@ -263,6 +263,11 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
 
 - [x] **Durée de la progression** : 3 donjons par péché, 10 étages chacun (§ 3) — validé
 - [ ] **Méta-progression** : 50 % de l'or conservé à la défaite, améliorations permanentes du hall débloquées par des jalons (§ 3)
+  - Implémentée (phase 13). Choix faits :
+    - À la défaite, 50 % de l'or du run (arrondi à l'inférieur) rejoint le hall. Les héros gagnent aussi un peu d'expérience (40).
+    - Les jalons sont décrits dans `milestones.json` : une condition (donjons finis, donjons finis sans héros à terre, défaites, péchés vaincus) et un bonus de hall permanent (équipement de plus chez le Colporteur, % d'or gardé à la défaite, % d'expérience). Il y a 5 jalons : Premier retour (+1 équipement), Ce qui reste des cendres (1re défaite : +25 % d'or gardé), Sans un mort (+20 % d'expérience), Vétérans (3 donjons : +10 % d'expérience), Le premier péché (+1 équipement).
+    - Pas de recrue au hall ni de case de coffre en plus : le coffre est déjà illimité, et recruter au hall demande un écran à part. Ces bonus restent possibles plus tard, comme nouveaux types de `HallBonus`.
+    - Les jalons se consultent depuis le bouton « Jalons » du hall ; un jalon atteint est annoncé dans le compte rendu de retour.
 - [ ] **Salles Tentation** et nouveaux poids des salles (§ 4)
   - Implémentées (phase 12), avec les poids proposés (Monstres 45, Trésor 15, Soin 15, Compagnon 10, Tentation 15). Choix faits :
     - Les choix sont décrits dans `temptations.json` avec un type d'effet à part, `RunEffect` (or, Corruption, % de PV, objets tirés, objet précis, combat imprévu), et non avec les `Effect` de combat : ces effets s'appliquent hors combat, à l'état du run, sans lanceur ni cible en combat.
@@ -272,7 +277,21 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
     - Le combat imprévu (la Mimique du coffre scellé) se joue dans la salle, et ses récompenses suivent la règle d'un combat ordinaire.
     - Le joueur garde l'objet du coffre scellé et de la balance dans son sac ; il n'y a pas encore d'objet maudit (phase 13), le coffre donne donc un équipement tiré au hasard, plus 10 de Corruption.
 - [ ] **Niveaux** : niveau max 10, choix entre 2 améliorations par niveau, 4 compétences actives au plus (§ 5)
+  - Implémentés (phase 13). Chiffres dans `rules.json` (`progression`), provisoires. Choix faits :
+    - Expérience à la fin d'un donjon : 100 par héros de l'équipe, +50 s'il est resté debout ; 40 à la défaite. Seuils cumulés 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700 (niveau 10 vers le 18e donjon).
+    - Le niveau se déduit de l'expérience. Chaque niveau au-delà du premier ajoute la croissance de la classe (`growth`), par exemple +5 PV, +1 AD, +2 défense, +1 résistance magique pour le Gardien.
+    - Le choix d'amélioration se fait au hall, dans l'écran « Compétences » ouvert depuis la fiche du héros (le bouton est signalé quand un choix attend). Les 2 améliorations proposées sont tirées avec la seed de la partie, du héros et du nombre d'améliorations déjà prises : recharger ne les change pas. Celle qui n'est pas prise peut revenir au niveau suivant.
+    - Réserve de 5 améliorations par classe (`upgrades` dans `heroes.json`) : 3 versions améliorées de compétences de départ et 2 nouvelles compétences, dont une à partir du niveau 3. Elle s'épuise vers le niveau 6 ; les niveaux suivants ne donnent que la croissance de stats tant que la réserve n'est pas agrandie.
+    - Une version améliorée remplace l'ancienne compétence, à la même place parmi les compétences actives. Une nouvelle compétence devient active s'il reste une place, sinon le joueur choisit au hall laquelle retirer (4 actives au plus, 1 au moins, jamais pendant un run).
+    - **Couteau lancé revient** comme nouvelle compétence de la Lame (3 mana, depuis 2-4).
+    - Une recrue rejoint au niveau du héros le moins avancé de l'équipe, avec ses choix d'amélioration en attente.
+    - **Montée en puissance des monstres** (nouvelle règle, `threat.monsterStatsPerDungeon`) : +9 % de PV max, AD et AP par donjon au-delà du premier, boss compris. Sans elle, les niveaux rendaient la campagne trop facile (97 % de réussite dans la simulation). Avec elle : 78 % (équipe de départ), 88 % (équipe à 4), et 76 % / 87 % en acceptant les tentations.
 - [ ] **Objets à contrepartie et objets maudits**, prix des objets (§ 6)
+  - Implémentés (phase 13), en données uniquement. Choix faits :
+    - 4 objets à contrepartie, vendus par le Colporteur à partir du donjon 2 ou 3 et trouvables en coffre : Lame de l'usurier (+6 AD, −4 défense), Heaume avide (+14 PV, −2 vitesse), Bracelet de sang (+5 AP, −6 PV), Cuirasse de plomb (+9 défense, −2 vitesse).
+    - 3 objets maudits de l'Avarice, jamais vendus ni tirés au hasard dans les coffres : Couronne du thésaurier, Anneau doré, Écu de l'avare. Ils donnent leur Corruption par un champ générique d'équipement, `onCombatStart` (effets appliqués au porteur au début de chaque combat), avec l'effet `corrupt` : +4 ou +5 par combat. Ils se revendent.
+    - On les trouve dans le coffre scellé (tentation), qui donne désormais un objet maudit tiré dans une liste (`pool` de l'effet `loot`) et 5 de Corruption, ou la Mimique une fois sur 3.
+    - « +25 % d'or gagné » (Bourse sans fond) n'existe pas : il n'y a pas de stat d'or.
 - [ ] **Intentions ennemies** : choisies au début du round, nouveau choix si l'intention devient impossible (§ 7)
   - Implémenté (phase 10). Choix faits : une intention jouée, ou perdue (étourdissement, mort), disparaît aussitôt. La cible et les dégâts prévus sont recalculés à chaque affichage (buffs, morts) ; une compétence de zone affiche « → N cibles ». Le badge au-dessus de l'ennemi montre la famille d'action (Frappe, Frappe de zone, Maléfice, Soin, Renfort, Avance, Attend), les dégâts prévus et la cible. Au survol, l'infobulle détaille la compétence et les cibles sont encadrées. Les héros joués par l'IA (simulation) n'annoncent rien.
 - [ ] **Déplacements** `push` et `pull`, boss immobiles (§ 7)

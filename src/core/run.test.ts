@@ -86,22 +86,22 @@ describe("run", () => {
     s.dungeon = 5;
     startRun(db, s);
     s.run!.gold = 40;
-    expect(finishDungeon(db, s)).toEqual({ dungeon: 5, gold: 40, sinDefeated: "avarice" });
+    expect(finishDungeon(db, s)).toMatchObject({ dungeon: 5, gold: 40, sinDefeated: "avarice" });
     expect(s.gold).toBe(40);
     expect(s.dungeon).toBe(6);
     expect(s.defeatedSins).toEqual(["avarice"]);
     expect(s.run).toBeNull();
   });
 
-  it("défaite : inventaire et or du run perdus, retour au donjon qui suit le dernier boss", () => {
+  it("défaite : inventaire perdu, une part de l'or du run gardée, retour au donjon qui suit le dernier boss", () => {
     const s = newGame(db, 1);
     s.dungeon = 3;
     s.gold = 10;
     startRun(db, s);
     s.run!.gold = 99;
-    failRun(db, s);
+    expect(failRun(db, s).goldKept).toBe(Math.floor(99 * db.rules.defeat.goldKept));
     expect(s.runInventory.every((x) => x === null)).toBe(true);
-    expect(s.gold).toBe(10);
+    expect(s.gold).toBe(10 + Math.floor(99 * db.rules.defeat.goldKept));
     expect(s.dungeon).toBe(1);
     s.defeatedSins = ["avarice"];
     s.dungeon = 8;
@@ -119,5 +119,17 @@ describe("run", () => {
       if (outcome === "cleared") { cleared++; expect(s.dungeon).toBe(2); }
     }
     expect(cleared).toBeGreaterThan(0);
+  });
+
+  it("les monstres gagnent en PV, AD et AP de donjon en donjon", () => {
+    const s = newGame(db, 1);
+    startRun(db, s);
+    const first = combatSetup(db, s, "f1_0", ["gobelin_thesauriseur"]).enemies[0];
+    s.run!.dungeon = 3;
+    const third = combatSetup(db, s, "f1_0", ["gobelin_thesauriseur"]).enemies[0];
+    const factor = 1 + (2 * db.rules.threat.monsterStatsPerDungeon) / 100;
+    expect(first.getStat("maxHp")).toBe(db.monster("gobelin_thesauriseur").baseStats.maxHp);
+    expect(third.getStat("maxHp")).toBe(Math.round(first.getStat("maxHp") * factor));
+    expect(third.combat.hp).toBe(third.getStat("maxHp"));
   });
 });

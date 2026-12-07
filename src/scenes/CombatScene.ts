@@ -18,6 +18,7 @@ import { skillTooltipText } from "./combat/SkillTooltip";
 import { TurnOrderBar } from "./combat/TurnOrderBar";
 import { FEET_Y, UnitView, type Highlight } from "./combat/UnitView";
 import { corruptionLines } from "./corruptionText";
+import { progressLines } from "./progressText";
 import type { HallReport } from "./HallScene";
 import { itemTooltipText } from "./ItemTooltip";
 import { combatTrack, playJingle, playMusic } from "./music";
@@ -358,9 +359,12 @@ export class CombatScene extends Phaser.Scene {
       const notes = corruptionLines(db, state, corruption);
       this.scene.start("RoomScene", { nodeId: this.nodeId, content: { kind: "rewards", rewards, bossId, notes } });
     } else {
-      failRun(db, state);
+      const defeat = failRun(db, state);
       session.save();
-      const report: HallReport = { title: t("hall.defeat.title"), lines: [t("hall.defeat.text"), ...corruptionLines(db, state, corruption)] };
+      const lines = [t("hall.defeat.text"), ...corruptionLines(db, state, corruption)];
+      if (defeat.goldKept > 0) lines.push(t("hall.defeatGold", { gold: defeat.goldKept }));
+      lines.push(...progressLines(db, state, defeat.levelUps, defeat.milestones));
+      const report: HallReport = { title: t("hall.defeat.title"), lines };
       this.scene.start("HallScene", { report });
     }
   }

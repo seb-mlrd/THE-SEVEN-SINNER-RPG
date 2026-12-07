@@ -123,10 +123,10 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 **Acceptation :** un run traverse au moins une Tentation ; accepter a un coût visible qui suit le héros après le donjon.
 
 ### Phase 13 — Progression des héros et objets
-- [ ] **Niveaux** (`DESIGN.md` § 5) : expérience gagnée par donjon ; à chaque niveau, choix entre 2 améliorations (nouvelle compétence ou version améliorée d'une compétence)
-- [ ] **Objets à contrepartie** et **objets maudits** du péché (`DESIGN.md` § 6) : au moins 6 nouveaux objets, uniquement en données
-- [ ] **Méta-progression à la défaite** (`DESIGN.md` § 3) : une partie de l'or est conservée et des déblocages permanents au hall
-- [ ] Tests : gain d'expérience et passage de niveau, conservation partielle de l'or
+- [x] **Niveaux** (`DESIGN.md` § 5) : expérience gagnée par donjon ; à chaque niveau, choix entre 2 améliorations (nouvelle compétence ou version améliorée d'une compétence)
+- [x] **Objets à contrepartie** et **objets maudits** du péché (`DESIGN.md` § 6) : au moins 6 nouveaux objets, uniquement en données
+- [x] **Méta-progression à la défaite** (`DESIGN.md` § 3) : une partie de l'or est conservée et des déblocages permanents au hall
+- [x] Tests : gain d'expérience et passage de niveau, conservation partielle de l'or
 
 **Acceptation :** deux runs avec les mêmes héros de départ peuvent mener à des équipes nettement différentes.
 

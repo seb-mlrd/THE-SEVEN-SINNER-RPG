@@ -3,6 +3,7 @@ import { Character, canEquip, emptyEquipment } from "./Character";
 import type { Db } from "./db";
 import { Inventory, emptySlots, type Slot } from "./Inventory";
 import { nameForNewHero } from "./names";
+import { activeSkills, heroLevel } from "./progression";
 import { addStack, takeStack } from "./stacks";
 import { STAT_KEYS } from "./stats";
 import type { Equipment, EquipmentSlotKey, ItemId, ItemStack, StatKey } from "./types";
@@ -17,6 +18,10 @@ export interface HeroInstance {
   equipment: Equipment;
   corruption?: number;          // jauge de Corruption (DESIGN.md § 11), 0 si absente
   vices?: string[];             // ids de vices.json, permanents
+  xp?: number;                  // expérience cumulée (DESIGN.md § 5) ; le niveau s'en déduit
+  upgrades?: string[];          // améliorations choisies, dans l'ordre (compétences de heroes.json)
+  pendingUpgrades?: number;     // niveaux gagnés dont l'amélioration n'est pas encore choisie
+  activeSkills?: string[];      // compétences emportées en combat (4 au plus) ; absent = les premières connues
 }
 
 export interface RunHeroState {
@@ -48,6 +53,8 @@ export interface GameState {
   hallIntroSeen?: boolean;      // le texte d'accueil et l'aide du hall ont été refermés
   shop?: { visit: number; bought: ItemId[] }; // équipements achetés à la boutique pendant ce passage au hall
   indulgencesBought?: number;   // indulgences achetées au Colporteur depuis le début : leur prix monte
+  records?: { dungeonsCleared: number; flawlessDungeons: number; defeats: number }; // pour les jalons
+  milestones?: string[];        // jalons atteints (milestones.json) : leurs bonus de hall sont permanents
   run: RunState | null;
 }
 
@@ -84,7 +91,12 @@ export function findHero(state: GameState, uid: string): HeroInstance {
 export function heroCharacter(db: Db, state: GameState, uid: string): Character {
   const h = findHero(state, uid);
   const run = state.run?.heroes[uid];
-  return new Character(db, { uid, side: "hero", data: db.hero(h.heroId), name: h.firstName, equipment: h.equipment, vices: h.vices, combat: run ? { hp: run.hp, mana: run.mana } : undefined });
+  return new Character(db, { ...heroTraits(db, h), uid, side: "hero", data: db.hero(h.heroId), name: h.firstName, equipment: h.equipment, combat: run ? { hp: run.hp, mana: run.mana } : undefined });
+}
+
+/** Ce que la progression ajoute au personnage : vices, niveau, compétences actives. */
+function heroTraits(db: Db, h: HeroInstance): { vices: readonly string[]; level: number; skills: readonly string[] } {
+  return { vices: h.vices ?? [], level: heroLevel(db, h), skills: activeSkills(db, h) };
 }
 
 export function runInventory(state: GameState): Inventory {
@@ -131,8 +143,8 @@ export function equipPreview(db: Db, state: GameState, heroUid: string, itemId: 
   const slot = defaultSlotFor(db, hero, itemId);
   if (!slot) return null;
   const data = db.hero(hero.heroId);
-  const now = new Character(db, { uid: heroUid, side: "hero", data, equipment: hero.equipment, vices: hero.vices });
-  const then = new Character(db, { uid: heroUid, side: "hero", data, equipment: { ...hero.equipment, [slot]: itemId }, vices: hero.vices });
+  const now = new Character(db, { ...heroTraits(db, hero), uid: heroUid, side: "hero", data, equipment: hero.equipment });
+  const then = new Character(db, { ...heroTraits(db, hero), uid: heroUid, side: "hero", data, equipment: { ...hero.equipment, [slot]: itemId } });
   const changes = STAT_KEYS
     .map((stat) => ({ stat, before: now.getStat(stat), after: then.getStat(stat) }))
     .filter((c) => c.before !== c.after);

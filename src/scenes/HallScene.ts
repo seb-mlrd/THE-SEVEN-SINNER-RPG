@@ -10,12 +10,14 @@ import { hallVariant } from "../core/flavor";
 import { t, variantCount } from "../core/i18n";
 import { fullName } from "../core/names";
 import { startRun } from "../core/run";
+import { heroLevel, upgradeOffers } from "../core/progression";
 import { STAT_KEYS } from "../core/stats";
 import { viceLines } from "./corruptionText";
 import { Dialog } from "./Dialog";
 import { heroComparison, itemTooltipText } from "./ItemTooltip";
 import { sinDefinite } from "./lore";
 import { playMusic } from "./music";
+import { milestoneList } from "./progressText";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, panel, text } from "./ui";
@@ -89,7 +91,10 @@ export class HallScene extends Phaser.Scene {
   private drawActions(selected: string): void {
     const { state } = session;
     const ambience = hallVariant(state, variantCount("hall.ambience"));
-    if (ambience > 0) text(this, 8, ACTIONS_Y + 8, t(`hall.ambience.${ambience}`), { size: 8, color: COLORS.dim, wrap: W - 280 });
+    if (ambience > 0) text(this, 8, ACTIONS_Y + 8, t(`hall.ambience.${ambience}`), { size: 8, color: COLORS.dim, wrap: W - 400 });
+    new Button(this, W - 384, ACTIONS_Y, 120, 28, t("hall.milestones"), () => new Dialog(this, {
+      title: t("hall.milestonesTitle"), body: milestoneList(session.db, session.state), width: 460, buttons: [{ label: t("hall.continue"), onClick: () => {} }],
+    }));
     new Button(this, W - 256, ACTIONS_Y, 120, 28, t("hall.shop"), () => this.scene.start("ShopScene", { selected }));
     new Button(this, W - 128, ACTIONS_Y, 120, 28, t("hall.depart"), () => this.confirmDepart());
   }
@@ -194,6 +199,11 @@ export class HallScene extends Phaser.Scene {
     // Nom et titre : la biographie s'affiche au survol du nom.
     const name = text(this, x, TOP + 5, fullName(hero), { size: 10, color: COLORS.gold });
     text(this, x, TOP + 18, t("hall.heroTitle", { class: data.name, title: data.title }), { size: 8, color: COLORS.dim });
+    // Niveau, et l'écran des compétences (signalé quand une amélioration attend d'être choisie).
+    text(this, SHEET_X + SHEET_W - 6, TOP + 5, t("hall.level", { level: heroLevel(db, hero) }), { size: 9, origin: 1, originY: 0, color: COLORS.gold });
+    const pending = upgradeOffers(db, state, uid).length > 0;
+    new Button(this, SHEET_X + SHEET_W - 96, TOP + 17, 90, 14, t(pending ? "hall.skillsPending" : "hall.skills"), () => this.scene.start("SkillsScene", { uid }), 8)
+      .setSelected(pending);
     const bio = this.biography(uid);
     if (bio) {
       name.setInteractive();

@@ -1,6 +1,7 @@
 // Boutique du hall (DESIGN.md § 9) : stock tiré avec la seed à chaque retour au hall, achat et revente.
 import type { Db } from "./db";
 import type { GameState } from "./GameState";
+import { hallBonus } from "./milestones";
 import { Rng, deriveSeed } from "./rng";
 import { addStack, takeStack } from "./stacks";
 import type { ItemId } from "./types";
@@ -42,7 +43,8 @@ function equipmentOffers(db: Db, state: GameState): ItemId[] {
   const pool = equipmentPool(db, state).map((id) => db.item(id));
   const rng = new Rng(deriveSeed(state.seed, "shop", visit(state)));
   const picked: ItemId[] = [];
-  while (picked.length < db.rules.shop.equipmentOffers && picked.length < pool.length) {
+  const count = db.rules.shop.equipmentOffers + hallBonus(db, state, "shopOffers");
+  while (picked.length < count && picked.length < pool.length) {
     const left = pool.filter((i) => !picked.includes(i.id));
     picked.push(rng.weighted(left.map((i) => ({ value: i.id, weight: Math.max(1, i.lootWeight ?? 0) }))));
   }

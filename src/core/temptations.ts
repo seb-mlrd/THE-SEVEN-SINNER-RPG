@@ -81,7 +81,9 @@ function applyRunEffect(db: Db, state: GameState, run: RunState, rng: Rng, e: Ru
       }
       return;
     case "loot":
-      for (let i = 0; i < e.count; i++) addStack(out.items, lootableItem(db, rng, run.dungeon, e.equipment ?? false), 1);
+      for (let i = 0; i < e.count; i++) {
+        addStack(out.items, e.pool?.length ? rng.pick(e.pool) : lootableItem(db, rng, run.dungeon, e.equipment ?? false), 1);
+      }
       return;
     case "item":
       addStack(out.items, e.itemId, e.qty ?? 1);

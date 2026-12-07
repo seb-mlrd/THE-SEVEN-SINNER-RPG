@@ -7,8 +7,16 @@
     "extraEdgeChance": 0.35,
     "roomWeights": { "monsters": 45, "loot": 15, "heal": 15, "companion": 10, "temptation": 15 }
   },
-  "threat": { "base": 3, "perDungeon": 1.2, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4 },
+  "threat": { "base": 3, "perDungeon": 1.2, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4, "monsterStatsPerDungeon": 9 },
   "healRoomPercent": 40,
+  "progression": {
+    "maxLevel": 10,
+    "xpForLevel": [100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700],
+    "xp": { "cleared": 100, "standingBonus": 50, "defeat": 40 },
+    "upgradeChoices": 2,
+    "maxActiveSkills": 4
+  },
+  "defeat": { "goldKept": 0.5 },
   "corruption": {
     "max": 100,
     "onFall": 15,

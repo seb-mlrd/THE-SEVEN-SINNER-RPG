@@ -4,5 +4,8 @@
   { "id": "regeneration", "name": "Régénération", "kind": "hot", "stackable": false, "harmful": false },
   { "id": "etourdissement", "name": "Étourdissement", "kind": "stun", "stackable": false, "harmful": true },
   { "id": "rage", "name": "Rage", "kind": "modifier", "modifiers": [{ "stat": "ad", "type": "percent", "value": 30 }], "stackable": false, "harmful": false },
-  { "id": "provocation", "name": "Provocation", "kind": "taunt", "modifiers": [{ "stat": "defense", "type": "percent", "value": 20 }], "stackable": false, "harmful": false }
+  { "id": "provocation", "name": "Provocation", "kind": "taunt", "modifiers": [{ "stat": "defense", "type": "percent", "value": 20 }], "stackable": false, "harmful": false },
+  { "id": "rempart", "name": "Rempart", "kind": "modifier", "modifiers": [{ "stat": "defense", "type": "percent", "value": 30 }, { "stat": "magicRes", "type": "percent", "value": 20 }], "stackable": false, "harmful": false },
+  { "id": "affaibli", "name": "Affaibli", "kind": "modifier", "modifiers": [{ "stat": "ad", "type": "percent", "value": -25 }, { "stat": "ap", "type": "percent", "value": -25 }], "stackable": false, "harmful": true },
+  { "id": "brulure", "name": "Brûlure", "kind": "dot", "damageType": "magic", "stackable": true, "maxStacks": 2, "harmful": true }
 ]

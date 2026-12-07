@@ -1,6 +1,6 @@
 // Machine à états du combat :
 // START → ROUND_START (intentions ennemies) → TURN_START → AWAIT_ACTION → RESOLVE → CHECK_END → TURN_START ... → END
-import type { Character } from "../Character";
+import { EQUIPMENT_SLOTS, type Character } from "../Character";
 import type { Db } from "../db";
 import type { EventBus, IntentInfo } from "../events";
 import type { Inventory } from "../Inventory";
@@ -64,13 +64,21 @@ export class CombatManager implements Lines {
   start(): void {
     if (this.phase !== "START") return;
     this.ctx.bus.emit("combat_started", { heroIds: this.heroes.map((u) => u.uid), enemyIds: this.enemies.map((u) => u.uid) });
+    // Équipement à effet de début de combat (objets maudits) : appliqué à son porteur.
+    for (const hero of this.heroes) {
+      for (const key of EQUIPMENT_SLOTS) {
+        const id = hero.equipment[key];
+        const effects = id ? this.ctx.db.item(id).onCombatStart : undefined;
+        if (effects) applyEffects(effects, hero, hero, this.ctx);
+      }
+    }
     this.phase = "ROUND_START";
     this.advance();
   }
 
   // ─── Requêtes pour l'affichage et l'IA ──────────────────────────
   canUseSkill(unit: Character, skillId: string): boolean {
-    return unit.data.skills.includes(skillId) && canUseSkill(this, unit, this.ctx.db.skill(skillId), this.ctx);
+    return unit.skillIds.includes(skillId) && canUseSkill(this, unit, this.ctx.db.skill(skillId), this.ctx);
   }
   /** Position actuelle de l'unité dans sa ligne (1 à 4), null si elle n'y est plus. */
   position(unit: Character): Position | null {

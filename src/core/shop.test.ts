@@ -102,7 +102,8 @@ describe("boutique du hall", () => {
     state.dungeon = 2;
     expect(equipmentPool(testDb, state)).not.toContain("lame_test");
     state.dungeon = 3;
-    expect(equipmentPool(testDb, state)).toEqual([...testDb.rules.shop.baseEquipment, "lame_test"]);
+    expect(equipmentPool(testDb, state)).toContain("lame_test");
+    expect(equipmentPool(testDb, state).slice(0, testDb.rules.shop.baseEquipment.length)).toEqual(testDb.rules.shop.baseEquipment);
     // L'objet débloqué finit par sortir dans un arrivage.
     let seen = false;
     for (let run = 0; run < 40 && !seen; run++) {

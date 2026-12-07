@@ -68,6 +68,7 @@ export interface ItemData {
   flavor?: string;           // ligne d'ambiance sous les stats, dans l'infobulle
   price?: number;            // prix à la boutique du hall (achat, et revente à sellRatio) ; absent = ni vendu ni rachetable
   minDungeon?: number;       // équipement : le Colporteur peut le proposer à partir de ce donjon (en plus du set de base)
+  onCombatStart?: Effect[];  // équipement : appliqué à son porteur au début de chaque combat (objets maudits : `corrupt`)
 }
 
 /** Une pile d'objets (case d'inventaire, coffre, objets volés). */
@@ -131,6 +132,15 @@ export interface HeroData {    // la classe de héros, dans heroes.json
   sprite: string;
   baseStats: Stats;
   skills: SkillId[];
+  growth: Partial<Stats>;    // gain fixe à chaque niveau au-delà du premier (DESIGN.md § 5)
+  upgrades: SkillUpgrade[];  // réserve d'améliorations proposées aux passages de niveau
+}
+
+/** Amélioration de classe : une nouvelle compétence, ou la version améliorée d'une compétence connue (`replaces`). */
+export interface SkillUpgrade {
+  skill: SkillId;
+  replaces?: SkillId;
+  minLevel?: number;         // proposée à partir de ce niveau
 }
 
 export interface MonsterData { // dans monsters.json
@@ -185,7 +195,7 @@ export type RunEffect =
   | { type: "gold"; amount: number }
   | { type: "corruption"; amount: number; target: "chosen" | "party" }
   | { type: "hpPercent"; percent: number; target: "chosen" | "party" } // % des PV max ; une perte laisse au moins 1 PV
-  | { type: "loot"; count: number; equipment?: boolean }                // objets tirés comme dans un coffre
+  | { type: "loot"; count: number; equipment?: boolean; pool?: ItemId[] } // objets tirés comme dans un coffre, ou au hasard dans `pool`
   | { type: "item"; itemId: ItemId; qty?: number }
   | { type: "combat"; enemyIds: string[] };                             // combat imprévu dans la salle
 
@@ -207,6 +217,28 @@ export interface TemptationData {
   title: string;
   text: string;
   choices: TemptationChoice[];
+}
+
+// ─── Jalons (méta-progression, DESIGN.md § 3) ────────────────────
+export type MilestoneCondition =
+  | { type: "dungeonsCleared"; count: number }
+  | { type: "flawlessDungeons"; count: number } // donjons finis sans héros à terre
+  | { type: "defeats"; count: number }
+  | { type: "sinsDefeated"; count: number };
+
+/** Amélioration permanente du hall ; les bonus de même type s'additionnent. */
+export type HallBonus =
+  | { type: "shopOffers"; amount: number }        // équipements en plus chez le Colporteur
+  | { type: "defeatGoldKept"; percent: number }   // points de % d'or du run conservés en plus à la défaite
+  | { type: "xpPercent"; percent: number };       // expérience gagnée en plus
+
+/** Dans milestones.json. */
+export interface MilestoneData {
+  id: string;
+  name: string;
+  description: string;
+  condition: MilestoneCondition;
+  reward: HallBonus;
 }
 
 /** Vice permanent gagné quand la Corruption atteint le seuil ; dans vices.json. */
@@ -234,8 +266,17 @@ export interface RulesData {
     perFloor: number;
     eliteMultiplier: number;
     maxEnemies: number;
+    monsterStatsPerDungeon: number; // % de PV max, AD et AP en plus pour les monstres, par donjon au-delà du premier
   };
   healRoomPercent: number;
+  progression: {
+    maxLevel: number;
+    xpForLevel: number[];     // expérience cumulée pour atteindre le niveau 2, 3… (index 0 = niveau 2)
+    xp: { cleared: number; standingBonus: number; defeat: number }; // par héros de l'équipe, à la fin d'un donjon
+    upgradeChoices: number;   // améliorations proposées à chaque niveau
+    maxActiveSkills: number;
+  };
+  defeat: { goldKept: number }; // part de l'or du run rapportée au hall à la défaite (0 à 1)
   corruption: {
     max: number;              // seuil : un vice est gagné, puis la jauge repart de 0
     onFall: number;           // gagnée par un héros qui tombe à 0 PV en combat

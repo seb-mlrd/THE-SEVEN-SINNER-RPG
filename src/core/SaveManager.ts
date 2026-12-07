@@ -65,6 +65,8 @@ function isConsistent(db: Db, s: GameState): boolean {
   for (const h of s.heroes) {
     if (!db.heroes.has(h.heroId)) return false;
     if (h.vices && !h.vices.every((id) => db.vices.has(id))) return false;
+    if (h.upgrades && !h.upgrades.every((id) => db.hero(h.heroId).upgrades.some((u) => u.skill === id))) return false;
+    if (h.activeSkills && !h.activeSkills.every((id) => db.skills.has(id))) return false;
     if (h.corruption !== undefined && (typeof h.corruption !== "number" || h.corruption < 0)) return false;
     for (const slot of EQUIPMENT_SLOTS) {
       const id = h.equipment?.[slot];
@@ -76,5 +78,6 @@ function isConsistent(db: Db, s: GameState): boolean {
   if (!s.runInventory.every((st) => st === null || db.items.has(st.itemId))) return false;
   if (!s.defeatedSins.every((id) => db.sins.some((sin) => sin.id === id))) return false;
   if (s.shop && !s.shop.bought.every((id) => db.items.has(id))) return false;
+  if (s.milestones && !s.milestones.every((id) => db.milestones.some((m) => m.id === id))) return false;
   return true;
 }

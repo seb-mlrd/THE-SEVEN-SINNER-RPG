@@ -1,8 +1,9 @@
 // Charge, indexe et valide le contenu JSON.
 import type {
-  Effect, HeroData, HeroNamePools, ItemData, MonsterData, RulesData, SinData, SkillData, StatusEffectData, TemptationData, ViceData,
+  Effect, HeroData, HeroNamePools, ItemData, MilestoneData, MonsterData, RulesData, SinData, SkillData, StatusEffectData, TemptationData, ViceData,
 } from "./types";
 import itemsJson from "../data/items.json";
+import milestonesJson from "../data/milestones.json";
 import statusesJson from "../data/statuses.json";
 import skillsJson from "../data/skills.json";
 import heroesJson from "../data/heroes.json";
@@ -22,6 +23,7 @@ export interface RawData {
   sins: SinData[];
   temptations: TemptationData[];
   vices: ViceData[];
+  milestones: MilestoneData[];
   rules: RulesData;
 }
 
@@ -35,6 +37,7 @@ export class Db {
   readonly sins: readonly SinData[];
   readonly temptations: ReadonlyMap<string, TemptationData>;
   readonly vices: ReadonlyMap<string, ViceData>;
+  readonly milestones: readonly MilestoneData[];
   readonly rules: RulesData;
 
   constructor(raw: RawData) {
@@ -49,6 +52,7 @@ export class Db {
     this.sins = raw.sins;
     this.temptations = indexById(raw.temptations);
     this.vices = indexById(raw.vices);
+    this.milestones = raw.milestones;
     this.rules = raw.rules;
   }
 
@@ -77,7 +81,7 @@ export function validateData(raw: RawData): string[] {
   const collections: [string, { id: string }[]][] = [
     ["items", raw.items], ["statuses", raw.statuses], ["skills", raw.skills],
     ["heroes", raw.heroes], ["monsters", raw.monsters], ["sins", raw.sins],
-    ["temptations", raw.temptations], ["vices", raw.vices],
+    ["temptations", raw.temptations], ["vices", raw.vices], ["milestones", raw.milestones],
   ];
   for (const [name, list] of collections) {
     const seen = new Set<string>();
@@ -104,11 +108,20 @@ export function validateData(raw: RawData): string[] {
     if (item.maxStack < 1) errors.push(`objet ${item.id} : maxStack doit être ≥ 1`);
     if (item.slot && item.maxStack !== 1) errors.push(`objet ${item.id} : un équipement doit avoir maxStack = 1`);
     checkEffects(`objet ${item.id}`, item.onUse);
+    checkEffects(`objet ${item.id}`, item.onCombatStart);
+    if (item.onCombatStart && !item.slot) errors.push(`objet ${item.id} : onCombatStart demande un équipement`);
   }
   for (const skill of raw.skills) checkEffects(`compétence ${skill.id}`, skill.effects);
   for (const hero of raw.heroes) {
     for (const s of hero.skills) checkRef(`héros ${hero.id}`, skillIds, s, "compétence");
     if (hero.firstNames.length === 0) errors.push(`héros ${hero.id} : réserve de prénoms vide`);
+    // Une amélioration remplace une compétence de départ ou une compétence apportée par une autre amélioration.
+    const reachable = new Set([...hero.skills, ...hero.upgrades.map((u) => u.skill)]);
+    for (const u of hero.upgrades) {
+      checkRef(`héros ${hero.id}`, skillIds, u.skill, "compétence");
+      if (hero.skills.includes(u.skill)) errors.push(`héros ${hero.id} : l'amélioration "${u.skill}" est déjà une compétence de départ`);
+      if (u.replaces && !reachable.has(u.replaces)) errors.push(`héros ${hero.id} : "${u.skill}" remplace une compétence inconnue de la classe "${u.replaces}"`);
+    }
   }
   const { surnames, nobleChance } = raw.heroNames;
   if (surnames.common.length === 0 || surnames.noble.length === 0) errors.push("heroes.json : réserve de noms de famille vide");
@@ -130,11 +143,19 @@ export function validateData(raw: RawData): string[] {
       if (c.risk && (c.risk.chance <= 0 || c.risk.chance > 1)) errors.push(`${where} : chance de risque hors de ]0, 1]`);
       for (const e of [...c.outcome.effects, ...(c.risk?.effects ?? [])]) {
         if (e.type === "item") checkRef(where, itemIds, e.itemId, "objet");
+        if (e.type === "loot") for (const id of e.pool ?? []) checkRef(where, itemIds, id, "objet");
         if (e.type === "combat") for (const id of e.enemyIds) checkRef(where, monsterIds, id, "monstre");
         if (e.type === "combat" && (e.enemyIds.length === 0 || e.enemyIds.length > 4)) errors.push(`${where} : un combat compte 1 à 4 ennemis`);
       }
     }
   }
+  for (const m of raw.milestones) {
+    if (!Number.isInteger(m.condition.count) || m.condition.count < 1) errors.push(`jalon ${m.id} : count doit être un entier ≥ 1`);
+  }
+  const { xpForLevel, maxLevel, maxActiveSkills } = raw.rules.progression;
+  if (xpForLevel.length < maxLevel - 1) errors.push("rules.progression : xpForLevel doit couvrir les niveaux 2 à maxLevel");
+  if (xpForLevel.some((x, i) => i > 0 && x <= xpForLevel[i - 1])) errors.push("rules.progression : xpForLevel doit être croissant");
+  for (const hero of raw.heroes) if (hero.skills.length > maxActiveSkills) errors.push(`héros ${hero.id} : plus de ${maxActiveSkills} compétences de départ`);
   for (const sin of raw.sins) if (sin.bossId) checkRef(`péché ${sin.id}`, monsterIds, sin.bossId, "boss");
   for (const h of raw.rules.start.heroes) checkRef("rules.start", heroIds, h, "héros");
   for (const s of [...raw.rules.start.hallChest, ...raw.rules.start.runInventory]) checkRef("rules.start", itemIds, s.itemId, "objet");
@@ -165,6 +186,7 @@ export const defaultRawData: RawData = {
   sins: sinsJson as unknown as SinData[],
   temptations: temptationsJson as unknown as TemptationData[],
   vices: vicesJson as unknown as ViceData[],
+  milestones: milestonesJson as unknown as MilestoneData[],
   rules: rulesJson as unknown as RulesData,
 };
 

@@ -1,6 +1,7 @@
 // Contenu et résolution des salles hors combat, récompenses de combat.
 import type { Db } from "./db";
 import { addHero, findHero, heroCharacter, runInventory, type GameState } from "./GameState";
+import { catchUp } from "./progression";
 import type { Rng } from "./rng";
 import { addStack } from "./stacks";
 import type { ItemId, ItemStack } from "./types";
@@ -94,9 +95,10 @@ export function companionOffer(db: Db, state: GameState, rng: Rng): CompanionOff
   return { kind: "recruit", heroId: rng.pick(fresh.length > 0 ? fresh : all) };
 }
 
-/** Recrute un héros pendant le run : il rejoint l'équipe avec PV et mana pleins. */
+/** Recrute un héros pendant le run : il rejoint l'équipe au niveau du moins avancé, avec PV et mana pleins. */
 export function recruitHero(db: Db, state: GameState, heroId: string): string {
   const hero = addHero(db, state, heroId);
+  catchUp(db, state, hero.uid);
   if (state.run) {
     const c = heroCharacter(db, state, hero.uid);
     state.run.heroes[hero.uid] = { hp: c.getStat("maxHp"), mana: c.getStat("maxMana") };
