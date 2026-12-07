@@ -284,7 +284,7 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
   - La salle finale (élite ou boss) donne **1 équipement garanti** en plus du butin des monstres (`loot.finalRoomEquipment` dans `rules.json`). Il est tiré selon `lootWeight` parmi les équipements.
   - `minDungeon` s'applique à **tout le butin** (coffres, tables de loot des monstres, bonus du Compagnon) : un objet de fin de partie ne tombe jamais avant son donjon.
   - Or des monstres, provisoire : Gobelin thésauriseur 8-14 (5-10 avant), il reste celui qui « laisse le plus d'or » par point de menace ; Mimique 12-22 (10-20), avec Jambières de mailles à 20 % (10 %) ; Squelette mineur 4-8 (3-6).
-  - Mesure à l'IA (donjon 1, 40 seeds, première salle accessible) : sur les donjons réussis, **111 → 138 or** en moyenne (88 à 192) et **1,5 → 2,6 équipements**, soit 2 à 3 achats chez le Colporteur. Le taux de victoire de l'IA ne change pas (30/40).
+  - Première mesure, faite avant le script de simulation (donjon 1, 40 seeds, première salle accessible) : sur les donjons réussis, **111 → 138 or** en moyenne (88 à 192) et **1,5 → 2,6 équipements**, soit 2 à 3 achats chez le Colporteur. Le taux de victoire de l'IA ne change pas (30/40).
 - [ ] **Corruption et vices** : jauge de 0 à 100, 2 vices au plus, vices permanents (§ 11)
 
 Choix faits pendant le MVP (phases 0 à 8) :
@@ -318,3 +318,21 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Titre** : « The Seven Sinners » (anglais conservé).
 - [ ] **Placement dans les rencontres** : chaque monstre déclare ses positions. Le générateur ne tire pas un monstre s'il n'a plus de place à ses positions (donc un seul Mimique par combat, au plus deux monstres de corps à corps strict), puis range les monstres de l'avant vers l'arrière.
 - [ ] **Musique** : l'écran titre joue la musique du hall. Après le jingle de victoire, l'écran de récompenses reprend la musique du donjon ; après celui de défaite, le hall reprend sa musique. La carte et les salles hors combat partagent la musique du donjon. La musique d'un boss est liée à son id dans `assets/audio/manifest.json`.
+- [ ] **Simulation d'équilibrage** (`npm run sim`, phase 11). Ce que joue le simulateur :
+  - des campagnes complètes (donjons 1 à 5 par défaut), avec un chemin tiré avec la seed sur la carte ;
+  - des héros joués par l'IA des ennemis (compétence utile au hasard), plus une potion quand un héros passe sous 35 % de PV ;
+  - entre deux donjons, une IA de hall : elle équipe les emplacements vides, achète au Colporteur ce qui les remplit, et part avec 4 potions.
+
+  C'est un joueur **médiocre** : il ne place pas ses héros, n'utilise pas les déplacements à dessein, et n'échange jamais un objet contre un meilleur. Un joueur réel devrait faire mieux.
+
+  Résultats sur 300 campagnes (seeds 1 à 300), avec les règles actuelles :
+
+  | Équipe de départ | Donjon 1 | Donjons 2 à 4 | Thésaurier | Campagne complète |
+  |---|---|---|---|---|
+  | Gardien, Lame, Prêtresse | 98 % | 99 à 100 % | 97 % | 93 % |
+  | Les 4 classes | 100 % | 100 % | 97 % | 97 % |
+  | Lame, Arcaniste | 54 % | 95 à 98 % | 86 % | 42 % |
+
+  - Les combats durent 3 à 4 rounds en moyenne, 4,2 contre le Thésaurier.
+  - L'or rapporté par donjon réussi monte de 152 (donjon 1) à 278 (donjon boss), et l'on trouve environ 4 équipements par donjon.
+  - **Constat** : même ce joueur médiocre gagne presque toujours. La difficulté ne monte presque pas d'un donjon à l'autre, et le Thésaurier n'est pas plus dur qu'une élite. L'or dépasse vite les prix du Colporteur. Le réglage du budget de menace, du Thésaurier et des prix est à faire (dernier point de la phase 11).

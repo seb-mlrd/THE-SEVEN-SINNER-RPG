@@ -69,4 +69,5 @@ src/
 npm run dev     # serveur de dev Vite
 npm run build   # build de production (doit passer sans erreur TypeScript)
 npm test        # Vitest
+npm run sim     # simulation d'équilibrage (options : npm run sim -- --help)
 ```
