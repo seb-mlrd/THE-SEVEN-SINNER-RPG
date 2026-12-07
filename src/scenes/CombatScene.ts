@@ -2,7 +2,7 @@
 import Phaser from "phaser";
 import type { Character } from "../core/Character";
 import { CombatManager, type CombatAction } from "../core/combat/CombatManager";
-import { EventBus } from "../core/events";
+import { EventBus, type EventName, type Handler } from "../core/events";
 import { runInventory } from "../core/GameState";
 import { roomVariant } from "../core/flavor";
 import { hasText, t, variantCount } from "../core/i18n";
@@ -52,6 +52,8 @@ export class CombatScene extends Phaser.Scene {
   private actionButtons: Button[] = [];
   /** Les unités qui avancent attendent la fin d'une animation de mort pour ne pas la recouvrir. */
   private moveDelay = 0;
+  /** Délai avant que le coup de l'attaquant ne porte : les réactions (dégâts, morts, barres) l'attendent. */
+  private impactDelay = 0;
   private tooltip!: Tooltip;
   private turnBar!: TurnOrderBar;
   /** Compétence survolée dans la barre d'actions : ses cibles possibles sont surlignées. */
@@ -70,6 +72,7 @@ export class CombatScene extends Phaser.Scene {
     this.mode = { kind: "busy" };
     this.hoverSkillId = null;
     this.moveDelay = 0;
+    this.impactDelay = 0;
 
     playMusic(this, combatTrack(data.enemyIds));
     const setup = combatSetup(db, state, data.nodeId, data.enemyIds);
@@ -98,6 +101,10 @@ export class CombatScene extends Phaser.Scene {
     setup.heroes.forEach((u, i) => this.addView(u, i));
     setup.enemies.forEach((u, i) => this.addView(u, i));
     this.listen();
+    // Échap annule le choix en cours (compétence, objet ou échange) et revient à la barre d'actions.
+    this.input.keyboard?.on("keydown-ESC", () => {
+      if (this.mode.kind !== "busy" && this.mode.kind !== "choose") this.selectMode({ kind: "choose" });
+    });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.bus.clear());
     this.log.push(this.introLine(data));
 
@@ -200,9 +207,13 @@ export class CombatScene extends Phaser.Scene {
     const y = BAR_Y + 42;
     const hasItems = this.cm.usableItemSlots().length > 0;
     const canSwap = this.cm.heroes.some((h) => this.cm.canSwap(active, h));
+    // Objets et Échanger deviennent « Retour » une fois ouverts : on revient aux compétences.
+    const inItems = this.mode.kind === "items" || this.mode.kind === "item";
+    const inSwap = this.mode.kind === "swap";
+    const back = () => this.selectMode({ kind: "choose" });
     this.actionButtons.push(
-      new Button(this, 10, y, 112, 22, t("combat.items"), () => this.selectMode({ kind: "items" })).setEnabled(hasItems).setSelected(this.mode.kind === "items" || this.mode.kind === "item"),
-      new Button(this, 126, y, 112, 22, t("combat.swap"), () => this.selectMode({ kind: "swap" })).setEnabled(canSwap).setSelected(this.mode.kind === "swap"),
+      new Button(this, 10, y, 112, 22, t(inItems ? "combat.back" : "combat.items"), inItems ? back : () => this.selectMode({ kind: "items" })).setEnabled(hasItems || inItems).setSelected(inItems),
+      new Button(this, 126, y, 112, 22, t(inSwap ? "combat.back" : "combat.swap"), inSwap ? back : () => this.selectMode({ kind: "swap" })).setEnabled(canSwap || inSwap).setSelected(inSwap),
       new Button(this, 242, y, 112, 22, t("combat.pass"), () => this.play({ type: "pass" })),
     );
     if (this.mode.kind === "items" || this.mode.kind === "item") {
@@ -282,8 +293,17 @@ export class CombatScene extends Phaser.Scene {
   private afterAction(): void {
     this.mode = { kind: "busy" };
     this.clearButtons();
-    this.refresh();
-    this.nextStep();
+    this.atImpact(() => {
+      this.refresh();
+      this.nextStep();
+    });
+    this.impactDelay = 0;
+  }
+
+  /** Lance fn quand le coup en cours porte (tout de suite s'il n'y a pas d'animation d'attaque). */
+  private atImpact(fn: () => void): void {
+    if (this.impactDelay > 0) this.time.delayedCall(this.impactDelay, fn);
+    else fn();
   }
 
   /** Tour du joueur : barre d'actions. Tour ennemi : court délai puis IA. Fin : récompenses ou retour au hall. */
@@ -327,16 +347,21 @@ export class CombatScene extends Phaser.Scene {
     const { db } = session;
     const bus = this.bus;
     const view = (uid: string) => this.views.get(uid);
-    bus.on("round_started", (e) => this.log.push(t("log.round", { round: e.round })));
+    // Le moteur résout l'action d'un coup ; l'affichage de ses conséquences attend l'impact de l'animation.
+    const onImpact = <K extends EventName>(type: K, handler: Handler<K>) => bus.on(type, (e) => this.atImpact(() => handler(e)));
+    onImpact("round_started", (e) => this.log.push(t("log.round", { round: e.round })));
     bus.on("action_used", (e) => {
       const who = this.name(e.unitId);
-      if (e.kind === "skill") view(e.unitId)?.playAnim("attack");
+      if (e.kind === "skill") {
+        view(e.unitId)?.playAnim("attack");
+        this.impactDelay = view(e.unitId)?.attackImpactMs() ?? 0;
+      }
       if (e.kind === "skill") this.log.push(t("log.skill", { name: who, skill: db.skill(e.skillId!).name }));
       else if (e.kind === "item") this.log.push(t("log.item", { name: who, item: db.item(e.itemId!).name }));
       else if (e.kind === "swap") this.log.push(t("log.swap", { name: who, other: this.name(e.targetIds[0]) }));
       else this.log.push(t("log.pass", { name: who }));
     });
-    bus.on("damage", (e) => {
+    onImpact("damage", (e) => {
       view(e.targetId)?.floatText(`-${e.amount}`, COLORS.blood);
       view(e.targetId)?.playAnim("hit");
       view(e.targetId)?.shake();
@@ -345,31 +370,32 @@ export class CombatScene extends Phaser.Scene {
         ? t("log.damageStatus", { target: this.name(e.targetId), amount: e.amount, status: db.status(e.statusId).name })
         : t("log.damage", { target: this.name(e.targetId), amount: e.amount }));
     });
-    bus.on("heal", (e) => {
+    onImpact("heal", (e) => {
       if (e.amount <= 0) return;
       view(e.targetId)?.floatText(`+${e.amount}`, COLORS.heal);
       this.log.push(t("log.heal", { target: this.name(e.targetId), amount: e.amount }));
     });
-    bus.on("status_applied", (e) => this.log.push(t("log.status", { target: this.name(e.targetId), status: db.status(e.statusId).name })));
-    bus.on("status_resisted", (e) => this.log.push(t("log.resisted", { target: this.name(e.targetId), status: db.status(e.statusId).name })));
-    bus.on("turn_skipped", (e) => this.log.push(t("log.stunned", { name: this.name(e.unitId) })));
-    bus.on("unit_died", (e) => {
+    onImpact("status_applied", (e) => this.log.push(t("log.status", { target: this.name(e.targetId), status: db.status(e.statusId).name })));
+    onImpact("status_resisted", (e) => this.log.push(t("log.resisted", { target: this.name(e.targetId), status: db.status(e.statusId).name })));
+    onImpact("turn_skipped", (e) => this.log.push(t("log.stunned", { name: this.name(e.unitId) })));
+    onImpact("unit_died", (e) => {
       this.moveDelay = Math.max(this.moveDelay, view(e.unitId)?.fadeOut() ?? 0);
       this.log.push(t("log.died", { name: this.name(e.unitId) }));
       this.renderTurnOrder();
     });
-    bus.on("positions_changed", (e) => {
+    onImpact("positions_changed", (e) => {
       e.heroIds.forEach((id, i) => view(id)?.moveToIndex(i, this.moveDelay));
       e.enemyIds.forEach((id, i) => view(id)?.moveToIndex(i, this.moveDelay));
       this.moveDelay = 0;
     });
-    bus.on("item_stolen", (e) => {
+    onImpact("item_stolen", (e) => {
+      view(e.thiefId)?.playAnim("theft");
       view(e.thiefId)?.floatText(db.item(e.itemId).name, COLORS.gold);
       // Un voleur peut avoir sa propre réplique (le Thésaurier) ; sinon la ligne générique.
       const key = `monster.${view(e.thiefId)?.unit.data.id}.steal`;
       const item = db.item(e.itemId).name;
       this.log.push(hasText(key) ? t(key, { item }) : t("log.stolen", { name: this.name(e.thiefId), item }));
     });
-    bus.on("items_returned", () => this.log.push(t("log.returned")));
+    onImpact("items_returned", () => this.log.push(t("log.returned")));
   }
 }

@@ -1,20 +1,26 @@
 {
   "gardien": {
     "idle":   { "file": "heroes/gardien/idle.png",   "frameWidth": 96, "frameHeight": 96, "frames": 4, "fps": 6,  "loop": true,  "footY": 78 },
-    "attack": { "file": "heroes/gardien/attack.png", "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 12, "loop": false, "footY": 72 },
-    "hit":    { "file": "heroes/gardien/hit.png",    "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 10, "loop": false, "footY": 72 },
+    "attack": { "file": "heroes/gardien/attack.png", "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 18, "loop": false, "impactFrame": 7, "footY": 72 },
+    "hit":    { "file": "heroes/gardien/hit.png",    "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 16, "loop": false, "footY": 72 },
     "death":  { "file": "heroes/gardien/death.png",  "frameWidth": 96, "frameHeight": 96, "frames": 5, "fps": 8,  "loop": false, "reverse": false, "footY": 78 }
   },
   "lame": {
     "idle":   { "file": "heroes/lame/idle.png",   "frameWidth": 96, "frameHeight": 96, "frames": 4, "fps": 6,  "loop": true,  "footX": 51, "footY": 78 },
-    "attack": { "file": "heroes/lame/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 12, "loop": false, "footX": 44, "footY": 74 },
-    "hit":    { "file": "heroes/lame/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 10, "loop": false, "footX": 44, "footY": 74 },
+    "attack": { "file": "heroes/lame/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 18, "loop": false, "impactFrame": 3, "footX": 44, "footY": 74 },
+    "hit":    { "file": "heroes/lame/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 16, "loop": false, "footX": 44, "footY": 74 },
     "death":  { "file": "heroes/lame/death.png",  "frameWidth": 96, "frameHeight": 96, "frames": 5, "fps": 8,  "loop": false, "footX": 52, "footY": 78 }
+  },
+  "pretresse": {
+    "idle":   { "file": "heroes/pretresse/idle.png",   "frameWidth": 96, "frameHeight": 96, "frames": 4, "fps": 6,  "loop": true,  "footX": 46, "footY": 78 },
+    "attack": { "file": "heroes/pretresse/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 18, "loop": false, "impactFrame": 7, "footX": 40, "footY": 74 },
+    "hit":    { "file": "heroes/pretresse/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 16, "loop": false, "footX": 40, "footY": 74 },
+    "death":  { "file": "heroes/pretresse/death.png",  "frameWidth": 96, "frameHeight": 96, "frames": 5, "fps": 8,  "loop": false, "footX": 44, "footY": 78 }
   },
   "arcaniste": {
     "idle":   { "file": "heroes/mage/idle.png",   "frameWidth": 96, "frameHeight": 96, "frames": 4, "fps": 6,  "loop": true,  "footX": 46, "footY": 78 },
-    "attack": { "file": "heroes/mage/attack.png", "frameWidth": 96, "frameHeight": 96, "frames": 6, "fps": 10, "loop": false, "footX": 46, "footY": 77 },
-    "hit":    { "file": "heroes/mage/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 10, "loop": false, "footX": 40, "footY": 74 },
+    "attack": { "file": "heroes/mage/attack.png", "frameWidth": 96, "frameHeight": 96, "frames": 6, "fps": 14, "loop": false, "impactFrame": 4, "footX": 46, "footY": 77 },
+    "hit":    { "file": "heroes/mage/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 16, "loop": false, "footX": 40, "footY": 74 },
     "death":  { "file": "heroes/mage/death.png",  "frameWidth": 96, "frameHeight": 96, "frames": 5, "fps": 8,  "loop": false, "footX": 44, "footY": 78 }
   },
   "gobelin_thesauriseur": {
@@ -22,9 +28,21 @@
     "attack": { "file": "monsters/goblin/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 12, "loop": false, "facing": "left", "footX": 40, "footY": 74 },
     "hit":    { "file": "monsters/goblin/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 10, "loop": false, "facing": "left", "footX": 40, "footY": 74 }
   },
+  "mimique": {
+    "idle":   { "file": "monsters/mimique/idle.png",   "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 8,  "loop": true, "facing": "left", "footX": 37, "footY": 70 },
+    "attack": { "file": "monsters/mimique/attack.png", "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 12, "loop": false, "facing": "left", "footX": 37, "footY": 70 },
+    "hit":    { "file": "monsters/mimique/hit.png",    "frameWidth": 96, "frameHeight": 96, "frames": 4, "fps": 8,  "loop": false, "facing": "left", "footX": 42, "footY": 76 }
+  },
   "percepteur_os": {
     "idle":   { "file": "monsters/skeleton/idle.png",   "frameWidth": 96, "frameHeight": 96, "frames": 4, "fps": 6,  "loop": true, "facing": "left", "footX": 45, "footY": 77 },
     "attack": { "file": "monsters/skeleton/attack.png", "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 12, "loop": false, "facing": "left", "footX": 39, "footY": 71 },
     "hit":    { "file": "monsters/skeleton/hit.png",    "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 10, "loop": false, "facing": "left", "footX": 39, "footY": 71 }
+  },
+  "boss_avarice": {
+    "idle":   { "file": "bosses/thesaurier/idle.png",   "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 8,  "loop": true,  "facing": "left", "footX": 45, "footY": 74 },
+    "attack": { "file": "bosses/thesaurier/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 12, "loop": false, "facing": "left", "footX": 45, "footY": 74 },
+    "hit":    { "file": "bosses/thesaurier/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 12, "loop": false, "facing": "left", "footX": 45, "footY": 74 },
+    "theft":  { "file": "bosses/thesaurier/theft.png",  "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 14, "loop": false, "facing": "left", "footX": 45, "footY": 74 },
+    "death":  { "file": "bosses/thesaurier/death.png",  "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 8,  "loop": false, "facing": "left", "footX": 45, "footY": 74 }
   }
 }

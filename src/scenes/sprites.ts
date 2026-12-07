@@ -2,7 +2,7 @@
 import Phaser from "phaser";
 import manifestJson from "../../assets/sprites/manifest.json";
 
-export type AnimState = "idle" | "attack" | "hit" | "death";
+export type AnimState = "idle" | "attack" | "hit" | "death" | "theft"; // theft : vol d'objet (Thésaurier)
 
 export interface SpriteAnimDef {
   file: string;          // chemin relatif à assets/sprites/
@@ -11,6 +11,7 @@ export interface SpriteAnimDef {
   frames: number;
   fps: number;
   loop: boolean;
+  impactFrame?: number;  // attack : frame (à partir de 0) où le coup porte ; défaut : milieu de l'animation
   reverse?: boolean;     // joue les frames de la dernière à la première
   footX?: number;        // colonne de pixels du centre du personnage dans une frame ; défaut : milieu de la frame
   footY?: number;        // ligne de pixels des pieds dans une frame (ancrage au sol) ; défaut : bas de la frame

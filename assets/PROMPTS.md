@@ -132,11 +132,30 @@ Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cu
 
 # MONSTRES — Thème : Avarice (donjons 1 à 5)
 
-Exporter en direction **West**. Animations minimales : idle, attaque, coup reçu. La mort est un fondu en transparence dans Phaser.
+Exporter en direction **West** (les monstres regardent vers la gauche, vers les héros). Animations minimales : idle, attaque, coup reçu. La mort est un fondu en transparence dans Phaser.
 
-## 5. Gobelin thésauriseur
+## Écrire un bon prompt d'action
 
-**Prompt :**
+Les descriptions courtes donnent des mouvements flous ou incohérents. Un prompt d'action efficace décrit **un seul geste**, mais en détail, en 4 parties :
+
+1. **Pose de départ** : comment le monstre se tient avant le geste.
+2. **Préparation** (anticipation) : le mouvement de recul ou d'élan avant le coup.
+3. **Le coup lui-même** : direction (vers la gauche), partie du corps qui bouge, arme utilisée.
+4. **Retour** : retour à la pose de départ, pour que l'animation puisse s'enchaîner avec l'idle.
+
+Ajoute toujours la ligne de **cohérence** à la fin :
+```
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+Si l'arme ou le corps sort du cadre pendant le mouvement, agrandis le canvas à 96×96 avant de générer.
+
+---
+
+## 5. Gobelin thésauriseur — corps à corps, positions 1-2
+
+**Prompt du personnage :**
 ```
 Same art style as the reference, but a completely different character:
 a small hunched goblin hoarder carrying an overflowing sack of tarnished gold coins on his back,
@@ -146,33 +165,80 @@ Muted desaturated palette: dark browns, cold greys, tarnished gold accents.
 Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
 ```
 
-| Animation | Méthode | Description | Statut |
-|---|---|---|---|
-| Idle | Templates → Idle | — | [ ] |
-| Attaque | Custom | `lunges forward and stabs with his rusty knife` | [ ] |
-| Coup reçu | Templates → Reactions | `flinches back, clutching his coin sack` | [ ] |
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
 
-## 6. Squelette mineur
+**Attaque :**
+```
+A small hunched goblin with a heavy coin sack on his back performs a quick sneaky stab.
+He starts crouched low, holding his rusty knife close to his chest.
+He pulls the knife back near his hip and leans his weight backwards for a short moment,
+then springs forward to the left on his front foot and thrusts the knife straight ahead at chest height,
+his arm fully extended, the coin sack swinging forward on his back from the momentum.
+He then hops back to his original crouched position, knife close to his chest again.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
 
-**Prompt :**
+**Coup reçu :**
+```
+A small hunched goblin with a coin sack on his back is struck by a blow from the left.
+His head snaps back, his body jerks backwards to the right, eyes squeezed shut,
+he clutches his coin sack protectively with his free hand so no coin falls,
+then he regains his balance and returns to his crouched stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 6. Percepteur d'os — à distance, positions 3-4
+
+Remplace l'ancien « Squelette mineur » (décision du 2026-12-04).
+
+**Prompt du personnage :**
 ```
 Same art style as the reference, but a completely different character:
 a cursed skeleton tax collector, tarnished gold coins fused into its ribcage,
-rusted heavy crossbow, tattered dark tax-collector robe with a ledger hanging at the belt,
+rusted heavy crossbow held in both hands, tattered dark tax-collector robe with a ledger hanging at the belt,
 broken chains around its arms, dull gold glow from its empty eye sockets, gaunt bony silhouette.
 Muted desaturated palette: dark browns, cold greys, tarnished gold accents.
 Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
 ```
 
-| Animation | Méthode | Description | Statut |
-|---|---|---|---|
-| Idle | Templates → Idle | — | [ ] |
-| Attaque | Custom | `swings his rusted pickaxe in a wide arc` | [ ] |
-| Coup reçu | Templates → Reactions | `rattles and staggers back, bones shaking` | [ ] |
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
 
-## 7. Mimique (Character Type : Custom)
+**Attaque :**
+```
+A skeleton in a tattered robe fires a heavy rusted crossbow.
+He starts standing still, holding the crossbow low in both bony hands.
+He raises the crossbow to shoulder height and aims straight to the left, his skull tilting down to look along the bolt,
+he holds the aim for a brief moment, then pulls the trigger:
+the bolt shoots out to the left, the crossbow kicks upward and his upper body recoils slightly backwards,
+his robe and chains sway from the recoil.
+He then lowers the crossbow back to his original resting position.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
 
-**Prompt :**
+**Coup reçu :**
+```
+A skeleton in a tattered robe holding a crossbow is struck by a blow from the left.
+His ribcage and skull rattle, his whole bony frame jolts backwards to the right,
+a few loose bone fragments and a tarnished coin shake loose,
+the chains on his arms swing wildly, then he steadies himself and returns to his standing pose, crossbow still in hand.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 7. Mimique — corps à corps, tank, position 1 (Character Type : Custom)
+
+**Prompt du personnage :**
 ```
 Same art style as the reference, but a completely different creature:
 a treasure chest mimic, rotten dark wood and corroded gold bands,
@@ -182,11 +248,45 @@ Muted desaturated palette: dark browns, cold greys, tarnished gold accents.
 Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
 ```
 
-| Animation | Méthode | Description | Statut |
-|---|---|---|---|
-| Idle | Custom | `lid slowly opening and closing, tongue twitching` | [ ] |
-| Attaque | Custom | `leaps forward and snaps its jaws shut` | [ ] |
-| Coup reçu | Custom | `jolts back, lid slamming shut, coins spilling` | [ ] |
+Pas de template pour une créature non humanoïde : tout passe par Custom.
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A treasure chest mimic with clawed wooden legs breathes slowly in place.
+Its lid lifts open slightly to reveal its jagged teeth, its tongue twitches and slides over the teeth,
+then the lid slowly lowers again almost closed. The motion is slow, heavy and menacing, looping smoothly.
+The chest body does not move from its spot.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, legs stay on the same ground line.
+```
+
+**Attaque :**
+```
+A treasure chest mimic with clawed wooden legs performs a biting lunge.
+It starts sitting still with its lid almost closed.
+It crouches down on its small legs and opens its lid wide, showing all its jagged teeth and its long tongue,
+then it leaps forward to the left in a short low jump and snaps its lid shut hard like jaws biting,
+a few tarnished coins fly out of its mouth from the impact.
+It then hops back to its original spot and settles with its lid almost closed.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, legs stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A treasure chest mimic with clawed wooden legs is struck by a blow from the left.
+Its lid slams shut, the whole chest jolts and slides backwards to the right,
+its wood creaks and splinters slightly, a few tarnished coins spill out from under the lid,
+its legs scramble to regain balance, then it settles back in place.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, legs stay on the same ground line.
+```
 
 ---
 
@@ -194,9 +294,9 @@ Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cu
 
 ## 8. Le Thésaurier — Avarice (donjon 5)
 
-Taille : la plus grande disponible. Si c'est 64px, il sera agrandi ×2 dans le jeu.
+Taille : la plus grande disponible. Si c'est 64px, il sera agrandi ×2 dans le jeu. Canvas des animations : agrandir au maximum, ses bras dépassent facilement.
 
-**Prompt :**
+**Prompt du personnage :**
 ```
 Same art style as the reference, but a completely different character:
 a towering bloated noble merchant fused with his treasure, crown made of melted gold coins,
@@ -207,15 +307,67 @@ Muted desaturated palette: dark browns, cold greys, dominant tarnished gold acce
 Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
 ```
 
-| Animation | Méthode | Description | Statut |
-|---|---|---|---|
-| Idle | Templates → Idle ou Custom | `breathing heavily, arms slowly clutching his treasures` | [ ] |
-| Attaque | Custom | `slams down with several of his arms at once` | [ ] |
-| **Vol** (mécanique) | Custom | `reaches forward with a long grasping arm and pulls something back toward him` | [ ] |
-| Coup reçu | Templates → Reactions | `recoils, coins spilling from his body` | [ ] |
-| Mort | Custom | `collapses into a pile of gold coins` | [ ] |
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| **Vol** (mécanique) | Custom (prompt ci-dessous) — PRIORITAIRE | [ ] |
+| Coup reçu | Custom, ou flash rouge dans Phaser | [ ] |
+| Mort | Custom (prompt ci-dessous) | [ ] |
 
-L'animation de vol est prioritaire. Le coup reçu peut être remplacé par un flash rouge dans Phaser.
+**Idle :**
+```
+A towering bloated merchant boss with several extra arms breathes heavily in place.
+His huge belly rises and falls slowly, his many arms slowly tighten their grip on the jewels and coin purses they hold,
+fingers twitching greedily, his melted-coin crown catching a faint glint of light.
+He does not move from his spot. The motion is slow, heavy and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A towering bloated merchant boss with several extra arms performs a crushing slam.
+He starts standing with his arms clutching his treasures.
+He raises three of his extra arms high above his head, leaning his heavy body backwards,
+then he brings all three arms crashing down together in front of him to the left, fists hitting the ground,
+his whole body lurching forward with the weight of the blow, coins bursting from his flesh on impact.
+He then slowly straightens back up and returns to his original stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Vol :**
+```
+A towering bloated merchant boss with several extra arms steals an item.
+He starts standing with his arms clutching his treasures.
+One of his extra arms stretches unnaturally long, reaching far out to the left, fingers spread wide and grasping,
+the hand closes tightly around something, then the long arm pulls back toward his body,
+and he clutches the stolen item against his chest with a satisfied greedy hunch of his shoulders.
+He then returns to his original stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A towering bloated merchant boss with several extra arms is struck by a blow from the left.
+His massive body recoils backwards to the right, his arms flail and nearly drop their treasures,
+a burst of tarnished coins spills from a wound in his flesh, his crown tilts,
+then he recovers his balance and returns to his stance, clutching his treasures tighter.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Mort :**
+```
+A towering bloated merchant boss with several extra arms dies.
+His many arms let go of their jewels and coin purses one after another,
+his body sags and sinks down as if melting, his flesh crumbles into a growing pile of tarnished gold coins,
+his melted-coin crown falls and rolls on top of the pile, until only a heap of coins remains.
+Keep the exact same character design, colors and details while he collapses.
+Side view, everything stays on the same ground line.
+```
 
 ---
 
@@ -239,4 +391,5 @@ Les 6 autres péchés : leurs monstres thématiques et leurs boss. Couleur d'acc
 | Date | Personnage | Mode | Modifications du prompt | Résultat |
 |---|---|---|---|---|
 | 2026-12-04 | Gardien | Text, v3 | — | ✅ retenu |
+| 2026-12-05 | Monstres et boss | — | prompts d'action détaillés (départ → préparation → coup → retour) | — |
 | | | | | |

@@ -173,6 +173,7 @@
   "combat.pickSwap": "Choisissez l'allié voisin avec qui échanger.",
   "combat.items": "Objets",
   "combat.swap": "Échanger",
+  "combat.back": "Retour",
   "combat.pass": "Passer",
   "combat.manaCost": "{cost} mana",
   "combat.aoe": " (toute la zone)",
