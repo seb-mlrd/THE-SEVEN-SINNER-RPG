@@ -11,5 +11,6 @@
   },
   "bosses": {
     "boss_avarice": "boss_greed"
-  }
+  },
+  "sfx": {}
 }

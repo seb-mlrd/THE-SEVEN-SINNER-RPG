@@ -72,9 +72,9 @@ describe("run", () => {
     expect(equipment(map.endId)).toBeGreaterThanOrEqual(db.rules.loot.finalRoomEquipment);
   });
 
-  it("le 5e donjon finit sur le Thésaurier", () => {
+  it("le dernier donjon de l'Avarice finit sur le Thésaurier", () => {
     const s = newGame(db, 1);
-    s.dungeon = 5;
+    s.dungeon = db.rules.dungeonsPerSin;
     const run = startRun(db, s);
     const map = runMap(db, run);
     expect(findNode(map, map.endId).type).toBe("boss");
@@ -83,12 +83,13 @@ describe("run", () => {
 
   it("finir un donjon : or rapporté au hall, donjon suivant, péché vaincu au donjon boss", () => {
     const s = newGame(db, 1);
-    s.dungeon = 5;
+    const boss = db.rules.dungeonsPerSin;
+    s.dungeon = boss;
     startRun(db, s);
     s.run!.gold = 40;
-    expect(finishDungeon(db, s)).toMatchObject({ dungeon: 5, gold: 40, sinDefeated: "avarice" });
+    expect(finishDungeon(db, s)).toMatchObject({ dungeon: boss, gold: 40, sinDefeated: "avarice" });
     expect(s.gold).toBe(40);
-    expect(s.dungeon).toBe(6);
+    expect(s.dungeon).toBe(boss + 1);
     expect(s.defeatedSins).toEqual(["avarice"]);
     expect(s.run).toBeNull();
   });
@@ -104,10 +105,10 @@ describe("run", () => {
     expect(s.gold).toBe(10 + Math.floor(99 * db.rules.defeat.goldKept));
     expect(s.dungeon).toBe(1);
     s.defeatedSins = ["avarice"];
-    s.dungeon = 8;
+    s.dungeon = db.rules.dungeonsPerSin + 2;
     startRun(db, s);
     failRun(db, s);
-    expect(s.dungeon).toBe(6);
+    expect(s.dungeon).toBe(db.rules.dungeonsPerSin + 1);
   });
 
   it("un donjon complet se joue de bout en bout à l'IA", () => {

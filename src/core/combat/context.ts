@@ -1,3 +1,4 @@
+import type { Character } from "../Character";
 import type { Db } from "../db";
 import type { EventBus } from "../events";
 import type { Inventory } from "../Inventory";
@@ -11,4 +12,6 @@ export interface EffectContext {
   bus: EventBus;
   inventory?: Inventory; // inventaire de run (objets, vol)
   lines?: Lines;         // les deux lignes du combat (déplacements) ; absent hors combat
+  /** Fait entrer un monstre dans le combat, dans le camp de `source` ; null s'il n'y a plus de place. */
+  summon?: (source: Character, monsterId: string) => Character | null;
 }

@@ -34,12 +34,20 @@ export function orderByPosition(group: readonly MonsterData[]): MonsterData[] {
   return [...group].sort((a, b) => front(a) - front(b) || back(a) - back(b));
 }
 
+export function encounterCost(db: Db, enemyIds: readonly string[]): number {
+  return enemyIds.reduce((sum, id) => sum + db.monster(id).threatCost, 0);
+}
+
 /**
+ * Rencontre d'une salle : une rencontre composée à la main du péché, si l'une tient dans le budget
+ * (avec la chance `threat.handmadeChance`) ; sinon le tirage ci-dessous.
  * Tire des monstres du péché jusqu'à épuiser le budget (4 au maximum, 1 au minimum),
  * sans dépasser les places disponibles à leurs positions.
  * Renvoie les ids dans l'ordre des positions (index 0 = position 1).
  */
 export function generateEncounter(db: Db, rng: Rng, budget: number, sinId?: string): string[] {
+  const handmade = db.encounters.filter((e) => e.sin === sinId && encounterCost(db, e.enemyIds) <= budget);
+  if (handmade.length > 0 && rng.chance(db.rules.threat.handmadeChance)) return [...rng.pick(handmade).enemyIds];
   const pool = monsterPool(db, sinId);
   if (pool.length === 0) throw new Error("Aucun monstre normal dans les données");
   const max = db.rules.threat.maxEnemies;
@@ -62,6 +70,23 @@ export function bossForDungeon(db: Db, dungeon: number): string | null {
   if (dungeon % per !== 0) return null;
   const sin = db.sins[dungeon / per - 1];
   return sin?.bossId ?? null;
+}
+
+export interface RouteStep {
+  dungeon: number;
+  status: "cleared" | "next" | "later";
+  bossId: string | null;   // le donjon boss, en fin de route
+}
+
+/** Route du péché en cours vue du hall : ses donjons jusqu'au boss, déjà finis, prochain ou à venir. */
+export function sinRoute(db: Db, nextDungeon: number): RouteStep[] {
+  const per = db.rules.dungeonsPerSin;
+  const first = Math.floor((nextDungeon - 1) / per) * per + 1;
+  return Array.from({ length: per }, (_, i) => {
+    const dungeon = first + i;
+    const status = dungeon < nextDungeon ? "cleared" : dungeon === nextDungeon ? "next" : "later";
+    return { dungeon, status, bossId: bossForDungeon(db, dungeon) };
+  });
 }
 
 /** Péché à venir pour un numéro de donjon (le prochain donjon boss). */

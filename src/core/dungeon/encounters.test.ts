@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getDb } from "../db";
 import { Rng } from "../rng";
-import { bossForDungeon, fitsPositions, generateEncounter, monsterPool, orderByPosition, sinForDungeon, threatBudget } from "./encounters";
+import { bossForDungeon, encounterCost, fitsPositions, generateEncounter, monsterPool, orderByPosition, sinForDungeon, sinRoute, threatBudget } from "./encounters";
 
 const db = getDb();
 
@@ -31,17 +31,17 @@ describe("encounters", () => {
     expect(generateEncounter(db, new Rng(8), 9)).toEqual(generateEncounter(db, new Rng(8), 9));
   });
 
-  it("le 5e donjon a le Thésaurier ; les autres n'ont pas de boss", () => {
-    expect(bossForDungeon(db, 5)).toBe("boss_avarice");
-    for (const d of [1, 2, 3, 4, 6]) expect(bossForDungeon(db, d)).toBeNull();
-    expect(bossForDungeon(db, 10)).toBeNull(); // Paresse : pas encore conçu
+  it("3 donjons par péché : le 3e a le Thésaurier ; les autres n'ont pas de boss", () => {
+    expect(db.rules.dungeonsPerSin).toBe(3);
+    expect(bossForDungeon(db, 3)).toBe("boss_avarice");
+    for (const d of [1, 2, 4, 5]) expect(bossForDungeon(db, d)).toBeNull();
     expect(sinForDungeon(db, 3)?.id).toBe("avarice");
-    expect(sinForDungeon(db, 6)?.id).toBe("paresse");
+    expect(sinForDungeon(db, 4)?.id).toBe("paresse");
   });
 
   it("les donjons de l'Avarice ne tirent que des monstres de l'Avarice", () => {
     const pool = monsterPool(db, "avarice").map((m) => m.id).sort();
-    expect(pool).toEqual(["gobelin_thesauriseur", "mimique", "percepteur_os"]);
+    expect(pool).toEqual(["gobelin_thesauriseur", "huissier_spectral", "mimique", "percepteur_os", "preteur_gages"]);
     const rng = new Rng(3);
     for (let i = 0; i < 200; i++) {
       for (const id of generateEncounter(db, rng, 12, "avarice")) expect(db.monster(id).sin).toBe("avarice");
@@ -69,5 +69,39 @@ describe("encounters", () => {
       expect(fitsPositions(group)).toBe(true);
       expect(group).toEqual(orderByPosition(group));
     }
+  });
+
+  it("rencontres composées à la main : tirées seulement si elles tiennent dans le budget, mêlées au tirage", () => {
+    const handmade = new Set(db.encounters.map((e) => e.enemyIds.join(",")));
+    const rng = new Rng(11);
+    let seen = 0;
+    for (let i = 0; i < 400; i++) {
+      const ids = generateEncounter(db, rng, 10, "avarice");
+      if (handmade.has(ids.join(","))) seen++;
+      expect(encounterCost(db, ids)).toBeLessThanOrEqual(10 + 4); // un tirage peut finir sur le monstre le moins cher
+    }
+    expect(seen).toBeGreaterThan(40);
+    // Budget trop petit pour toute rencontre écrite : jamais tirée.
+    const small = Math.min(...db.encounters.map((e) => encounterCost(db, e.enemyIds))) - 1;
+    for (let i = 0; i < 100; i++) {
+      const ids = generateEncounter(db, rng, small, "avarice");
+      expect(db.encounters.some((e) => e.enemyIds.join(",") === ids.join(",") && encounterCost(db, ids) > small)).toBe(false);
+    }
+  });
+
+  it("une rencontre écrite place chaque monstre à une de ses positions", () => {
+    for (const e of db.encounters) {
+      e.enemyIds.forEach((id, i) => expect(db.monster(id).positions).toContain(i + 1));
+    }
+  });
+
+  it("route du péché vue du hall : donjons finis, prochain, à venir, jusqu'au boss", () => {
+    expect(sinRoute(db, 2)).toEqual([
+      { dungeon: 1, status: "cleared", bossId: null },
+      { dungeon: 2, status: "next", bossId: null },
+      { dungeon: 3, status: "later", bossId: "boss_avarice" },
+    ]);
+    expect(sinRoute(db, 4).map((s) => s.dungeon)).toEqual([4, 5, 6]);
+    expect(sinRoute(db, 4)[0].status).toBe("next");
   });
 });

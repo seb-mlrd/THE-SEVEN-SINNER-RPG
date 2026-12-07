@@ -48,7 +48,7 @@ Choix provisoire pour le MVP : si toute l'équipe meurt, le run est perdu, l'inv
 ### Durée de la progression — décidé
 **3 donjons par péché** (2 normaux et le donjon boss), soit 21 donjons puis le manoir. Les donjons gardent 10 étages. Raison : 5 donjons par péché, avec 3 à 5 types de monstres, faisaient environ 40 combats contre les mêmes ennemis avant chaque boss.
 
-Pas encore appliqué dans le jeu : `dungeonsPerSin` vaut toujours 5 dans `rules.json`. Le passage à 3 est prévu en phase 14 (`PLAN.md`), avec les noms des donjons de l'Avarice et la migration des sauvegardes.
+Appliqué (phase 14) : `dungeonsPerSin` vaut 3. Les donjons de l'Avarice sont les Caves du Thésaurier, la Galerie des Créances et la Salle du Trésor. Les sauvegardes d'avant (version 1) sont converties : chaque donjon garde son péché, les donjons 1-2 deviennent le 1er, 3-4 le 2e, et le donjon boss reste le boss.
 
 ## 4. Carte d'un donjon (style Slay the Spire)
 
@@ -181,7 +181,7 @@ Une unité ne sort jamais des positions 1 à 4. Les boss sont immobiles (`immova
 
 ## 8. Les 7 péchés — boss
 
-Chaque boss impose une **règle** qui modifie le combat. Les 4 donjons avant un boss annoncent son thème : monstres liés, statuts associés, nom et ambiance des salles.
+Chaque boss impose une **règle** qui modifie le combat. Les 2 donjons avant un boss annoncent son thème : monstres liés, statuts associés, nom et ambiance des salles.
 
 | Péché | Boss (nom provisoire) | Mécanique |
 |---|---|---|
@@ -209,8 +209,10 @@ Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un p�
 | Gobelin thésauriseur | Corps à corps | 1–2 | Rapide et fragile ; frappe avec sa bourse lestée, coups bas qui font saigner. Laisse plus d'or que les autres. |
 | Mimique | Corps à corps | 1 | Coffre vivant à gros PV, lent ; morsure puissante, son couvercle peut étourdir. |
 | Squelette mineur | Distance (arbalète) | 3–4 | Squelette qui prélève son dû à coups de carreaux ; coup de crosse faible s'il est poussé devant. |
+| Prêteur sur gages | Soutien | 2–3 | Soigne un allié (Remise de dette) ou le protège (Caution : statut Rempart, +30 % défense, +20 % résistance magique) ; registre au corps à corps. |
+| Huissier spectral | Arrière, statuts | 3–4 | Sommation : dégâts magiques et Affaibli (−25 % AD et AP) ; Fièvre de l'or : Brûlure. |
 
-Aucun de ces monstres ne soigne ni ne protège ses alliés : la seule question en combat est « qui tuer en premier ». Après le MVP, chaque péché aura aussi **un monstre de soutien** (soigne, protège ou renforce) et **un monstre de l'arrière qui pose des statuts**. Ceux de l'Avarice sont à concevoir.
+Le Prêteur sur gages et l'Huissier spectral (phase 14) donnent une vraie question de cible : le soigneur derrière le Gobelin, ou l'Huissier à l'arrière qui affaiblit. Chaque autre péché aura aussi son monstre de soutien et son monstre de l'arrière.
 
 ## 9. Hall
 
@@ -285,7 +287,7 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
     - Une version améliorée remplace l'ancienne compétence, à la même place parmi les compétences actives. Une nouvelle compétence devient active s'il reste une place, sinon le joueur choisit au hall laquelle retirer (4 actives au plus, 1 au moins, jamais pendant un run).
     - **Couteau lancé revient** comme nouvelle compétence de la Lame (3 mana, depuis 2-4).
     - Une recrue rejoint au niveau du héros le moins avancé de l'équipe, avec ses choix d'amélioration en attente.
-    - **Montée en puissance des monstres** (nouvelle règle, `threat.monsterStatsPerDungeon`) : +9 % de PV max, AD et AP par donjon au-delà du premier, boss compris. Sans elle, les niveaux rendaient la campagne trop facile (97 % de réussite dans la simulation). Avec elle : 78 % (équipe de départ), 88 % (équipe à 4), et 76 % / 87 % en acceptant les tentations.
+    - **Montée en puissance des monstres** (nouvelle règle, `threat.monsterStatsPerDungeon`, revue en phase 14 : 18 %) : +9 % de PV max, AD et AP par donjon au-delà du premier, boss compris. Sans elle, les niveaux rendaient la campagne trop facile (97 % de réussite dans la simulation). Avec elle : 78 % (équipe de départ), 88 % (équipe à 4), et 76 % / 87 % en acceptant les tentations.
 - [ ] **Objets à contrepartie et objets maudits**, prix des objets (§ 6)
   - Implémentés (phase 13), en données uniquement. Choix faits :
     - 4 objets à contrepartie, vendus par le Colporteur à partir du donjon 2 ou 3 et trouvables en coffre : Lame de l'usurier (+6 AD, −4 défense), Heaume avide (+14 PV, −2 vitesse), Bracelet de sang (+5 AP, −6 PV), Cuirasse de plomb (+9 défense, −2 vitesse).
@@ -299,7 +301,16 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
   - Contenu ajouté, chiffres provisoires : **Saisie** (Gardien, 5 mana, depuis 1-2, vise 2-4 : 50 % de l'AD et tire de 2 cases) et **Bousculade** (Gobelin thésauriseur, depuis 1-2, vise 1-2 : 50 % de l'AD et repousse d'1 case).
   - **Coup de botte** (Lame, 4 mana, depuis 1-2, vise 1-2 : 60 % de l'AD et repousse d'1 case) **remplace Couteau lancé** (décidé). Conséquence : la Lame n'a plus d'attaque depuis les positions 3-4 ; reléguée à l'arrière, elle ne peut que lancer Fureur ou échanger sa place. Couteau lancé pourra revenir comme amélioration au choix avec les niveaux (§ 5).
 - [ ] **Thésaurier revu** : vol annoncé, appel de Gobelins sous 50 % de PV (§ 8)
+  - Implémenté (phase 14). Choix faits :
+    - Le vol n'est plus automatique à chaque tour : c'est une compétence, **Main avide** (40 % de l'AD et vol), choisie par l'IA comme les autres et annoncée en intention (« Convoite : Épée rouillée »). Le Thésaurier ne vole pas quand le sac est vide.
+    - **Règle de convoitise** : le voleur prend toujours l'objet le plus cher du sac (le premier en cas d'égalité), une unité. C'est ce qui permet d'annoncer l'objet ; le joueur peut l'utiliser ou le laisser. Cette règle vaut pour tout `stealItem`.
+    - Sous 50 % de PV, une fois par combat, il appelle 2 Gobelins thésauriseurs : déclencheur générique `onHpBelow` (monstres) et effet `summon`, en données. Les renforts arrivent à l'arrière de la ligne, sans dépasser 4 ennemis, avec les mêmes renforts de donjon ; ils agissent au round suivant et leur butin compte.
 - [ ] **Monstres de soutien et de l'arrière** pour chaque péché (§ 8)
+  - Avarice faite (phase 14) : Prêteur sur gages et Huissier spectral, chiffres provisoires ; deux statuts ajoutés, Affaibli et Brûlure.
+- [ ] **Rencontres composées à la main** (phase 14) : `encounters.json`, 5 pour l'Avarice. Quand une salle tire ses monstres, une rencontre écrite du péché qui tient dans le budget de menace est choisie 3 fois sur 10 (`threat.handmadeChance`) ; sinon le tirage habituel. Les grosses rencontres n'apparaissent donc qu'aux budgets élevés (fin de donjon, élites, donjons suivants).
+- [ ] **Route du péché au hall** : sous le titre du hall, les donjons du péché en cours jusqu'au boss (finis cochés, le prochain encadré à la couleur du péché, le boss marqué). Au survol, le nom et la phrase d'entrée du donjon. Les donjons sont désignés par leur numéro pour tenir sur une ligne.
+- [ ] **Ressenti et son (phase 9)** : chiffres de dégâts rouges (physiques), violets (magiques), ocre (statuts) ; pause d'impact de 60 ms, 110 ms et secousse plus forte pour un coup qui retire au moins 20 % des PV max. Fondu au noir de 180 ms entre les écrans (les clics sont ignorés pendant le fondu). Effets sonores de remplacement synthétisés avec Web Audio, sans fichier : un fichier déclaré dans `assets/audio/manifest.json` (`sfx`) les remplace.
+- [ ] **Réglage pour 3 donjons par péché** (phase 14) : la progression d'un péché tient désormais en 3 donjons au lieu de 5. Budget de menace +2,5 par donjon (au lieu de 1,2), monstres +18 % de PV, AD et AP par donjon (au lieu de 9 %). Simulation (500 campagnes jusqu'au Thésaurier) : 80 % de réussite pour l'équipe de départ (99 %, 97 %, 83 % par donjon), 89 % à 4 héros, 79 % en acceptant les tentations. Le premier donjon est très facile (99 %). Ces réglages devront être revus sur toute la progression quand les autres péchés existeront : les monstres gagnent 18 % par donjon de façon linéaire, les héros gagnent des niveaux de plus en plus lentement.
 - [ ] **Corruption et vices** (§ 11)
   - Implémentés (phase 12). Chiffres dans `rules.json` (`corruption`), provisoires. Choix faits :
     - Au seuil (100), le surplus est perdu : la jauge repart de 0. Le vice est tiré parmi ceux du péché du donjon en cours que le héros n'a pas encore ; le tirage dépend de la seed de la partie, du héros et de son nombre de vices.

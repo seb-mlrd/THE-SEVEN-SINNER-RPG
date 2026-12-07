@@ -13,7 +13,7 @@ import { playMusic } from "./music";
 import { progressLines } from "./progressText";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
-import { Button, COLORS, W, panel, text } from "./ui";
+import { Button, COLORS, W, goTo, panel, text } from "./ui";
 
 /**
  * `rewards` : après un combat gagné ; `bossId` = boss vaincu, pour ses derniers mots ; `notes` = Corruption gagnée.
@@ -205,7 +205,7 @@ export class RoomScene extends Phaser.Scene {
     }
     if (withContinue && this.pending.length === 0) {
       const enemyIds = this.fightAfter;
-      if (enemyIds) this.track(new Button(this, W / 2 - 60, 296, 120, 24, t("temptation.fight"), () => this.scene.start("CombatScene", { nodeId: this.nodeId, enemyIds })));
+      if (enemyIds) this.track(new Button(this, W / 2 - 60, 296, 120, 24, t("temptation.fight"), () => goTo(this, "CombatScene", { nodeId: this.nodeId, enemyIds })));
       else this.track(new Button(this, W / 2 - 60, 296, 120, 24, t("roomScene.continue"), () => this.leave()));
     }
   }
@@ -214,7 +214,7 @@ export class RoomScene extends Phaser.Scene {
     const { db, state } = session;
     const final = completeRoom(db, state, this.nodeId);
     if (!final) {
-      this.scene.start("MapScene", {});
+      goTo(this, "MapScene", {});
       return;
     }
     const outcome = finishDungeon(db, state);
@@ -230,6 +230,6 @@ export class RoomScene extends Phaser.Scene {
     lines.push(t("hall.dungeonCleared", { dungeon: outcome.dungeon, gold: outcome.gold }));
     lines.push(...progressLines(db, state, outcome.levelUps, outcome.milestones));
     const report: HallReport = { title: t("hall.return.title"), lines };
-    this.scene.start("HallScene", { report });
+    goTo(this, "HallScene", { report });
   }
 }

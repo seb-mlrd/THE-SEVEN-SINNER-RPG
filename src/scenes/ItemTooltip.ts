@@ -55,6 +55,7 @@ export function effectLine(db: Db, e: Effect): string {
     case "push":
     case "pull": return displaceLine(e.type, e.distance, e.chance);
     case "corrupt": return t("tooltip.corrupt", { amount: e.amount });
+    case "summon": return t("tooltip.summon", { count: e.count, monster: db.monster(e.monsterId).name });
     case "applyStatus": {
       const status = db.status(e.statusId);
       let line = t("tooltip.status", { status: status.name, turns: e.turns });

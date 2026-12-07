@@ -71,9 +71,8 @@ export function applyEffect(effect: Effect, source: Character, target: Character
     case "stealItem": {
       const inv = ctx.inventory;
       if (!inv || !source.alive) return;
-      const occupied = inv.slots.flatMap((s, i) => (s ? [i] : []));
-      if (occupied.length === 0) return;
-      const slot = ctx.rng.pick(occupied);
+      const slot = covetedSlot(ctx);
+      if (slot === null) return;
       const taken = inv.remove(slot, 1);
       if (!taken) return;
       addStack(source.combat.stolenItems, taken.itemId, taken.qty);
@@ -85,6 +84,15 @@ export function applyEffect(effect: Effect, source: Character, target: Character
     case "pull":
       displace(effect, source, target, ctx);
       return;
+    case "summon": {
+      if (!source.alive || !ctx.summon) return;
+      for (let i = 0; i < effect.count; i++) {
+        const unit = ctx.summon(source, effect.monsterId);
+        if (!unit) return;
+        ctx.bus.emit("unit_summoned", { sourceId: source.uid, unitId: unit.uid });
+      }
+      return;
+    }
     case "corrupt": {
       if (target.side !== "hero" || effect.amount <= 0) return;
       target.combat.corruption += effect.amount;
@@ -92,6 +100,20 @@ export function applyEffect(effect: Effect, source: Character, target: Character
       return;
     }
   }
+}
+
+/**
+ * Case du sac qu'un voleur convoite : l'objet le plus cher (le premier en cas d'égalité).
+ * Déterministe, pour que le vol puisse être annoncé un tour à l'avance (DESIGN.md § 8).
+ */
+export function covetedSlot(ctx: EffectContext): number | null {
+  const slots = ctx.inventory?.slots ?? [];
+  let best: number | null = null;
+  slots.forEach((s, i) => {
+    if (!s) return;
+    if (best === null || (ctx.db.item(s.itemId).price ?? 0) > (ctx.db.item(slots[best]!.itemId).price ?? 0)) best = i;
+  });
+  return best;
 }
 
 export function applyEffects(effects: readonly Effect[], source: Character, target: Character, ctx: EffectContext): void {

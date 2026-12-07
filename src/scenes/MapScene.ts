@@ -12,7 +12,7 @@ import { dungeonLore, dungeonTitle } from "./lore";
 import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
-import { Button, COLORS, H, ROOM_COLORS, bar, panel, text } from "./ui";
+import { Button, COLORS, H, ROOM_COLORS, bar, goTo, panel, text } from "./ui";
 
 const MAP_X = 250;       // centre horizontal du graphe
 const FLOOR_GAP = 31;
@@ -149,8 +149,8 @@ export class MapScene extends Phaser.Scene {
 
   private enter(nodeId: string): void {
     const content = roomContent(session.db, session.state, nodeId);
-    if (content.kind === "combat") this.scene.start("CombatScene", { nodeId, enemyIds: content.enemyIds });
-    else if (content.kind === "temptation") this.scene.start("TemptationScene", { nodeId, temptationId: content.temptationId });
-    else this.scene.start("RoomScene", { nodeId, content });
+    if (content.kind === "combat") goTo(this, "CombatScene", { nodeId, enemyIds: content.enemyIds });
+    else if (content.kind === "temptation") goTo(this, "TemptationScene", { nodeId, temptationId: content.temptationId });
+    else goTo(this, "RoomScene", { nodeId, content });
   }
 }

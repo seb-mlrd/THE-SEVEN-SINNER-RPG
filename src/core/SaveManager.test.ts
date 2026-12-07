@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getDb } from "./db";
 import { equipFromChest, newGame } from "./GameState";
 import { accessibleNodes, completeRoom, startRun } from "./run";
-import { SAVE_VERSION, SaveManager, type StorageLike } from "./SaveManager";
+import { SAVE_VERSION, SaveManager, migrateFromV1, type StorageLike } from "./SaveManager";
 
 const db = getDb();
 
@@ -57,5 +57,26 @@ describe("SaveManager", () => {
     expect(sm.load(db)).toBeNull();
     sm.clear();
     expect(sm.hasSave(db)).toBe(false);
+  });
+
+  it("sauvegarde de version 1 (5 donjons par péché) : numéros de donjon convertis", () => {
+    const storage = new MemoryStorage();
+    const s = newGame(db, 3);
+    s.dungeon = 4; // 4e donjon de l'Avarice → 2e
+    storage.setItem("seven-sinner.save", JSON.stringify({ saveVersion: 1, state: s }));
+    expect(new SaveManager(storage).load(db)!.dungeon).toBe(2);
+    const cases: [number, number][] = [[1, 1], [2, 1], [3, 2], [4, 2], [5, 3], [6, 4], [10, 6], [11, 7]];
+    for (const [v1, v2] of cases) {
+      const st = newGame(db, 1);
+      st.dungeon = v1;
+      migrateFromV1(st);
+      expect(st.dungeon).toBe(v2);
+    }
+  });
+
+  it("une version inconnue est refusée", () => {
+    const storage = new MemoryStorage();
+    storage.setItem("seven-sinner.save", JSON.stringify({ saveVersion: 99, state: newGame(db, 1) }));
+    expect(new SaveManager(storage).load(db)).toBeNull();
   });
 });

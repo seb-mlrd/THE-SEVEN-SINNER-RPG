@@ -4,7 +4,7 @@ import type { DamageType, ItemId, ItemStack, Position, SkillId, StatusId } from 
 export type ActionKind = "skill" | "item" | "swap" | "pass";
 
 /** Famille d'une intention ennemie, pour son icône. */
-export type IntentKind = "attack" | "attack_aoe" | "debuff" | "heal" | "buff" | "move" | "pass";
+export type IntentKind = "attack" | "attack_aoe" | "debuff" | "heal" | "buff" | "steal" | "move" | "pass";
 
 /** Intention annoncée par un ennemi (DESIGN.md § 7), décrite avec l'état actuel du combat. */
 export interface IntentInfo {
@@ -15,6 +15,8 @@ export interface IntentInfo {
   targetIds: string[];
   /** Dégâts prévus par cible, avant tirage et statuts. */
   damage: { min: number; max: number } | null;
+  /** Vol annoncé : l'objet convoité dans le sac (null si le sac est vide). */
+  coveted?: ItemId | null;
 }
 
 /** Carte des événements : nom → contenu. Les unités sont désignées par leur uid. */
@@ -39,6 +41,8 @@ export interface GameEvents {
   /** Déplacement sans effet : cible immobile (boss) ou chance ratée. */
   displace_resisted: { targetId: string };
   corruption_gained: { targetId: string; amount: number };
+  unit_summoned: { sourceId: string; unitId: string };
+  hp_threshold: { unitId: string };
   item_stolen: { thiefId: string; itemId: ItemId };
   items_returned: { thiefId: string; items: ItemStack[] };
   inventory_changed: Record<string, never>;

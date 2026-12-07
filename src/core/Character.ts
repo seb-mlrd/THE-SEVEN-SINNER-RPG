@@ -34,7 +34,7 @@ export class Character {
   /** Compétences utilisables en combat : celles de la classe ou du monstre, ou les compétences actives du héros. */
   readonly skillIds: readonly SkillId[];
   /** Modificateurs permanents donnés à la création (montée en puissance des monstres avec les donjons). */
-  private readonly baseModifiers: readonly StatModifier[];
+  readonly extraModifiers: readonly StatModifier[];
   combat: CombatState;
   private readonly db: Db;
 
@@ -48,7 +48,7 @@ export class Character {
     this.vices = opts.vices ?? [];
     this.level = opts.level ?? 1;
     this.skillIds = opts.skills ?? opts.data.skills;
-    this.baseModifiers = opts.modifiers ?? [];
+    this.extraModifiers = opts.modifiers ?? [];
     this.combat = { hp: 0, mana: 0, statuses: [], stolenItems: [], corruption: 0 };
     this.combat = {
       hp: opts.combat?.hp ?? this.getStat("maxHp"),
@@ -67,7 +67,7 @@ export class Character {
 
   /** Modificateurs actifs : équipement porté, vices, croissance de niveau, statuts qui portent des modificateurs (× nombre de piles). */
   modifiers(): StatModifier[] {
-    const out: StatModifier[] = [...this.baseModifiers];
+    const out: StatModifier[] = [...this.extraModifiers];
     for (const key of EQUIPMENT_SLOTS) {
       const id = this.equipment[key];
       if (id) out.push(...this.db.item(id).modifiers);

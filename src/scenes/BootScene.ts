@@ -4,6 +4,7 @@ import { t } from "../core/i18n";
 import { session } from "./session";
 import { preloadBackgrounds } from "./backgrounds";
 import { preloadMusic, playMusic } from "./music";
+import { preloadSfx } from "./sfx";
 import { createSpriteAnimations, preloadSprites } from "./sprites";
 import { Button, COLORS, W, text } from "./ui";
 
@@ -16,6 +17,7 @@ export class BootScene extends Phaser.Scene {
     preloadSprites(this);
     preloadBackgrounds(this);
     preloadMusic(this);
+    preloadSfx(this);
   }
 
   create(): void {

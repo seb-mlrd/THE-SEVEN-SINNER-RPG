@@ -2,7 +2,7 @@
 import Phaser from "phaser";
 import { EQUIPMENT_SLOTS } from "../core/Character";
 import { corruptionOf, vicesOf } from "../core/corruption";
-import { bossForDungeon, sinForDungeon } from "../core/dungeon/encounters";
+import { sinForDungeon, sinRoute } from "../core/dungeon/encounters";
 import {
   defaultSlotFor, equipFromChest, findHero, heroCharacter, markHallIntroSeen, moveChestToRun, moveRunToChest, swapPartyPositions, togglePartyMember, unequipToChest,
 } from "../core/GameState";
@@ -15,12 +15,12 @@ import { STAT_KEYS } from "../core/stats";
 import { viceLines } from "./corruptionText";
 import { Dialog } from "./Dialog";
 import { heroComparison, itemTooltipText } from "./ItemTooltip";
-import { sinDefinite } from "./lore";
+import { dungeonLore, dungeonTitle, sinDefinite } from "./lore";
 import { playMusic } from "./music";
 import { milestoneList } from "./progressText";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
-import { Button, COLORS, W, panel, text } from "./ui";
+import { Button, COLORS, W, goTo, panel, text } from "./ui";
 
 /** Compte rendu affiché en arrivant au hall (fin de donjon, défaite). */
 export interface HallReport {
@@ -73,18 +73,35 @@ export class HallScene extends Phaser.Scene {
     else if (data.report) new Dialog(this, { title: data.report.title, body: data.report.lines.join("\n\n"), buttons: [{ label: t("hall.continue"), onClick: () => {} }] });
   }
 
-  /** Titre, prochain donjon (couleur du péché), or et menu. */
+  /** Titre, route du péché, or et menu. */
   private drawHeader(): void {
-    const { db, state } = session;
+    const { state } = session;
     text(this, 8, 6, t("hall.title"), { size: 14, color: COLORS.gold });
-    const sin = sinForDungeon(db, state.dungeon);
-    const boss = bossForDungeon(db, state.dungeon);
-    const next = boss
-      ? t("hall.nextBoss", { dungeon: state.dungeon, boss: db.monster(boss).name })
-      : t("hall.next", { dungeon: state.dungeon, sin: sin?.name ?? "—" });
-    text(this, 8, 25, next, { size: 9, color: sin?.color ?? COLORS.text });
-    new Button(this, W - 56, 6, 50, 16, t("hall.menu"), () => this.scene.start("BootScene"), 8);
+    this.drawRoute();
+    new Button(this, W - 56, 6, 50, 16, t("hall.menu"), () => goTo(this, "BootScene"), 8);
     text(this, W - 64, 9, t("hall.gold", { gold: state.gold }), { size: 10, origin: 1, originY: 0, color: COLORS.gold });
+  }
+
+  /**
+   * Route du péché en cours, sous le titre : ses donjons jusqu'au boss. Les donjons finis sont discrets,
+   * le prochain est à la couleur du péché ; au survol, le nom et la phrase d'entrée du donjon.
+   */
+  private drawRoute(): void {
+    const { db, state } = session;
+    const sin = sinForDungeon(db, state.dungeon);
+    let x = 8;
+    if (sin) x += text(this, x, 26, t("hall.route", { sin: sin.name }), { size: 8, color: sin.color }).width + 6;
+    sinRoute(db, state.dungeon).forEach((step, i) => {
+      if (i > 0) x += text(this, x, 26, "›", { size: 8, color: COLORS.dim }).width + 5;
+      const lore = dungeonLore(db, step.dungeon);
+      const label = t(`hall.route.${step.status}`, { dungeon: step.dungeon }) + (step.bossId ? ` ${t("hall.route.boss")}` : "");
+      const color = step.status === "next" ? sin?.color ?? COLORS.gold : step.status === "cleared" ? COLORS.dim : COLORS.text;
+      const item = text(this, x, 26, label, { size: 8, color });
+      if (step.status === "next") this.add.rectangle(x - 2, 24, item.width + 4, item.height + 3).setOrigin(0).setStrokeStyle(1, Phaser.Display.Color.HexStringToColor(color).color);
+      const body = [lore?.name ?? dungeonTitle(db, step.dungeon), lore?.intro ?? "", step.bossId ? t("hall.route.bossTip", { boss: db.monster(step.bossId).name }) : ""].filter(Boolean).join("\n\n");
+      item.setInteractive().on("pointerover", () => this.tooltip.show({ title: dungeonTitle(db, step.dungeon), body, warning: null }, item.x, 40, 0, 0)).on("pointerout", () => this.tooltip.hide());
+      x += item.width + 5;
+    });
   }
 
   /** Bas de l'écran : phrase d'ambiance à gauche, boutique et départ à droite. */
@@ -95,7 +112,7 @@ export class HallScene extends Phaser.Scene {
     new Button(this, W - 384, ACTIONS_Y, 120, 28, t("hall.milestones"), () => new Dialog(this, {
       title: t("hall.milestonesTitle"), body: milestoneList(session.db, session.state), width: 460, buttons: [{ label: t("hall.continue"), onClick: () => {} }],
     }));
-    new Button(this, W - 256, ACTIONS_Y, 120, 28, t("hall.shop"), () => this.scene.start("ShopScene", { selected }));
+    new Button(this, W - 256, ACTIONS_Y, 120, 28, t("hall.shop"), () => goTo(this, "ShopScene", { selected }));
     new Button(this, W - 128, ACTIONS_Y, 120, 28, t("hall.depart"), () => this.confirmDepart());
   }
 
@@ -124,7 +141,7 @@ export class HallScene extends Phaser.Scene {
         { label: t("hall.confirm.go"), onClick: () => {
           startRun(db, state);
           session.save();
-          this.scene.start("MapScene", {});
+          goTo(this, "MapScene", {});
         } },
         { label: t("hall.confirm.stay"), onClick: () => {} },
       ],
@@ -202,7 +219,7 @@ export class HallScene extends Phaser.Scene {
     // Niveau, et l'écran des compétences (signalé quand une amélioration attend d'être choisie).
     text(this, SHEET_X + SHEET_W - 6, TOP + 5, t("hall.level", { level: heroLevel(db, hero) }), { size: 9, origin: 1, originY: 0, color: COLORS.gold });
     const pending = upgradeOffers(db, state, uid).length > 0;
-    new Button(this, SHEET_X + SHEET_W - 96, TOP + 17, 90, 14, t(pending ? "hall.skillsPending" : "hall.skills"), () => this.scene.start("SkillsScene", { uid }), 8)
+    new Button(this, SHEET_X + SHEET_W - 96, TOP + 17, 90, 14, t(pending ? "hall.skillsPending" : "hall.skills"), () => goTo(this, "SkillsScene", { uid }), 8)
       .setSelected(pending);
     const bio = this.biography(uid);
     if (bio) {

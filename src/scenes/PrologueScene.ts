@@ -1,7 +1,7 @@
 // Prologue, affiché à « Nouvelle partie » : quelques écrans de texte, un clic pour avancer, « Passer » pour aller au hall.
 import Phaser from "phaser";
 import { t, variantCount } from "../core/i18n";
-import { Button, COLORS, H, W, text } from "./ui";
+import { Button, COLORS, H, W, goTo, text } from "./ui";
 
 export class PrologueScene extends Phaser.Scene {
   private page = 1;
@@ -37,6 +37,6 @@ export class PrologueScene extends Phaser.Scene {
   }
 
   private toHall(): void {
-    this.scene.start("HallScene", {});
+    goTo(this, "HallScene", {});
   }
 }

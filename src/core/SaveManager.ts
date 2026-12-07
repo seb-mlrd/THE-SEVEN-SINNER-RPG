@@ -5,7 +5,8 @@ import { INVENTORY_SIZE } from "./Inventory";
 import { EQUIPMENT_SLOTS } from "./Character";
 import { ensureHeroNames } from "./names";
 
-export const SAVE_VERSION = 1;
+/** 2 : passage de 5 à 3 donjons par péché (les numéros de donjon des sauvegardes 1 sont convertis). */
+export const SAVE_VERSION = 2;
 export const SAVE_KEY = "seven-sinner.save";
 
 export interface StorageLike {
@@ -39,7 +40,8 @@ export class SaveManager {
     if (!raw) return null;
     try {
       const file = JSON.parse(raw) as SaveFile;
-      if (file.saveVersion !== SAVE_VERSION) return null;
+      if (file.saveVersion === 1) migrateFromV1(file.state);
+      else if (file.saveVersion !== SAVE_VERSION) return null;
       if (!isConsistent(db, file.state)) return null;
       ensureHeroNames(db, file.state); // sauvegardes d'avant les noms de héros
       return file.state;
@@ -55,6 +57,20 @@ export class SaveManager {
   clear(): void {
     this.storage.removeItem(this.key);
   }
+}
+
+/**
+ * Version 1 → 2 : les péchés comptaient 5 donjons (4 puis le boss), ils en comptent 3 (2 puis le boss).
+ * Un donjon garde son péché ; les donjons 1-2 deviennent le 1er, 3-4 le 2e, le donjon boss reste le boss.
+ */
+export function migrateFromV1(state: GameState): void {
+  const convert = (dungeon: number): number => {
+    const sin = Math.ceil(dungeon / 5) - 1;
+    const index = dungeon - sin * 5;
+    return sin * 3 + (index === 5 ? 3 : Math.ceil(index / 2));
+  };
+  state.dungeon = convert(state.dungeon);
+  if (state.run) state.run.dungeon = convert(state.run.dungeon);
 }
 
 /** Toutes les références pointent vers des ids connus. */

@@ -1,0 +1,7 @@
+[
+  {"id": "les_creanciers", "sin": "avarice", "enemyIds": ["gobelin_thesauriseur", "preteur_gages", "percepteur_os"]},
+  {"id": "la_saisie", "sin": "avarice", "enemyIds": ["gobelin_thesauriseur", "gobelin_thesauriseur", "huissier_spectral", "huissier_spectral"]},
+  {"id": "la_collecte", "sin": "avarice", "enemyIds": ["gobelin_thesauriseur", "gobelin_thesauriseur", "preteur_gages", "percepteur_os"]},
+  {"id": "le_tresor_garde", "sin": "avarice", "enemyIds": ["mimique", "preteur_gages", "huissier_spectral"]},
+  {"id": "l_embuscade_doree", "sin": "avarice", "enemyIds": ["mimique", "gobelin_thesauriseur", "percepteur_os", "percepteur_os"]}
+]

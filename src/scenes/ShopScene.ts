@@ -7,7 +7,7 @@ import { heroComparison, itemTooltipText } from "./ItemTooltip";
 import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
-import { Button, COLORS, W, panel, text } from "./ui";
+import { Button, COLORS, W, goTo, panel, text } from "./ui";
 
 interface ShopData {
   /** Héros sélectionné au hall : les infobulles comparent l'équipement avec le sien. */
@@ -46,7 +46,7 @@ export class ShopScene extends Phaser.Scene {
     this.drawSellList(data.page ?? 0);
 
     text(this, 8, ACTIONS_Y + 8, t("shop.newStock"), { size: 8, color: COLORS.dim, wrap: W - 160 });
-    new Button(this, W - 128, ACTIONS_Y, 120, 28, t("shop.back"), () => this.scene.start("HallScene", { selected: data.selected }));
+    new Button(this, W - 128, ACTIONS_Y, 120, 28, t("shop.back"), () => goTo(this, "HallScene", { selected: data.selected }));
   }
 
   private refresh(patch: ShopData = {}): void {

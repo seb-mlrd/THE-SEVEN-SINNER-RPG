@@ -14,9 +14,20 @@
     "baseStats": { "maxHp": 22, "maxMana": 0, "ad": 10, "ap": 0, "defense": 5, "magicRes": 10, "speed": 5 },
     "skills": ["carreau", "coup_de_crosse"], "gold": { "min": 4, "max": 8 },
     "loot": [{ "itemId": "elixir_mana", "chance": 0.1 }, { "itemId": "casque_fer", "chance": 0.05 }] },
+  { "id": "preteur_gages", "name": "Prêteur sur gages", "description": "Il soigne ce qui lui rapporte encore, et protège ce qu'il compte revendre.", "sprite": "monster_preteur_gages", "tier": "normal",
+    "sin": "avarice", "positions": [2, 3], "threatCost": 3,
+    "baseStats": { "maxHp": 30, "maxMana": 0, "ad": 7, "ap": 10, "defense": 8, "magicRes": 10, "speed": 4 },
+    "skills": ["remise_de_dette", "caution", "coup_de_registre"], "gold": { "min": 10, "max": 18 },
+    "loot": [{ "itemId": "onguent", "chance": 0.25 }, { "itemId": "bracelet_runique", "chance": 0.05 }] },
+  { "id": "huissier_spectral", "name": "Huissier spectral", "description": "Il est mort en saisissant les biens d'une veuve. Il n'a jamais cessé.", "sprite": "monster_huissier_spectral", "tier": "normal",
+    "sin": "avarice", "positions": [3, 4], "threatCost": 3,
+    "baseStats": { "maxHp": 24, "maxMana": 0, "ad": 4, "ap": 11, "defense": 4, "magicRes": 14, "speed": 5 },
+    "skills": ["sommation", "fievre_de_l_or", "toucher_glacial"], "gold": { "min": 8, "max": 14 },
+    "loot": [{ "itemId": "elixir_mana", "chance": 0.2 }, { "itemId": "baton_ossements", "chance": 0.04 }] },
   { "id": "boss_avarice", "name": "Le Thésaurier", "sprite": "boss_avarice", "tier": "boss",
     "sin": "avarice", "positions": [1, 2, 3, 4], "threatCost": 0,
     "baseStats": { "maxHp": 330, "maxMana": 40, "ad": 17, "ap": 14, "defense": 20, "magicRes": 20, "speed": 4 },
-    "skills": ["coup_sceptre", "pluie_or"], "gold": { "min": 80, "max": 120 },
-    "onTurnStart": [{ "type": "stealItem" }], "immovable": true }
+    "skills": ["coup_sceptre", "pluie_or", "main_avide"], "gold": { "min": 80, "max": 120 },
+    "onHpBelow": { "percent": 50, "effects": [{ "type": "summon", "monsterId": "gobelin_thesauriseur", "count": 2 }] },
+    "immovable": true }
 ]

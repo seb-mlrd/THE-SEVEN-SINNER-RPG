@@ -4,11 +4,12 @@ import type { IntentInfo, IntentKind } from "../events";
 import type { SkillData } from "../types";
 import type { CombatAction } from "./CombatManager";
 import type { EffectContext } from "./context";
-import { damageAmount } from "./effects";
+import { covetedSlot, damageAmount } from "./effects";
 import { affectedTargets, validTargets, type Lines } from "./targeting";
 
 /** Famille d'une compétence, pour choisir l'icône de l'intention. */
 export function skillIntentKind(skill: SkillData): IntentKind {
+  if (skill.effects.some((e) => e.type === "stealItem")) return "steal";
   if (skill.targets.side === "enemy") {
     if (!skill.effects.some((e) => e.type === "damage")) return "debuff";
     return skill.targets.aoe ? "attack_aoe" : "attack";
@@ -36,7 +37,13 @@ export function describeIntent(lines: Lines, unit: Character, action: CombatActi
       const damageEffects = skill.effects.flatMap((e) => (e.type === "damage" ? [e] : []));
       const totals = targets.filter((t) => t.alive).map((t) => damageEffects.reduce((sum, e) => sum + damageAmount(e, unit, t), 0));
       const damage = damageEffects.length > 0 && totals.length > 0 ? { min: Math.min(...totals), max: Math.max(...totals) } : null;
-      return { unitId: unit.uid, kind: skillIntentKind(skill), skillId: skill.id, targetIds: targets.map((t) => t.uid), damage };
+      const kind = skillIntentKind(skill);
+      const info: IntentInfo = { unitId: unit.uid, kind, skillId: skill.id, targetIds: targets.map((t) => t.uid), damage };
+      if (kind === "steal") {
+        const slot = covetedSlot(ctx);
+        info.coveted = slot === null ? null : ctx.inventory!.slots[slot]!.itemId;
+      }
+      return info;
     }
   }
 }

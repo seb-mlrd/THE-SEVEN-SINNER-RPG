@@ -48,7 +48,8 @@ export type Effect =
   // power du statut = flat + stat(scaling) × ratio du lanceur, calculée à la pose ; chance : 0 à 1
   | { type: "applyStatus"; statusId: StatusId; turns: number; chance?: number; scaling?: StatKey; ratio?: number; flat?: number }
   | { type: "cleanse" }                                                          // retire les statuts néfastes
-  | { type: "stealItem" }                                                        // vole 1 objet de l'inventaire de run, rendu à la mort du voleur
+  | { type: "stealItem" }                                                        // vole 1 objet convoité du sac (le plus cher), rendu à la mort du voleur
+  | { type: "summon"; monsterId: string; count: number }                         // appelle des monstres à l'arrière de la ligne (4 unités au plus)
   // Déplacements (DESIGN.md § 7) : push recule la cible de `distance` positions, pull l'avance ; chance : 0 à 1
   | { type: "push"; distance: number; chance?: number }
   | { type: "pull"; distance: number; chance?: number }
@@ -157,7 +158,15 @@ export interface MonsterData { // dans monsters.json
   threatCost: number;        // coût dans le budget de menace d'un combat
   gold?: { min: number; max: number };
   onTurnStart?: Effect[];    // effets appliqués au début de chacun de ses tours (mécaniques de boss)
+  onHpBelow?: { percent: number; effects: Effect[] }; // une seule fois, quand ses PV passent sous ce % (sur lui-même)
   immovable?: boolean;       // ne peut être ni poussé ni tiré (boss)
+}
+
+/** Rencontre composée à la main, dans encounters.json ; son coût est la somme des threatCost de ses monstres. */
+export interface EncounterData {
+  id: string;
+  sin: string;
+  enemyIds: string[];        // dans l'ordre des positions (index 0 = position 1)
 }
 
 /** Noms de famille des recrues, dans heroes.json, communs à toutes les classes. */
@@ -267,6 +276,7 @@ export interface RulesData {
     eliteMultiplier: number;
     maxEnemies: number;
     monsterStatsPerDungeon: number; // % de PV max, AD et AP en plus pour les monstres, par donjon au-delà du premier
+    handmadeChance: number;   // chance (0 à 1) de tirer une rencontre composée à la main, si l'une tient dans le budget
   };
   healRoomPercent: number;
   progression: {

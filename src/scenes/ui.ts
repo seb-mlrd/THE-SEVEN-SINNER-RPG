@@ -1,6 +1,7 @@
 // Petits composants d'interface placeholder (rectangles + texte).
 import Phaser from "phaser";
 import type { Role, RoomType } from "../core/types";
+import { playSfx } from "./sfx";
 
 export const W = 640;
 export const H = 360;
@@ -15,6 +16,8 @@ export const COLORS = {
   dim: "#8a8178",
   gold: "#c9a227",
   blood: "#a33a32",
+  magic: "#8f7bd6",       // dégâts magiques
+  statusDamage: "#c98a3b", // dégâts des statuts (poison, saignement, brûlure)
   heal: "#6fa86a",
   mana: "#4f6fa8",
   hpBar: 0x8e2f2a,
@@ -74,7 +77,12 @@ export class Button extends Phaser.GameObjects.Container {
     this.bg.setInteractive({ useHandCursor: true });
     this.bg.on("pointerover", () => { if (this.enabled) this.bg.setFillStyle(0x2f2833); });
     this.bg.on("pointerout", () => this.refresh());
-    this.bg.on("pointerdown", () => { if (this.enabled) onClick(); });
+    // Pendant un fondu de sortie, les clics sont ignorés : l'action a déjà été faite.
+    this.bg.on("pointerdown", () => {
+      if (!this.enabled || scene.cameras.main.fadeEffect.isRunning) return;
+      playSfx(scene, "click");
+      onClick();
+    });
     scene.add.existing(this);
   }
 
@@ -114,4 +122,21 @@ export function fitOneLine(label: Phaser.GameObjects.Text, value: string, maxWid
   const suffix = match ? match[2] : "";
   let cut = base.length;
   while (cut > 1 && label.setText(`${base.slice(0, cut).trimEnd()}…${suffix}`).width > maxWidth) cut--;
+}
+
+// ─── Transitions ─────────────────────────────────────────────────
+const FADE_MS = 180;
+
+/**
+ * Change de scène avec un fondu au noir : la scène actuelle s'assombrit, la suivante s'éclaircit.
+ * Un second clic pendant le fondu est ignoré.
+ */
+export function goTo(scene: Phaser.Scene, key: string, data?: object): void {
+  const cam = scene.cameras.main;
+  if (cam.fadeEffect.isRunning) return;
+  cam.fadeOut(FADE_MS, 0, 0, 0);
+  cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+    scene.scene.get(key).events.once(Phaser.Scenes.Events.CREATE, (next: Phaser.Scene) => next.cameras.main.fadeIn(FADE_MS, 0, 0, 0));
+    scene.scene.start(key, data);
+  });
 }

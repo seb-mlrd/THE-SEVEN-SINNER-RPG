@@ -6,7 +6,8 @@ import type { EffectContext } from "./context";
 import { canUseSkill, lineOf, validTargets, type Lines } from "./targeting";
 
 /** Évite les actions inutiles : soigner quelqu'un qui a tous ses PV, reposer un buff déjà actif sur soi. */
-function isUseful(skill: SkillData, targets: Character[]): boolean {
+function isUseful(skill: SkillData, targets: Character[], ctx: EffectContext): boolean {
+  if (skill.effects.some((e) => e.type === "stealItem") && !ctx.inventory?.slots.some((s) => s !== null)) return false;
   const heals = skill.effects.some((e) => e.type === "heal");
   const onlySupport = skill.effects.every((e) => e.type !== "damage");
   if (skill.targets.side !== "enemy" && heals && onlySupport) {
@@ -24,7 +25,7 @@ function hpRatio(c: Character): number {
 }
 
 export function chooseAiAction(lines: Lines, unit: Character, ctx: EffectContext): CombatAction {
-  const usable = unit.skills.filter((s) => canUseSkill(lines, unit, s, ctx) && isUseful(s, validTargets(lines, unit, s, ctx)));
+  const usable = unit.skills.filter((s) => canUseSkill(lines, unit, s, ctx) && isUseful(s, validTargets(lines, unit, s, ctx), ctx));
   if (usable.length === 0) {
     // Aucune compétence possible depuis cette position : on avance d'une case si on peut.
     const line = lineOf(lines, unit);

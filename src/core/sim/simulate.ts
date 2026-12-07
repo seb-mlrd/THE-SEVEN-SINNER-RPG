@@ -18,7 +18,7 @@ import { needsHeroChoice, resolveTemptation } from "../temptations";
 export interface SimOptions {
   seeds: number;
   firstSeed: number;
-  /** Nombre de donjons à enchaîner par campagne (5 = jusqu'au Thésaurier). */
+  /** Nombre de donjons à enchaîner par campagne (dungeonsPerSin = jusqu'au premier boss). */
   dungeons: number;
   /** Classes de l'équipe de départ ; absent = celle des règles. */
   party?: string[];

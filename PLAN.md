@@ -88,9 +88,9 @@ Ordre de priorité décidé après l'analyse du MVP : d'abord des combats lisibl
 
 ### Phase 9 — Graphismes et son (en cours)
 - [ ] Choisir la palette Lospec et la police ; remplacer les placeholders par des sprites (sources et licences dans `CREDITS.md`)
-- [ ] Animations d'attaque, de dégâts et de mort ; transitions entre scènes ; musique d'ambiance et effets sonores
-- [ ] Ressenti des coups : courte pause à l'impact, couleurs distinctes pour les dégâts physiques, magiques et de statut
-- [ ] Dette technique : découper `CombatScene.ts` (plus de 300 lignes) en sortant la barre d'actions et la gestion des événements
+- [ ] Animations d'attaque, de dégâts et de mort ; transitions entre scènes ; musique d'ambiance et effets sonores — fait : transitions en fondu, effets sonores de remplacement synthétisés (remplaçables par des fichiers via `assets/audio/manifest.json`, clé `sfx`) ; reste : animation de mort des monstres, sprites des nouveaux monstres, vrais effets sonores
+- [x] Ressenti des coups : courte pause à l'impact, couleurs distinctes pour les dégâts physiques, magiques et de statut
+- [x] Dette technique : découper `CombatScene.ts` (plus de 300 lignes) en sortant la barre d'actions et la gestion des événements
 
 **Acceptation :** plus aucun placeholder en combat, sur la carte et au hall ; chaque action de combat a une animation et un son.
 
@@ -131,10 +131,10 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 **Acceptation :** deux runs avec les mêmes héros de départ peuvent mener à des équipes nettement différentes.
 
 ### Phase 14 — Contenu des péchés
-- [ ] **3 donjons par péché** (décidé, `DESIGN.md` § 3) : `dungeonsPerSin` à 3 dans `rules.json`, noms et intros des donjons de l'Avarice réduits à 3, migration des sauvegardes (`saveVersion`) pour un numéro de donjon déjà au-delà, tests de `encounters` et `run` adaptés
-- [ ] Par péché : au moins un monstre de soutien (soigne ou protège) et un monstre de l'arrière qui pose des statuts, en plus des monstres de base
-- [ ] Le Thésaurier revu (`DESIGN.md` § 8) : vol annoncé un tour à l'avance, appel de 2 Gobelins sous 50 % de PV ; déclencheur générique `onHpBelow` et effet `summon`, en données
-- [ ] Quelques rencontres composées à la main, mêlées au tirage par budget de menace
+- [x] **3 donjons par péché** (décidé, `DESIGN.md` § 3) : `dungeonsPerSin` à 3 dans `rules.json`, noms et intros des donjons de l'Avarice réduits à 3, migration des sauvegardes (`saveVersion`) pour un numéro de donjon déjà au-delà, tests de `encounters` et `run` adaptés
+- [x] Par péché : au moins un monstre de soutien (soigne ou protège) et un monstre de l'arrière qui pose des statuts, en plus des monstres de base — fait pour l'Avarice ; les autres péchés suivent avec leur boss
+- [x] Le Thésaurier revu (`DESIGN.md` § 8) : vol annoncé un tour à l'avance, appel de 2 Gobelins sous 50 % de PV ; déclencheur générique `onHpBelow` et effet `summon`, en données
+- [x] Quelques rencontres composées à la main, mêlées au tirage par budget de menace
 - [ ] Les 6 autres boss et leurs mécaniques, leurs monstres, leurs tentations et leurs vices, et l'équilibrage du budget de menace sur toute la progression
 
 ### Phase 15 — Profondeur

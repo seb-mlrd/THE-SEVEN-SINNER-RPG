@@ -11,7 +11,7 @@ import { playMusic } from "./music";
 import type { RoomSceneData } from "./RoomScene";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
-import { Button, COLORS, W, panel, text } from "./ui";
+import { Button, COLORS, W, goTo, panel, text } from "./ui";
 
 export interface TemptationSceneData {
   nodeId: string;
@@ -105,6 +105,6 @@ export class TemptationScene extends Phaser.Scene {
         enemyIds: result.enemyIds ?? undefined,
       },
     };
-    this.scene.start("RoomScene", data);
+    goTo(this, "RoomScene", data);
   }
 }

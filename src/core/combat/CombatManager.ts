@@ -1,6 +1,6 @@
 // Machine à états du combat :
 // START → ROUND_START (intentions ennemies) → TURN_START → AWAIT_ACTION → RESOLVE → CHECK_END → TURN_START ... → END
-import { EQUIPMENT_SLOTS, type Character } from "../Character";
+import { Character, EQUIPMENT_SLOTS } from "../Character";
 import type { Db } from "../db";
 import type { EventBus, IntentInfo } from "../events";
 import type { Inventory } from "../Inventory";
@@ -48,11 +48,14 @@ export class CombatManager implements Lines {
   private readonly units = new Map<string, Character>();
   /** Intentions ennemies du round : annoncées au début du round, jouées au tour de l'ennemi (DESIGN.md § 7). */
   private readonly planned = new Map<string, CombatAction>();
+  /** Unités dont le déclencheur onHpBelow a déjà joué (une seule fois par combat). */
+  private readonly triggered = new Set<string>();
+  private summoned = 0;
 
   constructor(opts: CombatOptions) {
     this.heroes = opts.heroes.filter((h) => h.alive);
     this.enemies = [...opts.enemies];
-    this.ctx = { db: opts.db, rng: opts.rng, bus: opts.bus, inventory: opts.inventory, lines: this };
+    this.ctx = { db: opts.db, rng: opts.rng, bus: opts.bus, inventory: opts.inventory, lines: this, summon: (src, id) => this.summon(src, id) };
     for (const u of [...opts.heroes, ...opts.enemies]) this.units.set(u.uid, u);
   }
 
@@ -292,8 +295,34 @@ export class CombatManager implements Lines {
     return !!u && u.alive && (this.heroes.includes(u) || this.enemies.includes(u));
   }
 
+  /** Monstre appelé en renfort : à l'arrière de la ligne, avec les mêmes renforts de donjon que celui qui l'appelle. */
+  private summon(source: Character, monsterId: string): Character | null {
+    const line = lineOf(this, source);
+    if (line.length >= this.ctx.db.rules.threat.maxEnemies) return null;
+    const unit = new Character(this.ctx.db, {
+      uid: `${source.uid}_s${++this.summoned}`, side: source.side, data: this.ctx.db.monster(monsterId), modifiers: source.extraModifiers,
+    });
+    line.push(unit);
+    this.units.set(unit.uid, unit);
+    this.emitPositions();
+    return unit; // il agit à partir du round suivant
+  }
+
+  /** Déclencheurs de PV (mécaniques de boss) : chacun ne joue qu'une fois par combat. */
+  private checkThresholds(): void {
+    for (const e of [...this.enemies]) {
+      const trigger = (e.data as Partial<MonsterData>).onHpBelow;
+      if (!trigger || !e.alive || this.triggered.has(e.uid)) continue;
+      if (e.combat.hp * 100 >= e.getStat("maxHp") * trigger.percent) continue;
+      this.triggered.add(e.uid);
+      this.ctx.bus.emit("hp_threshold", { unitId: e.uid });
+      applyEffects(trigger.effects, e, e, this.ctx);
+    }
+  }
+
   /** Retire les morts de leur ligne : les unités derrière avancent d'une position. */
   private processDeaths(): void {
+    this.checkThresholds();
     let changed = false;
     for (const line of [this.heroes, this.enemies]) {
       for (const dead of line.filter((u) => !u.alive)) {

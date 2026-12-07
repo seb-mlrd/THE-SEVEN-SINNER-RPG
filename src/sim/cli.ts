@@ -5,7 +5,7 @@ import { simulate, type SimOptions, type SimReport } from "../core/sim/simulate"
 const HELP = `Usage : npm run sim -- [options]
   --seeds N        campagnes par composition (défaut 50)
   --seed S         première seed (défaut 1)
-  --dungeons D     donjons enchaînés par campagne (défaut 5, jusqu'au Thésaurier)
+  --dungeons D     donjons enchaînés par campagne (défaut : jusqu'au premier boss)
   --party a,b,c    une seule composition (ids de heroes.json) ; sans cette option,
                    l'équipe de départ des règles puis l'équipe complète à 4
   --accept         les héros prennent toujours le premier choix des tentations
@@ -22,7 +22,7 @@ export function main(args: string[]): string {
     return n;
   };
   const base = {
-    seeds: num("--seeds", 50), firstSeed: num("--seed", 1), dungeons: num("--dungeons", 5),
+    seeds: num("--seeds", 50), firstSeed: num("--seed", 1), dungeons: num("--dungeons", db.rules.dungeonsPerSin),
     temptations: args.includes("--accept") ? "accept" as const : "pass" as const,
   };
   const partyArg = args.indexOf("--party");

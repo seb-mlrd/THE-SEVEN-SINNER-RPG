@@ -1,13 +1,13 @@
 {
   "manaRegenPerTurn": 2,
-  "dungeonsPerSin": 5,
+  "dungeonsPerSin": 3,
   "map": {
     "floors": 10,
     "roomsPerFloor": { "min": 2, "max": 3 },
     "extraEdgeChance": 0.35,
     "roomWeights": { "monsters": 45, "loot": 15, "heal": 15, "companion": 10, "temptation": 15 }
   },
-  "threat": { "base": 3, "perDungeon": 1.2, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4, "monsterStatsPerDungeon": 9 },
+  "threat": { "base": 3, "perDungeon": 2.5, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4, "monsterStatsPerDungeon": 18, "handmadeChance": 0.3 },
   "healRoomPercent": 40,
   "progression": {
     "maxLevel": 10,

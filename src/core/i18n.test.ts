@@ -32,7 +32,7 @@ describe("i18n", () => {
       ...["rewards", "companion", "combat"].flatMap((k) => [`roomScene.title.${k}`, `roomScene.desc.${k}`]),
       ...db.sins.flatMap((sin) => [`sin.${sin.id}.definite`, `sin.${sin.id}.defeated`]),
       ...[...db.heroes.keys()].flatMap((id) => [`heroClass.${id}.definite`, `hero.${id}.recruit`]),
-      ...[1, 2, 3, 4, 5].flatMap((i) => [`dungeon.avarice.${i}.name`, `dungeon.avarice.${i}.intro`]),
+      ...[1, 2, 3].flatMap((i) => [`dungeon.avarice.${i}.name`, `dungeon.avarice.${i}.intro`]),
       ...[1, 2, 3, 4, 5, 6].map((n) => `number.${n}`),
       ...["enemy", "ally", "self"].map((s) => `combat.side.${s}`),
       "combat.victory", "combat.defeat",

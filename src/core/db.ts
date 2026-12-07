@@ -1,7 +1,8 @@
 // Charge, indexe et valide le contenu JSON.
 import type {
-  Effect, HeroData, HeroNamePools, ItemData, MilestoneData, MonsterData, RulesData, SinData, SkillData, StatusEffectData, TemptationData, ViceData,
+  EncounterData, Effect, HeroData, HeroNamePools, ItemData, MilestoneData, MonsterData, Position, RulesData, SinData, SkillData, StatusEffectData, TemptationData, ViceData,
 } from "./types";
+import encountersJson from "../data/encounters.json";
 import itemsJson from "../data/items.json";
 import milestonesJson from "../data/milestones.json";
 import statusesJson from "../data/statuses.json";
@@ -24,6 +25,7 @@ export interface RawData {
   temptations: TemptationData[];
   vices: ViceData[];
   milestones: MilestoneData[];
+  encounters: EncounterData[];
   rules: RulesData;
 }
 
@@ -38,6 +40,7 @@ export class Db {
   readonly temptations: ReadonlyMap<string, TemptationData>;
   readonly vices: ReadonlyMap<string, ViceData>;
   readonly milestones: readonly MilestoneData[];
+  readonly encounters: readonly EncounterData[];
   readonly rules: RulesData;
 
   constructor(raw: RawData) {
@@ -53,6 +56,7 @@ export class Db {
     this.temptations = indexById(raw.temptations);
     this.vices = indexById(raw.vices);
     this.milestones = raw.milestones;
+    this.encounters = raw.encounters;
     this.rules = raw.rules;
   }
 
@@ -81,7 +85,7 @@ export function validateData(raw: RawData): string[] {
   const collections: [string, { id: string }[]][] = [
     ["items", raw.items], ["statuses", raw.statuses], ["skills", raw.skills],
     ["heroes", raw.heroes], ["monsters", raw.monsters], ["sins", raw.sins],
-    ["temptations", raw.temptations], ["vices", raw.vices], ["milestones", raw.milestones],
+    ["temptations", raw.temptations], ["vices", raw.vices], ["milestones", raw.milestones], ["encounters", raw.encounters],
   ];
   for (const [name, list] of collections) {
     const seen = new Set<string>();
@@ -98,6 +102,7 @@ export function validateData(raw: RawData): string[] {
   const checkEffects = (where: string, effects: Effect[] | undefined) => {
     for (const e of effects ?? []) {
       if (e.type === "applyStatus" && !statusIds.has(e.statusId)) errors.push(`${where} : statut inconnu "${e.statusId}"`);
+      if (e.type === "summon" && !raw.monsters.some((m) => m.id === e.monsterId)) errors.push(`${where} : monstre appelé inconnu "${e.monsterId}"`);
     }
   };
   const checkRef = (where: string, set: Set<string>, id: string, label: string) => {
@@ -130,6 +135,8 @@ export function validateData(raw: RawData): string[] {
     for (const s of m.skills) checkRef(`monstre ${m.id}`, skillIds, s, "compétence");
     for (const l of m.loot ?? []) checkRef(`monstre ${m.id}`, itemIds, l.itemId, "objet");
     checkEffects(`monstre ${m.id}`, m.onTurnStart);
+    checkEffects(`monstre ${m.id}`, m.onHpBelow?.effects);
+    if (m.onHpBelow && (m.onHpBelow.percent <= 0 || m.onHpBelow.percent >= 100)) errors.push(`monstre ${m.id} : onHpBelow.percent hors de ]0, 100[`);
     if (m.sin && !raw.sins.some((sin) => sin.id === m.sin)) errors.push(`monstre ${m.id} : péché inconnu "${m.sin}"`);
     if (m.positions.length === 0 || m.positions.some((p) => p < 1 || p > 4)) errors.push(`monstre ${m.id} : positions invalides`);
   }
@@ -148,6 +155,14 @@ export function validateData(raw: RawData): string[] {
         if (e.type === "combat" && (e.enemyIds.length === 0 || e.enemyIds.length > 4)) errors.push(`${where} : un combat compte 1 à 4 ennemis`);
       }
     }
+  }
+  for (const enc of raw.encounters) {
+    const where = `rencontre ${enc.id}`;
+    checkRef(where, sinIds, enc.sin, "péché");
+    const group = enc.enemyIds.map((id) => raw.monsters.find((m) => m.id === id));
+    if (group.some((m) => !m)) errors.push(`${where} : monstre inconnu`);
+    else if (enc.enemyIds.length === 0 || enc.enemyIds.length > raw.rules.threat.maxEnemies) errors.push(`${where} : 1 à ${raw.rules.threat.maxEnemies} ennemis`);
+    else if (!group.every((m, i) => m!.tier === "normal" && m!.positions.includes((i + 1) as Position))) errors.push(`${where} : un monstre n'est pas à une de ses positions`);
   }
   for (const m of raw.milestones) {
     if (!Number.isInteger(m.condition.count) || m.condition.count < 1) errors.push(`jalon ${m.id} : count doit être un entier ≥ 1`);
@@ -187,6 +202,7 @@ export const defaultRawData: RawData = {
   temptations: temptationsJson as unknown as TemptationData[],
   vices: vicesJson as unknown as ViceData[],
   milestones: milestonesJson as unknown as MilestoneData[],
+  encounters: encountersJson as unknown as EncounterData[],
   rules: rulesJson as unknown as RulesData,
 };
 

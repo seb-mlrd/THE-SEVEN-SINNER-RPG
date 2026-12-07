@@ -10,7 +10,7 @@ import { playMusic } from "./music";
 import { session } from "./session";
 import { skillInfoText } from "./skillInfo";
 import { Tooltip } from "./Tooltip";
-import { Button, COLORS, W, panel, text } from "./ui";
+import { Button, COLORS, W, goTo, panel, text } from "./ui";
 
 interface SkillsData {
   uid: string;
@@ -55,7 +55,7 @@ export class SkillsScene extends Phaser.Scene {
     const go = (d: number) => this.scene.restart({ uid: heroes[(i + d + heroes.length) % heroes.length] });
     new Button(this, 8, ACTIONS_Y, 60, 28, "<", () => go(-1)).setEnabled(heroes.length > 1);
     new Button(this, 72, ACTIONS_Y, 60, 28, ">", () => go(1)).setEnabled(heroes.length > 1);
-    new Button(this, W - 128, ACTIONS_Y, 120, 28, t("skills.back"), () => this.scene.start("HallScene", { selected: this.uid }));
+    new Button(this, W - 128, ACTIONS_Y, 120, 28, t("skills.back"), () => goTo(this, "HallScene", { selected: this.uid }));
   }
 
   private column(x: number, title: string, help: string): void {
