@@ -98,10 +98,10 @@ Ordre de priorité décidé après l'analyse du MVP : d'abord des combats lisibl
 Commencée avant la fin de la phase 9, à la demande explicite (exception à l'ordre des phases) : la phase 9 reste ouverte en parallèle.
 
 - [x] **Intentions ennemies** (`DESIGN.md` § 7) : chaque ennemi choisit son action au début du round ; elle est affichée au-dessus de lui (type d'action et cible) et jouée telle quelle à son tour, sauf si elle devient impossible
-- [ ] **Déplacements** : nouveaux effets `push` et `pull` dans l'union `Effect` (`types.ts`), appliqués dans `effects.ts`, avec leurs tests
-- [ ] Ajouter au moins une compétence de déplacement par héros concerné (Gardien : tirer ; Lame : repousser) et une chez l'ennemi
-- [ ] IA : prise en compte des intentions et des déplacements (un ennemi déplacé hors de ses positions avance au lieu d'agir)
-- [ ] Tests : une intention annoncée est bien celle qui est jouée (fait, `intents.test.ts`) ; une poussée réorganise correctement les deux lignes
+- [x] **Déplacements** : nouveaux effets `push` et `pull` dans l'union `Effect` (`types.ts`), appliqués dans `effects.ts`, avec leurs tests
+- [ ] Ajouter au moins une compétence de déplacement par héros concerné (Gardien : tirer ; Lame : repousser) et une chez l'ennemi — fait : Saisie (Gardien, tirer) et Bousculade (Gobelin, repousser). Reste la Lame, déjà à 4 compétences (limite de la barre) : à trancher
+- [x] IA : prise en compte des intentions et des déplacements (un ennemi déplacé hors de ses positions avance au lieu d'agir)
+- [x] Tests : une intention annoncée est bien celle qui est jouée (`intents.test.ts`) ; une poussée réorganise correctement les deux lignes (`displace.test.ts`)
 
 **Acceptation :** en combat, le joueur voit ce que chaque ennemi va faire, et peut l'empêcher en tuant, étourdissant ou déplaçant l'ennemi.
 

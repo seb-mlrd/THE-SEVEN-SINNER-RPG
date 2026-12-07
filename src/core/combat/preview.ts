@@ -17,6 +17,8 @@ export interface SkillPreview {
   mana: number | null;          // mana rendue par cible
   statuses: { statusId: StatusId; turns: number; chance: number; power: number }[];
   cleanse: boolean;
+  /** Déplacement de la cible (DESIGN.md § 7). */
+  displace: { type: "push" | "pull"; distance: number; chance: number } | null;
   /** Cibles prises en compte : les cibles valides, ou à défaut toutes les unités vivantes du camp visé. */
   estimatedOn: Character[];
 }
@@ -37,11 +39,13 @@ export function previewSkill(lines: Lines, unit: Character, skill: SkillData, ct
   let mana: number | null = null;
   const statuses: SkillPreview["statuses"] = [];
   let cleanse = false;
+  let displace: SkillPreview["displace"] = null;
   for (const e of skill.effects) {
     if (e.type === "heal") heal = (heal ?? 0) + healAmount(e, unit);
     else if (e.type === "restoreMana") mana = (mana ?? 0) + e.flat;
     else if (e.type === "applyStatus") statuses.push({ statusId: e.statusId, turns: e.turns, chance: e.chance ?? 1, power: statusPower(e, unit) });
     else if (e.type === "cleanse") cleanse = true;
+    else if (e.type === "push" || e.type === "pull") displace = { type: e.type, distance: e.distance, chance: e.chance ?? 1 };
   }
-  return { damage, heal, mana, statuses, cleanse, estimatedOn: candidates };
+  return { damage, heal, mana, statuses, cleanse, displace, estimatedOn: candidates };
 }

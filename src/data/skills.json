@@ -12,6 +12,13 @@
     "usableFrom": [1, 2, 3, 4], "targets": { "side": "self", "positions": [1, 2, 3, 4], "aoe": false },
     "effects": [{ "type": "applyStatus", "statusId": "provocation", "turns": 2 }] },
 
+  { "id": "saisie", "name": "Saisie", "description": "Le Gardien agrippe un ennemi des rangs arrière et le traîne au contact.", "icon": "skill_saisie", "manaCost": 5,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5 },
+      { "type": "pull", "distance": 2 }
+    ] },
+
   { "id": "taillade", "name": "Taillade", "description": "Une entaille rapide, sans fioritures.", "icon": "skill_taillade", "manaCost": 0,
     "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
     "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.0 }] },
@@ -62,6 +69,12 @@
     "effects": [
       { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 },
       { "type": "applyStatus", "statusId": "saignement", "turns": 2, "chance": 0.5, "scaling": "ad", "ratio": 0.3 }
+    ] },
+  { "id": "bousculade", "name": "Bousculade", "description": "Le Gobelin se jette dans les jambes du premier rang et le renvoie en arrière.", "icon": "skill_bousculade", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5 },
+      { "type": "push", "distance": 1 }
     ] },
   { "id": "morsure_du_coffre", "name": "Morsure du coffre", "description": "Le couvercle s'ouvre sur des crocs.", "icon": "skill_morsure_du_coffre", "manaCost": 0,
     "usableFrom": [1], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },

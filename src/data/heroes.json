@@ -5,7 +5,7 @@
       "description": "Dernier chevalier de la maison Valcendre, dont le château brûla la nuit où s'ouvrirent les portes. Il a juré de protéger, et n'a plus personne d'autre que vous.",
       "firstNames": ["Aldric", "Bertrand", "Gauvain", "Hugues", "Thibault", "Godefroy", "Ysolde", "Mathilde"],
       "baseStats": { "maxHp": 60, "maxMana": 20, "ad": 9, "ap": 2, "defense": 25, "magicRes": 15, "speed": 3 },
-      "skills": ["frappe_bouclier", "coup_assommant", "provocation"] },
+      "skills": ["frappe_bouclier", "coup_assommant", "provocation", "saisie"] },
     { "id": "lame", "name": "Lame", "title": "l'Écorcheur", "role": "dps", "sprite": "hero_lame",
       "firstName": "Corvin", "lastName": "Maudrac",
       "description": "Fils de personne, élevé dans les ruelles de Valombre. Mercenaire sans bannière : il ne croit à aucun serment, mais il tient toujours ses contrats.",

@@ -418,5 +418,7 @@ export class CombatScene extends Phaser.Scene {
       this.log.push(hasText(key) ? t(key, { item }) : t("log.stolen", { name: this.name(e.thiefId), item }));
     });
     onImpact("items_returned", () => this.log.push(t("log.returned")));
+    onImpact("unit_displaced", (e) => this.log.push(t(e.to > e.from ? "log.pushed" : "log.pulled", { target: this.name(e.targetId), to: e.to })));
+    onImpact("displace_resisted", (e) => this.log.push(t("log.immovable", { target: this.name(e.targetId) })));
   }
 }

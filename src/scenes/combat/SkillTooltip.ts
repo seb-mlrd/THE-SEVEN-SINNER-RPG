@@ -4,6 +4,7 @@ import type { CombatManager } from "../../core/combat/CombatManager";
 import type { Range } from "../../core/combat/preview";
 import type { Db } from "../../core/db";
 import { t } from "../../core/i18n";
+import { displaceLine } from "../ItemTooltip";
 import type { TooltipContent } from "../Tooltip";
 
 function range(r: Range): string {
@@ -30,6 +31,7 @@ export function skillTooltipText(db: Db, cm: CombatManager, unit: Character, ski
     lines.push(line);
   }
   if (preview.cleanse) lines.push(t("tooltip.cleanse"));
+  if (preview.displace) lines.push(displaceLine(preview.displace.type, preview.displace.distance, preview.displace.chance));
 
   lines.push("");
   lines.push(t("tooltip.from", { positions: skill.usableFrom.join("-") }));

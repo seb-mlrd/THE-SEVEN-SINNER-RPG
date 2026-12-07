@@ -1,5 +1,5 @@
 // EventBus typé : seul canal de communication core → scènes.
-import type { DamageType, ItemId, ItemStack, SkillId, StatusId } from "./types";
+import type { DamageType, ItemId, ItemStack, Position, SkillId, StatusId } from "./types";
 
 export type ActionKind = "skill" | "item" | "swap" | "pass";
 
@@ -34,6 +34,10 @@ export interface GameEvents {
   status_removed: { targetId: string; statusId: StatusId };
   unit_died: { unitId: string };
   positions_changed: { heroIds: string[]; enemyIds: string[] };
+  /** Unité poussée ou tirée (DESIGN.md § 7) ; positions de 1 à 4. */
+  unit_displaced: { sourceId: string; targetId: string; from: Position; to: Position };
+  /** Déplacement sans effet : cible immobile (boss) ou chance ratée. */
+  displace_resisted: { targetId: string };
   item_stolen: { thiefId: string; itemId: ItemId };
   items_returned: { thiefId: string; items: ItemStack[] };
   inventory_changed: Record<string, never>;

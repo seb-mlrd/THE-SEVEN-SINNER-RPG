@@ -4,6 +4,7 @@ import { addStack } from "../stacks";
 import type { Effect } from "../types";
 import type { EffectContext } from "./context";
 import { computeDamage } from "./damage";
+import { displace } from "./displace";
 import { addStatus, cleanse } from "./statuses";
 
 type DamageEffect = Extract<Effect, { type: "damage" }>;
@@ -80,6 +81,10 @@ export function applyEffect(effect: Effect, source: Character, target: Character
       ctx.bus.emit("inventory_changed", {});
       return;
     }
+    case "push":
+    case "pull":
+      displace(effect, source, target, ctx);
+      return;
   }
 }
 

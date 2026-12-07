@@ -52,7 +52,7 @@ export class CombatManager implements Lines {
   constructor(opts: CombatOptions) {
     this.heroes = opts.heroes.filter((h) => h.alive);
     this.enemies = [...opts.enemies];
-    this.ctx = { db: opts.db, rng: opts.rng, bus: opts.bus, inventory: opts.inventory };
+    this.ctx = { db: opts.db, rng: opts.rng, bus: opts.bus, inventory: opts.inventory, lines: this };
     for (const u of [...opts.heroes, ...opts.enemies]) this.units.set(u.uid, u);
   }
 

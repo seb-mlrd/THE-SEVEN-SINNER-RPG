@@ -27,6 +27,13 @@ function scaled(flat: number | undefined, scaling: string | undefined, ratio: nu
   return parts.join(" + ") || "0";
 }
 
+/** « Repousse de 1 case », avec la chance si elle n'est pas certaine. */
+export function displaceLine(type: "push" | "pull", distance: number, chance?: number): string {
+  let line = t(`tooltip.${type}`, { distance });
+  if (chance !== undefined && chance < 1) line += t("tooltip.chance", { chance: Math.round(chance * 100) });
+  return line;
+}
+
 function effectLine(db: Db, e: Effect): string {
   switch (e.type) {
     case "damage": return t("itemTip.effect.damage", { amount: scaled(undefined, e.scaling, e.ratio), type: t(`tooltip.damageType.${e.damageType}`) });
@@ -34,6 +41,8 @@ function effectLine(db: Db, e: Effect): string {
     case "restoreMana": return t("itemTip.effect.restoreMana", { amount: e.flat });
     case "cleanse": return t("tooltip.cleanse");
     case "stealItem": return t("itemTip.effect.stealItem");
+    case "push":
+    case "pull": return displaceLine(e.type, e.distance, e.chance);
     case "applyStatus": {
       const status = db.status(e.statusId);
       let line = t("tooltip.status", { status: status.name, turns: e.turns });
