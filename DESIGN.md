@@ -273,6 +273,13 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
 - [ ] **Thésaurier revu** : vol annoncé, appel de Gobelins sous 50 % de PV (§ 8)
 - [ ] **Monstres de soutien et de l'arrière** pour chaque péché (§ 8)
 - [ ] **Boutique** : 6 emplacements, revente à 50 %, service contre la Corruption (§ 9)
+  - Implémentée (phase 11), sous le nom de « Colporteur », dans un écran à part ouvert depuis le hall. Choix faits :
+    - Le stock d'équipement change quand un run commence, donc à chaque retour du gouffre, victoire ou défaite. Il est tiré selon `lootWeight`, sans doublon.
+    - Le tirage se fait dans un **pool** (décidé). Il contient le set de base du Colporteur (`shop.baseEquipment` dans `rules.json`, aujourd'hui les 8 équipements du MVP), plus les équipements dont le `minDungeon` est atteint par le prochain donjon. Le pool grandit donc avec la progression. Un équipement qui n'est ni dans le set de base ni marqué `minDungeon` n'est jamais vendu (loot seulement), mais il se revend s'il a un prix.
+    - Chaque équipement ne s'achète qu'une fois par passage au hall ; les consommables, sans limite. Les achats du passage sont sauvegardés (`shop` dans `GameState`), donc recharger ne renouvelle pas le stock.
+    - Les achats vont au coffre du hall. On ne revend que depuis le coffre (pas l'équipement porté ni le sac), à 50 % du prix arrondi à l'inférieur.
+    - Prix provisoires : potion 20, élixir 15, onguent 18 ; équipements de 45 à 70 (bâton d'ossements). Un donjon rapporte environ 100 à 150 or : à régler avec le script de simulation.
+    - Le service contre la Corruption viendra avec la phase 12.
 - [ ] **Corruption et vices** : jauge de 0 à 100, 2 vices au plus, vices permanents (§ 11)
 
 Choix faits pendant le MVP (phases 0 à 8) :

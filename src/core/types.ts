@@ -64,6 +64,8 @@ export interface ItemData {
   onUse?: Effect[];          // pour les consommables : ce que fait l'objet quand on l'utilise
   lootWeight?: number;       // poids dans les coffres ; absent ou 0 = jamais tiré
   flavor?: string;           // ligne d'ambiance sous les stats, dans l'infobulle
+  price?: number;            // prix à la boutique du hall (achat, et revente à sellRatio) ; absent = ni vendu ni rachetable
+  minDungeon?: number;       // équipement : le Colporteur peut le proposer à partir de ce donjon (en plus du set de base)
 }
 
 /** Une pile d'objets (case d'inventaire, coffre, objets volés). */
@@ -189,6 +191,12 @@ export interface RulesData {
     maxEnemies: number;
   };
   healRoomPercent: number;
+  shop: {
+    consumables: ItemId[];    // toujours en vente, sans limite
+    baseEquipment: ItemId[];  // set de base du Colporteur ; les équipements à minDungeon atteint s'y ajoutent
+    equipmentOffers: number;  // équipements tirés dans ce pool à chaque retour au hall, un exemplaire chacun
+    sellRatio: number;        // part du prix rendue à la revente (0 à 1)
+  };
   loot: {
     gold: { min: number; max: number };
     itemCount: { min: number; max: number };

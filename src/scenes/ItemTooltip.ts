@@ -1,6 +1,6 @@
 // Infobulle d'un objet : met en forme ses données et l'aperçu d'équipement calculé par core/ (aucune règle ici).
 import type { Db } from "../core/db";
-import type { StatChange } from "../core/GameState";
+import { equipPreview, findHero, type GameState, type StatChange } from "../core/GameState";
 import { t } from "../core/i18n";
 import type { Effect, ItemData, StatModifier } from "../core/types";
 import type { TooltipContent } from "./Tooltip";
@@ -10,6 +10,17 @@ export interface ItemComparison {
   heroName: string;
   replaced: string | null; // nom de l'objet remplacé
   changes: readonly StatChange[];
+}
+
+/** Les stats avant/après viennent de core/ (equipPreview) ; ici on ne fait que les nommer. */
+export function heroComparison(db: Db, state: GameState, heroUid: string, item: ItemData): ItemComparison | null {
+  const preview = equipPreview(db, state, heroUid, item.id);
+  if (!preview) return null;
+  return {
+    heroName: findHero(state, heroUid).firstName,
+    replaced: preview.replaced ? db.item(preview.replaced).name : null,
+    changes: preview.changes,
+  };
 }
 
 function signed(n: number): string {

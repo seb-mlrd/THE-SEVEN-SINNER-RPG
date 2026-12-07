@@ -44,6 +44,7 @@ export interface GameState {
   defeatedSins: string[];
   runsStarted: number;
   hallIntroSeen?: boolean;      // le texte d'accueil et l'aide du hall ont été refermés
+  shop?: { visit: number; bought: ItemId[] }; // équipements achetés à la boutique pendant ce passage au hall
   run: RunState | null;
 }
 

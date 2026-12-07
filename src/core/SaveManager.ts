@@ -73,5 +73,6 @@ function isConsistent(db: Db, s: GameState): boolean {
   if (!s.hallChest.every((st) => db.items.has(st.itemId))) return false;
   if (!s.runInventory.every((st) => st === null || db.items.has(st.itemId))) return false;
   if (!s.defeatedSins.every((id) => db.sins.some((sin) => sin.id === id))) return false;
+  if (s.shop && !s.shop.bought.every((id) => db.items.has(id))) return false;
   return true;
 }

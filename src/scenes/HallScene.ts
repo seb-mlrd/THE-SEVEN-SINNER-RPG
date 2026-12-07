@@ -3,21 +3,20 @@ import Phaser from "phaser";
 import { EQUIPMENT_SLOTS } from "../core/Character";
 import { bossForDungeon, sinForDungeon } from "../core/dungeon/encounters";
 import {
-  defaultSlotFor, equipFromChest, equipPreview, findHero, heroCharacter, markHallIntroSeen, moveChestToRun, moveRunToChest, swapPartyPositions, togglePartyMember, unequipToChest,
+  defaultSlotFor, equipFromChest, findHero, heroCharacter, markHallIntroSeen, moveChestToRun, moveRunToChest, swapPartyPositions, togglePartyMember, unequipToChest,
 } from "../core/GameState";
 import { hallVariant } from "../core/flavor";
 import { t, variantCount } from "../core/i18n";
 import { fullName } from "../core/names";
 import { startRun } from "../core/run";
 import { STAT_KEYS } from "../core/stats";
-import type { ItemData } from "../core/types";
 import { Dialog } from "./Dialog";
-import { itemTooltipText, type ItemComparison } from "./ItemTooltip";
+import { heroComparison, itemTooltipText } from "./ItemTooltip";
 import { sinDefinite } from "./lore";
 import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
-import { Button, COLORS, H, W, panel, text } from "./ui";
+import { Button, COLORS, W, panel, text } from "./ui";
 
 /** Compte rendu affiché en arrivant au hall (fin de donjon, défaite). */
 export interface HallReport {
@@ -33,6 +32,15 @@ interface HallData {
 
 const CHEST_PER_PAGE = 9;
 
+// Grille de l'écran : en-tête, trois colonnes (équipe, fiche, coffre), sac, actions.
+const TOP = 44;          // haut des trois colonnes
+const COL_H = 208;       // hauteur des trois colonnes
+const ROSTER_X = 6, ROSTER_W = 150;
+const SHEET_X = 162, SHEET_W = 258;
+const CHEST_X = 426, CHEST_W = 208;
+const BAG_Y = 262;
+const ACTIONS_Y = 320;
+
 export class HallScene extends Phaser.Scene {
   private data_: HallData = {};
   private tooltip!: Tooltip;
@@ -42,36 +50,46 @@ export class HallScene extends Phaser.Scene {
   }
 
   create(data: HallData = {}): void {
-    const { db, state } = session;
+    const { state } = session;
     if (state.run) { this.scene.start("MapScene", {}); return; }
     session.save(); // sauvegarde automatique au hall
     playMusic(this, "hall");
     const selected = data.selected && state.heroes.some((h) => h.uid === data.selected) ? data.selected : state.party[0];
     this.data_ = { ...data, selected };
+    this.tooltip = new Tooltip(this);
 
+    this.drawHeader();
+    this.drawRoster(selected);
+    this.drawSheet(selected);
+    this.drawChest(selected, data.page ?? 0);
+    this.drawRunInventory();
+    this.drawActions(selected);
+
+    if (!state.hallIntroSeen) this.showIntro();
+    else if (data.report) new Dialog(this, { title: data.report.title, body: data.report.lines.join("\n\n"), buttons: [{ label: t("hall.continue"), onClick: () => {} }] });
+  }
+
+  /** Titre, prochain donjon (couleur du péché), or et menu. */
+  private drawHeader(): void {
+    const { db, state } = session;
     text(this, 8, 6, t("hall.title"), { size: 14, color: COLORS.gold });
-    const ambience = hallVariant(state, variantCount("hall.ambience"));
-    if (ambience > 0) text(this, 196, 10, t(`hall.ambience.${ambience}`), { size: 8, color: COLORS.dim, wrap: W - 196 - 76 });
-    text(this, W - 8, 8, t("hall.gold", { gold: state.gold }), { size: 10, origin: 1, originY: 0, color: COLORS.gold });
     const sin = sinForDungeon(db, state.dungeon);
     const boss = bossForDungeon(db, state.dungeon);
     const next = boss
       ? t("hall.nextBoss", { dungeon: state.dungeon, boss: db.monster(boss).name })
       : t("hall.next", { dungeon: state.dungeon, sin: sin?.name ?? "—" });
-    text(this, 8, 26, next, { size: 9, color: COLORS.text });
+    text(this, 8, 25, next, { size: 9, color: sin?.color ?? COLORS.text });
+    new Button(this, W - 56, 6, 50, 16, t("hall.menu"), () => this.scene.start("BootScene"), 8);
+    text(this, W - 64, 9, t("hall.gold", { gold: state.gold }), { size: 10, origin: 1, originY: 0, color: COLORS.gold });
+  }
 
-    this.drawRoster(selected);
-    this.drawSheet(selected);
-    this.drawChest(selected, data.page ?? 0);
-    this.drawRunInventory();
-    this.drawBiography(selected);
-    this.tooltip = new Tooltip(this);
-
-    new Button(this, W - 128, H - 30, 120, 24, t("hall.depart"), () => this.confirmDepart());
-    new Button(this, 8, H - 30, 80, 24, t("hall.menu"), () => this.scene.start("BootScene"));
-
-    if (!state.hallIntroSeen) this.showIntro();
-    else if (data.report) new Dialog(this, { title: data.report.title, body: data.report.lines.join("\n\n"), buttons: [{ label: t("hall.continue"), onClick: () => {} }] });
+  /** Bas de l'écran : phrase d'ambiance à gauche, boutique et départ à droite. */
+  private drawActions(selected: string): void {
+    const { state } = session;
+    const ambience = hallVariant(state, variantCount("hall.ambience"));
+    if (ambience > 0) text(this, 8, ACTIONS_Y + 8, t(`hall.ambience.${ambience}`), { size: 8, color: COLORS.dim, wrap: W - 280 });
+    new Button(this, W - 256, ACTIONS_Y, 120, 28, t("hall.shop"), () => this.scene.start("ShopScene", { selected }));
+    new Button(this, W - 128, ACTIONS_Y, 120, 28, t("hall.depart"), () => this.confirmDepart());
   }
 
   private update_(patch: HallData): void {
@@ -106,33 +124,45 @@ export class HallScene extends Phaser.Scene {
     });
   }
 
-  /** Biographie du héros sélectionné, sous le sac : seuls les héros de départ de chaque classe en ont une. */
-  private drawBiography(uid: string): void {
+  /** Biographie : seuls les héros de départ de chaque classe en ont une. */
+  private biography(uid: string): string | null {
     const { db, state } = session;
     const hero = findHero(state, uid);
     const data = db.hero(hero.heroId);
-    if (hero.firstName !== data.firstName || hero.lastName !== data.lastName) return;
-    text(this, (96 + W - 136) / 2, 308, data.description, { size: 8, origin: 0.5, originY: 0, color: COLORS.dim, wrap: W - 136 - 96 }).setAlign("center");
+    return hero.firstName === data.firstName && hero.lastName === data.lastName ? data.description : null;
   }
 
   private drawRoster(selected: string): void {
-    const { state } = session;
-    panel(this, 6, 56, 150, 200);
-    text(this, 12, 60, t("hall.party"), { size: 9, color: COLORS.gold });
-    state.party.forEach((uid, i) => {
-      new Button(this, 10, 74 + i * 20, 142, 18, `${i + 1}. ${fullName(findHero(state, uid))}`, () => this.update_({ selected: uid }), 9)
-        .setSelected(uid === selected);
-    });
+    const { db, state } = session;
+    panel(this, ROSTER_X, TOP, ROSTER_W, COL_H);
+    text(this, ROSTER_X + 6, TOP + 5, t("hall.party"), { size: 9, color: COLORS.gold });
+    const x = ROSTER_X + 4, w = ROSTER_W - 8;
+    for (let i = 0; i < 4; i++) {
+      const uid = state.party[i];
+      const y = TOP + 20 + i * 20;
+      if (!uid) {
+        text(this, x + 6, y + 4, t("hall.emptyPosition", { position: i + 1 }), { size: 8, color: COLORS.dim });
+        continue;
+      }
+      const hero = findHero(state, uid);
+      new Button(this, x, y, w, 18, `${i + 1}. ${hero.firstName} · ${db.hero(hero.heroId).name}`, () => this.update_({ selected: uid }), 8)
+        .setSelected(uid === selected).oneLine();
+    }
+    // La réserve n'apparaît que s'il y a des héros hors de l'équipe.
     const bench = state.heroes.filter((h) => !state.party.includes(h.uid));
-    text(this, 12, 158, t("hall.bench"), { size: 9, color: COLORS.dim });
-    bench.slice(0, 2).forEach((h, i) => {
-      new Button(this, 10, 172 + i * 20, 142, 18, fullName(h), () => this.update_({ selected: h.uid }), 9).setSelected(h.uid === selected);
-    });
+    if (bench.length > 0) {
+      text(this, ROSTER_X + 6, TOP + 104, t("hall.bench"), { size: 8, color: COLORS.dim });
+      bench.slice(0, 2).forEach((h, i) => {
+        new Button(this, x, TOP + 116 + i * 20, w, 18, `${h.firstName} · ${db.hero(h.heroId).name}`, () => this.update_({ selected: h.uid }), 8)
+          .setSelected(h.uid === selected).oneLine();
+      });
+    }
     const idx = state.party.indexOf(selected);
-    new Button(this, 10, 214, 70, 18, t("hall.forward"), () => { swapPartyPositions(state, idx, idx - 1); this.update_({}); }, 8).setEnabled(idx > 0);
-    new Button(this, 82, 214, 70, 18, t("hall.backward"), () => { swapPartyPositions(state, idx, idx + 1); this.update_({}); }, 8)
+    const bottom = TOP + COL_H - 44;
+    new Button(this, x, bottom, w / 2 - 1, 18, t("hall.forward"), () => { swapPartyPositions(state, idx, idx - 1); this.update_({}); }, 8).setEnabled(idx > 0);
+    new Button(this, x + w / 2 + 1, bottom, w / 2 - 1, 18, t("hall.backward"), () => { swapPartyPositions(state, idx, idx + 1); this.update_({}); }, 8)
       .setEnabled(idx >= 0 && idx < state.party.length - 1);
-    new Button(this, 10, 234, 142, 18, t(idx >= 0 ? "hall.removeFromParty" : "hall.addToParty"), () => {
+    new Button(this, x, bottom + 21, w, 18, t(idx >= 0 ? "hall.removeFromParty" : "hall.addToParty"), () => {
       togglePartyMember(state, selected);
       this.update_({});
     }, 8);
@@ -143,36 +173,52 @@ export class HallScene extends Phaser.Scene {
     const c = heroCharacter(db, state, uid);
     const hero = findHero(state, uid);
     const data = db.hero(hero.heroId);
-    panel(this, 162, 56, 220, 200);
-    text(this, 168, 60, fullName(hero), { size: 10, color: COLORS.gold });
-    text(this, 168, 73, t("hall.heroTitle", { class: data.name, title: data.title }), { size: 8, color: COLORS.dim });
+    const x = SHEET_X + 6;
+    panel(this, SHEET_X, TOP, SHEET_W, COL_H);
+    // Nom et titre : la biographie s'affiche au survol du nom.
+    const name = text(this, x, TOP + 5, fullName(hero), { size: 10, color: COLORS.gold });
+    text(this, x, TOP + 18, t("hall.heroTitle", { class: data.name, title: data.title }), { size: 8, color: COLORS.dim });
+    const bio = this.biography(uid);
+    if (bio) {
+      name.setInteractive();
+      name.on("pointerover", () => this.tooltip.show({ title: fullName(hero), body: bio, warning: null }, x, TOP + 32, 0, 0));
+      name.on("pointerout", () => this.tooltip.hide());
+    }
     STAT_KEYS.forEach((s, i) => {
-      text(this, 168 + (i % 2) * 108, 86 + Math.floor(i / 2) * 11, `${t(`stat.${s}`)} : ${c.getStat(s)}`, { size: 8 });
+      text(this, x + (i % 2) * 124, TOP + 34 + Math.floor(i / 2) * 11, `${t(`stat.${s}`)} : ${c.getStat(s)}`, { size: 8 });
     });
-    text(this, 168, 131, t("hall.equipment"), { size: 9, color: COLORS.dim });
+    const eqTop = TOP + 84;
+    text(this, x, eqTop, t("hall.equipment"), { size: 9, color: COLORS.gold });
+    text(this, SHEET_X + SHEET_W - 6, eqTop + 1, t("hall.equipmentHelp"), { size: 8, origin: 1, originY: 0, color: COLORS.dim });
     EQUIPMENT_SLOTS.forEach((slot, i) => {
       const id = c.equipment[slot];
-      const label = `${t(`slot.${slot}`)} : ${id ? db.item(id).name : "—"}`;
-      const y = 144 + i * 15;
-      const b = new Button(this, 166, y, 212, 14, label, () => {
+      const y = eqTop + 14 + i * 15;
+      if (!id) {
+        // Emplacement vide : du texte discret, pas un bouton grisé.
+        text(this, x + 4, y + 3, t("hall.emptySlot", { slot: t(`slot.${slot}`) }), { size: 8, color: COLORS.dim });
+        return;
+      }
+      const b = new Button(this, x - 2, y, SHEET_W - 10, 14, `${t(`slot.${slot}`)} : ${db.item(id).name}`, () => {
         if (unequipToChest(db, state, uid, slot)) this.update_({});
-      }, 8).setEnabled(id !== null);
+      }, 8);
       // L'infobulle s'ouvre à droite de la fiche, sur le coffre.
-      if (id) this.withTooltip(b, () => itemTooltipText(db, db.item(id)), 384, y, 0, 0);
+      this.withTooltip(b, () => itemTooltipText(db, db.item(id)), CHEST_X - 2, y, 0, 0);
     });
   }
 
   private drawChest(selected: string, page: number): void {
     const { db, state } = session;
-    panel(this, 388, 56, 246, 200);
-    text(this, 394, 60, t("hall.chest"), { size: 9, color: COLORS.gold });
-    text(this, 394, 72, t("hall.chestHelp"), { size: 8, color: COLORS.dim, wrap: 236 });
+    const x = CHEST_X + 4, w = CHEST_W - 8;
+    panel(this, CHEST_X, TOP, CHEST_W, COL_H);
+    text(this, CHEST_X + 6, TOP + 5, t("hall.chest"), { size: 9, color: COLORS.gold });
+    text(this, CHEST_X + 6, TOP + 18, t("hall.chestHelp"), { size: 8, color: COLORS.dim, wrap: w });
     const pages = Math.max(1, Math.ceil(state.hallChest.length / CHEST_PER_PAGE));
     const p = Math.min(page, pages - 1);
     state.hallChest.slice(p * CHEST_PER_PAGE, (p + 1) * CHEST_PER_PAGE).forEach((stack, i) => {
       const item = db.item(stack.itemId);
-      const label = `${item.name}${stack.qty > 1 ? ` ×${stack.qty}` : ""}${item.slot ? ` (${t(`itemSlot.${item.slot}`)})` : ""}`;
-      const b = new Button(this, 392, 94 + i * 16, 238, 15, label, () => {
+      const label = `${item.name}${stack.qty > 1 ? ` ×${stack.qty}` : ""}`;
+      const y = TOP + 34 + i * 16;
+      const b = new Button(this, x, y, w, 15, label, () => {
         if (item.slot) {
           const slot = defaultSlotFor(db, findHero(state, selected), item.id);
           if (slot) equipFromChest(db, state, selected, item.id, slot);
@@ -180,44 +226,41 @@ export class HallScene extends Phaser.Scene {
           moveChestToRun(db, state, item.id, 1);
         }
         this.update_({});
-      }, 8);
+      }, 8).oneLine();
       // À gauche du coffre, avec la comparaison pour le héros sélectionné.
-      this.withTooltip(b, () => itemTooltipText(db, item, this.comparison(selected, item)), 386, 94 + i * 16, 1, 0);
+      this.withTooltip(b, () => itemTooltipText(db, item, heroComparison(db, state, selected, item)), CHEST_X - 2, y, 1, 0);
     });
-    if (state.hallChest.length === 0) text(this, 394, 96, t("hall.chestEmpty"), { size: 8, color: COLORS.dim });
+    if (state.hallChest.length === 0) text(this, CHEST_X + 6, TOP + 36, t("hall.chestEmpty"), { size: 8, color: COLORS.dim });
     if (pages > 1) {
-      new Button(this, 392, 238, 40, 14, "<", () => this.update_({ page: p - 1 }), 8).setEnabled(p > 0);
-      text(this, 511, 245, `${p + 1}/${pages}`, { size: 8, origin: 0.5, color: COLORS.dim });
-      new Button(this, 590, 238, 40, 14, ">", () => this.update_({ page: p + 1 }), 8).setEnabled(p < pages - 1);
+      const y = TOP + COL_H - 20;
+      new Button(this, x, y, 36, 14, "<", () => this.update_({ page: p - 1 }), 8).setEnabled(p > 0);
+      text(this, CHEST_X + CHEST_W / 2, y + 7, `${p + 1}/${pages}`, { size: 8, origin: 0.5, color: COLORS.dim });
+      new Button(this, x + w - 36, y, 36, 14, ">", () => this.update_({ page: p + 1 }), 8).setEnabled(p < pages - 1);
     }
   }
 
   private drawRunInventory(): void {
     const { db, state } = session;
-    text(this, 8, 262, t("hall.runInventory"), { size: 9, color: COLORS.gold });
+    const used = state.runInventory.filter((s) => s !== null).length;
+    const title = text(this, 8, BAG_Y, t("hall.runInventory", { used }), { size: 9, color: COLORS.gold });
+    text(this, 8 + title.width + 8, BAG_Y + 1, t("hall.runInventoryHelp"), { size: 8, color: COLORS.dim });
     state.runInventory.forEach((s, i) => {
-      const label = s ? `${db.item(s.itemId).name}${s.qty > 1 ? ` ×${s.qty}` : ""}` : t("inventory.empty");
-      const b = new Button(this, 8 + i * 78, 276, 76, 28, label, () => {
+      const x = 6 + i * 78, y = BAG_Y + 14;
+      if (!s) {
+        // Case vide : un simple contour.
+        this.add.rectangle(x, y, 76, 28, COLORS.panel).setOrigin(0).setStrokeStyle(1, COLORS.border, 0.5);
+        return;
+      }
+      const label = `${db.item(s.itemId).name}${s.qty > 1 ? ` ×${s.qty}` : ""}`;
+      const b = new Button(this, x, y, 76, 28, label, () => {
         if (moveRunToChest(state, i)) this.update_({});
-      }, 8).setEnabled(s !== null);
-      if (s) this.withTooltip(b, () => itemTooltipText(db, db.item(s.itemId)), 8 + i * 78, 272, 0, 1);
+      }, 8);
+      this.withTooltip(b, () => itemTooltipText(db, db.item(s.itemId)), x, y - 4, 0, 1);
     });
   }
 
   // ─── Infobulles d'objets ────────────────────────────────────────
   private withTooltip(button: Button, content: () => ReturnType<typeof itemTooltipText>, x: number, y: number, originX: 0 | 1, originY: 0 | 1): void {
     button.onHover(() => this.tooltip.show(content(), x, y, originX, originY), () => this.tooltip.hide());
-  }
-
-  /** Les stats avant/après viennent de core/ (equipPreview) ; ici on ne fait que les nommer. */
-  private comparison(heroUid: string, item: ItemData): ItemComparison | null {
-    const { db, state } = session;
-    const preview = equipPreview(db, state, heroUid, item.id);
-    if (!preview) return null;
-    return {
-      heroName: findHero(state, heroUid).firstName,
-      replaced: preview.replaced ? db.item(preview.replaced).name : null,
-      changes: preview.changes,
-    };
   }
 }

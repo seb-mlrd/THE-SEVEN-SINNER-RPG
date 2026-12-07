@@ -110,6 +110,20 @@ export function validateData(raw: RawData): string[] {
   for (const sin of raw.sins) if (sin.bossId) checkRef(`péché ${sin.id}`, monsterIds, sin.bossId, "boss");
   for (const h of raw.rules.start.heroes) checkRef("rules.start", heroIds, h, "héros");
   for (const s of [...raw.rules.start.hallChest, ...raw.rules.start.runInventory]) checkRef("rules.start", itemIds, s.itemId, "objet");
+  for (const id of raw.rules.shop.consumables) {
+    checkRef("rules.shop", itemIds, id, "objet");
+    if (!raw.items.find((i) => i.id === id)?.price) errors.push(`rules.shop : l'objet "${id}" n'a pas de prix`);
+  }
+  for (const id of raw.rules.shop.baseEquipment) {
+    checkRef("rules.shop", itemIds, id, "objet");
+    const item = raw.items.find((i) => i.id === id);
+    if (item && (!item.slot || !item.price)) errors.push(`rules.shop : "${id}" doit être un équipement avec un prix`);
+  }
+  for (const item of raw.items) {
+    if (item.minDungeon === undefined) continue;
+    if (!item.slot || !item.price) errors.push(`objet ${item.id} : minDungeon demande un équipement avec un prix`);
+    if (!Number.isInteger(item.minDungeon) || item.minDungeon < 1) errors.push(`objet ${item.id} : minDungeon doit être un entier ≥ 1`);
+  }
   return errors;
 }
 

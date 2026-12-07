@@ -9,6 +9,12 @@
   },
   "threat": { "base": 3, "perDungeon": 0.75, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4 },
   "healRoomPercent": 40,
+  "shop": {
+    "consumables": ["potion_soin", "elixir_mana", "onguent"],
+    "baseEquipment": ["casque_fer", "plastron_cuir", "gantelets_acier", "bracelet_runique", "jambieres_mailles", "epee_rouillee", "baton_ossements", "ecu_chene"],
+    "equipmentOffers": 3,
+    "sellRatio": 0.5
+  },
   "loot": {
     "gold": { "min": 10, "max": 25 },
     "itemCount": { "min": 1, "max": 2 }
