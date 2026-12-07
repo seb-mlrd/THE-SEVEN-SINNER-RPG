@@ -60,6 +60,16 @@ describe("run", () => {
     expect(roomContent(db, a, id)).toEqual(roomContent(db, b, id));
   });
 
+  it("la salle finale (élite) rapporte un équipement garanti, pas les autres combats", () => {
+    const state = newGame(db, 11);
+    const run = startRun(db, state);
+    const map = runMap(db, run);
+    const equipment = (nodeId: string) =>
+      combatRewards(db, state, nodeId, ["percepteur_os"]).items.filter((s) => db.item(s.itemId).slot).reduce((n, s) => n + s.qty, 0);
+    expect(findNode(map, map.endId).type).toBe("elite");
+    expect(equipment(map.endId)).toBeGreaterThanOrEqual(db.rules.loot.finalRoomEquipment);
+  });
+
   it("le 5e donjon finit sur le Thésaurier", () => {
     const s = newGame(db, 1);
     s.dungeon = 5;

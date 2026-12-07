@@ -200,6 +200,7 @@ export interface RulesData {
   loot: {
     gold: { min: number; max: number };
     itemCount: { min: number; max: number };
+    finalRoomEquipment: number; // équipements garantis en plus après la salle finale (élite ou boss)
   };
   start: {
     heroes: string[];

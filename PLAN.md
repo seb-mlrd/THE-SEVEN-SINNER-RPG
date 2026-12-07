@@ -107,7 +107,7 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 
 ### Phase 11 — Économie et équilibrage
 - [x] **Boutique au hall** (`DESIGN.md` § 9) : stock tiré avec la seed à chaque retour au hall, prix dans les données (`price` sur les objets) — `core/shop.ts`, `ShopScene` (le service contre la Corruption attend la phase 12)
-- [ ] **Récompenses de combat revues** : loot garanti sur l'élite finale, or des monstres réévalué (`rules.json`, `monsters.json`)
+- [x] **Récompenses de combat revues** : loot garanti sur l'élite finale, or des monstres réévalué (`rules.json`, `monsters.json`)
 - [ ] **Script de simulation** (`npm run sim`, Node, sans Phaser) : joue N seeds avec l'IA côté héros et sort le taux de victoire par donjon et par composition d'équipe
 - [ ] Réglage du budget de menace et des récompenses à l'aide du script
 

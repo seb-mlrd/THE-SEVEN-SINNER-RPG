@@ -10,28 +10,46 @@ export interface Rewards {
   items: ItemStack[];
 }
 
-function lootableItem(db: Db, rng: Rng): ItemId {
-  const entries = [...db.items.values()].map((i) => ({ value: i.id, weight: i.lootWeight ?? 0 }));
+/** Un objet peut-il tomber à ce donjon ? Les objets à minDungeon n'apparaissent qu'une fois ce donjon atteint. */
+function unlocked(minDungeon: number | undefined, dungeon: number): boolean {
+  return (minDungeon ?? 1) <= dungeon;
+}
+
+/** Objet tiré selon lootWeight parmi ceux débloqués à ce donjon (équipements seulement si demandé). */
+function lootableItem(db: Db, rng: Rng, dungeon: number, equipmentOnly = false): ItemId {
+  const entries = [...db.items.values()]
+    .filter((i) => unlocked(i.minDungeon, dungeon) && (!equipmentOnly || i.slot))
+    .map((i) => ({ value: i.id, weight: i.lootWeight ?? 0 }));
   return rng.weighted(entries);
 }
 
 /** Coffre d'une salle de loot : or et objets tirés selon lootWeight. */
-export function rollChest(db: Db, rng: Rng): Rewards {
+export function rollChest(db: Db, rng: Rng, dungeon = 1): Rewards {
   const { gold, itemCount } = db.rules.loot;
   const items: ItemStack[] = [];
   const count = rng.int(itemCount.min, itemCount.max);
-  for (let i = 0; i < count; i++) addStack(items, lootableItem(db, rng), 1);
+  for (let i = 0; i < count; i++) addStack(items, lootableItem(db, rng, dungeon), 1);
   return { gold: rng.int(gold.min, gold.max), items };
 }
 
-/** Récompenses d'un combat gagné : or et tables de loot des monstres vaincus. */
-export function rollCombatRewards(db: Db, rng: Rng, monsterIds: readonly string[]): Rewards {
+export interface CombatRewardOptions {
+  dungeon?: number;
+  /** Salle finale du donjon (élite ou boss) : un équipement garanti en plus. */
+  finalRoom?: boolean;
+}
+
+/** Récompenses d'un combat gagné : or et tables de loot des monstres vaincus, plus l'équipement garanti de la salle finale. */
+export function rollCombatRewards(db: Db, rng: Rng, monsterIds: readonly string[], opts: CombatRewardOptions = {}): Rewards {
+  const dungeon = opts.dungeon ?? 1;
   const items: ItemStack[] = [];
   let gold = 0;
   for (const id of monsterIds) {
     const m = db.monster(id);
     if (m.gold) gold += rng.int(m.gold.min, m.gold.max);
-    for (const l of m.loot ?? []) if (rng.chance(l.chance)) addStack(items, l.itemId, 1);
+    for (const l of m.loot ?? []) if (unlocked(db.item(l.itemId).minDungeon, dungeon) && rng.chance(l.chance)) addStack(items, l.itemId, 1);
+  }
+  if (opts.finalRoom) {
+    for (let i = 0; i < db.rules.loot.finalRoomEquipment; i++) addStack(items, lootableItem(db, rng, dungeon, true), 1);
   }
   return { gold, items };
 }
@@ -68,7 +86,7 @@ export type CompanionOffer =
 
 /** Compagnon : recrue si l'équipe a moins de 4 héros (classe pas encore possédée en priorité), sinon un bonus. */
 export function companionOffer(db: Db, state: GameState, rng: Rng): CompanionOffer {
-  const bonusItem = lootableItem(db, rng);
+  const bonusItem = lootableItem(db, rng, state.run?.dungeon ?? state.dungeon);
   if (state.party.length >= 4) return { kind: "bonus", itemId: bonusItem };
   const owned = new Set(state.heroes.map((h) => h.heroId));
   const all = [...db.heroes.keys()];

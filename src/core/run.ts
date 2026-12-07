@@ -69,7 +69,7 @@ export function roomContent(db: Db, state: GameState, nodeId: string): RoomConte
     case "boss":
       return { kind: "combat", enemyIds: [bossForDungeon(db, run.dungeon)!] };
     case "loot":
-      return { kind: "loot", rewards: rollChest(db, rng) };
+      return { kind: "loot", rewards: rollChest(db, rng, run.dungeon) };
     case "heal":
       return { kind: "heal", percent: db.rules.healRoomPercent };
     case "companion":
@@ -102,7 +102,12 @@ export function storeCombatResult(state: GameState, heroes: readonly Character[]
 }
 
 export function combatRewards(db: Db, state: GameState, nodeId: string, defeatedMonsterIds: readonly string[]): Rewards {
-  return rollCombatRewards(db, new Rng(roomSeed(requireRun(state), nodeId, "rewards")), defeatedMonsterIds);
+  const run = requireRun(state);
+  const type = findNode(runMap(db, run), nodeId).type;
+  return rollCombatRewards(db, new Rng(roomSeed(run, nodeId, "rewards")), defeatedMonsterIds, {
+    dungeon: run.dungeon,
+    finalRoom: type === "elite" || type === "boss",
+  });
 }
 
 /** La salle est terminée : le joueur s'y trouve désormais. Renvoie true si c'était la salle finale. */

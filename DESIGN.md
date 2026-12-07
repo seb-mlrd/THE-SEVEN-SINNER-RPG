@@ -280,6 +280,11 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
     - Les achats vont au coffre du hall. On ne revend que depuis le coffre (pas l'équipement porté ni le sac), à 50 % du prix arrondi à l'inférieur.
     - Prix provisoires : potion 20, élixir 15, onguent 18 ; équipements de 45 à 70 (bâton d'ossements). Un donjon rapporte environ 100 à 150 or : à régler avec le script de simulation.
     - Le service contre la Corruption viendra avec la phase 12.
+- [ ] **Récompenses de combat** (phase 11). Choix faits :
+  - La salle finale (élite ou boss) donne **1 équipement garanti** en plus du butin des monstres (`loot.finalRoomEquipment` dans `rules.json`). Il est tiré selon `lootWeight` parmi les équipements.
+  - `minDungeon` s'applique à **tout le butin** (coffres, tables de loot des monstres, bonus du Compagnon) : un objet de fin de partie ne tombe jamais avant son donjon.
+  - Or des monstres, provisoire : Gobelin thésauriseur 8-14 (5-10 avant), il reste celui qui « laisse le plus d'or » par point de menace ; Mimique 12-22 (10-20), avec Jambières de mailles à 20 % (10 %) ; Squelette mineur 4-8 (3-6).
+  - Mesure à l'IA (donjon 1, 40 seeds, première salle accessible) : sur les donjons réussis, **111 → 138 or** en moyenne (88 à 192) et **1,5 → 2,6 équipements**, soit 2 à 3 achats chez le Colporteur. Le taux de victoire de l'IA ne change pas (30/40).
 - [ ] **Corruption et vices** : jauge de 0 à 100, 2 vices au plus, vices permanents (§ 11)
 
 Choix faits pendant le MVP (phases 0 à 8) :
