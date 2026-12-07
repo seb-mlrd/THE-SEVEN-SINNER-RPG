@@ -18,6 +18,17 @@ Le joueur dirige une équipe de 4 héros au maximum, qui part d'un **hall** de p
 
 Dark fantasy grave et oppressante. Le monde est corrompu par les péchés. Les textes sont courts, sobres, un peu solennels. Pas d'humour parodique, pas de références modernes.
 
+### Univers (voir `LORE.md` pour tous les textes)
+
+- **Le Royaume de Valombre** : le monde du jeu. Le Seigneur du Manoir y a ouvert sept portes ; par chacune, un péché a pris chair et creusé sous terre un domaine à son image.
+- **Le Hall des Pénitents** : une chapelle en ruine au bord du gouffre, dernier refuge que les péchés n'osent approcher. C'est le hall du jeu.
+- **Les héros de départ** (un par classe ; prénom seul en combat, nom complet au hall) :
+  - Aldric de Valcendre — Gardien, le Rempart
+  - Corvin Maudrac — Lame, l'Écorcheur
+  - Séverine Aubelune — Prêtresse, la Lanterne
+  - Malachie Sombrecire — Arcaniste, l'Hérétique (se recrute dans une salle Compagnon)
+- Les recrues suivantes tirent un prénom dans la réserve de leur classe et un nom de famille commun ou noble (« de + lieu », 1 sur 4), dans `heroes.json`.
+
 ## 3. Structure d'une partie
 
 ```
@@ -197,5 +208,13 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Donjons boss sans boss conçu** (donjon 10 et suivants) : la salle finale est une élite.
 - [ ] **Équilibrage** : provisoire. Une simulation où l'IA joue les héros, sans objets, perd souvent sur les élites des donjons 2 à 4. Un joueur équipé devrait s'en sortir mieux.
 - [ ] **Chiffres des monstres de l'Avarice** (provisoires) : Gobelin thésauriseur 26 PV, AD 9, vitesse 6, menace 2 ; Mimique 55 PV, AD 11, défense 12, vitesse 2, menace 4 ; Squelette mineur 22 PV, AD 10, vitesse 5, menace 2. Compétences : « Coup de bourse » et « Coup bas » (saignement 50 %) ; « Morsure du coffre » et « Couvercle brutal » (étourdissement 30 %) ; « Carreau d'arbalète » (positions 3–4, cible 1–4) et « Coup de crosse » (positions 1–2).
+- [ ] **Noms des recrues** : la première recrue d'une classe est son héros de départ (Malachie Sombrecire pour l'Arcaniste). Les suivantes tirent leur nom avec la seed de la partie et leur uid, en évitant les prénoms et noms déjà portés. Seuls les héros de départ ont une biographie.
+- [ ] **Biographie au hall** : affichée sous le sac, au centre du bas de l'écran (la fiche n'a pas la place).
+- [ ] **Accueil et aide du hall** : réunis dans une seule fenêtre, montrée à la première visite, refermable.
+- [ ] **Comptes rendus** (fin de donjon, défaite) : une fenêtre à l'arrivée au hall, au lieu d'une ligne de texte. La défaite ne rappelle plus que la progression recule.
+- [ ] **Intro du donjon** : une fenêtre à la première ouverture de la carte du run ; rien n'est affiché pour un donjon sans nom écrit (donjons 6 et suivants).
+- [ ] **Lettres de la carte** : T pour Trésor (salle de loot, renommée « Trésor »), C pour Compagnon.
+- [ ] **Derniers mots du boss** : affichés comme description de l'écran de victoire ; « L'Avarice est vaincue. Il en reste six. » apparaît dans le compte rendu du hall.
+- [ ] **Titre** : « The Seven Sinners » (anglais conservé).
 - [ ] **Placement dans les rencontres** : chaque monstre déclare ses positions. Le générateur ne tire pas un monstre s'il n'a plus de place à ses positions (donc un seul Mimique par combat, au plus deux monstres de corps à corps strict), puis range les monstres de l'avant vers l'arrière.
 - [ ] **Musique** : l'écran titre joue la musique du hall. Après le jingle de victoire, l'écran de récompenses reprend la musique du donjon ; après celui de défaite, le hall reprend sa musique. La carte et les salles hors combat partagent la musique du donjon. La musique d'un boss est liée à son id dans `assets/audio/manifest.json`.

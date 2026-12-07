@@ -27,7 +27,7 @@ export class BootScene extends Phaser.Scene {
     new Button(this, W / 2 - 70, 190, 140, 26, t("title.continue"), () => this.continueGame()).setEnabled(hasSave);
     new Button(this, W / 2 - 70, 224, 140, 26, t("title.newGame"), () => {
       session.startNew();
-      this.scene.start("HallScene", {});
+      this.scene.start("PrologueScene");
     });
   }
 

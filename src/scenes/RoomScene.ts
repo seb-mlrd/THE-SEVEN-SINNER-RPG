@@ -1,16 +1,21 @@
 // Salles hors combat (loot, soin, compagnon) et récompenses de combat. Retour à la carte ou au hall ensuite.
 import Phaser from "phaser";
-import { t } from "../core/i18n";
+import { roomVariant } from "../core/flavor";
+import { findHero } from "../core/GameState";
+import { capitalize, hasText, t, variantCount } from "../core/i18n";
+import { fullName } from "../core/names";
 import { collectGold, collectItem, healParty, recruitHero, replaceRunSlot, type Rewards } from "../core/rooms";
 import { completeRoom, finishDungeon, type RoomContent } from "../core/run";
 import type { ItemStack } from "../core/types";
+import type { HallReport } from "./HallScene";
 import { itemTooltipText } from "./ItemTooltip";
 import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, panel, text } from "./ui";
 
-export type RoomSceneContent = RoomContent | { kind: "rewards"; rewards: Rewards };
+/** `bossId` : boss vaincu dans ce combat, pour afficher ses derniers mots. */
+export type RoomSceneContent = RoomContent | { kind: "rewards"; rewards: Rewards; bossId?: string };
 
 export interface RoomSceneData {
   nodeId: string;
@@ -24,6 +29,8 @@ export class RoomScene extends Phaser.Scene {
   private lines: { text: string; itemId?: string }[] = [];
   private dynamic: Phaser.GameObjects.GameObject[] = [];
   private tooltip!: Tooltip;
+  /** Haut du compte rendu : sous la description, qui peut faire plusieurs lignes. */
+  private linesTop = 96;
 
   constructor() {
     super("RoomScene");
@@ -38,8 +45,10 @@ export class RoomScene extends Phaser.Scene {
     playMusic(this, "dungeon");
     panel(this, 60, 30, W - 120, 300);
     const c = data.content;
-    text(this, W / 2, 44, t(`roomScene.title.${c.kind}`), { size: 14, origin: 0.5, originY: 0, color: COLORS.gold });
-    text(this, W / 2, 66, t(`roomScene.desc.${c.kind}`), { size: 9, origin: 0.5, originY: 0, color: COLORS.dim, wrap: W - 160 });
+    const flavor = this.flavor(c);
+    text(this, W / 2, 44, flavor.title, { size: 14, origin: 0.5, originY: 0, color: COLORS.gold });
+    const desc = text(this, W / 2, 66, flavor.desc, { size: 9, origin: 0.5, originY: 0, color: COLORS.dim, wrap: W - 160 }).setAlign("center");
+    this.linesTop = Math.max(96, desc.y + desc.height + 10);
 
     switch (c.kind) {
       case "loot":
@@ -53,8 +62,10 @@ export class RoomScene extends Phaser.Scene {
         break;
       case "companion":
         if (c.offer.kind === "recruit") {
-          recruitHero(session.db, session.state, c.offer.heroId);
-          this.lines.push({ text: t("roomScene.recruited", { name: session.db.hero(c.offer.heroId).name }) });
+          const hero = findHero(session.state, recruitHero(session.db, session.state, c.offer.heroId));
+          const heroClass = hasText(`heroClass.${hero.heroId}.definite`) ? t(`heroClass.${hero.heroId}.definite`) : session.db.hero(hero.heroId).name;
+          this.lines.push({ text: t("roomScene.recruited", { name: fullName(hero), class: heroClass }) });
+          if (hasText(`hero.${hero.heroId}.recruit`)) this.lines.push({ text: t(`hero.${hero.heroId}.recruit`) });
           this.render();
         } else {
           this.offerBonus(c.offer.itemId);
@@ -64,6 +75,18 @@ export class RoomScene extends Phaser.Scene {
         this.render();
         break;
     }
+  }
+
+  /** Titre et description : une variante tirée avec la seed pour le repos et le coffre, les derniers mots d'un boss. */
+  private flavor(c: RoomSceneContent): { title: string; desc: string } {
+    if (c.kind === "heal" || c.kind === "loot") {
+      const n = roomVariant(session.state.run!, this.nodeId, c.kind, variantCount(`roomScene.${c.kind}`, ".title"));
+      return { title: t(`roomScene.${c.kind}.${n}.title`), desc: t(`roomScene.${c.kind}.${n}.desc`) };
+    }
+    if (c.kind === "rewards" && c.bossId && hasText(`monster.${c.bossId}.death`)) {
+      return { title: t("roomScene.title.rewards"), desc: t(`monster.${c.bossId}.death`) };
+    }
+    return { title: t(`roomScene.title.${c.kind}`), desc: t(`roomScene.desc.${c.kind}`) };
   }
 
   private receive(rewards: Rewards): void {
@@ -147,7 +170,7 @@ export class RoomScene extends Phaser.Scene {
     this.tooltip.hide(); // le bouton survolé va disparaître
     for (const o of this.dynamic) o.destroy();
     this.dynamic = [];
-    let y = 96;
+    let y = this.linesTop;
     for (const line of this.lines) {
       const label = this.track(text(this, W / 2, y, line.text, { size: 9, origin: 0.5, originY: 0, wrap: W - 160, color: line.itemId ? COLORS.gold : COLORS.text }));
       if (line.itemId) {
@@ -174,9 +197,16 @@ export class RoomScene extends Phaser.Scene {
     }
     const outcome = finishDungeon(db, state);
     session.save();
-    const message = outcome.sinDefeated
-      ? t("hall.sinDefeated", { sin: db.sins.find((s) => s.id === outcome.sinDefeated)!.name, gold: outcome.gold })
-      : t("hall.dungeonCleared", { dungeon: outcome.dungeon, gold: outcome.gold });
-    this.scene.start("HallScene", { message });
+    const lines = [t("hall.return.text")];
+    if (outcome.sinDefeated) {
+      const sin = db.sins.find((s) => s.id === outcome.sinDefeated)!;
+      const remaining = db.sins.length - state.defeatedSins.length;
+      const defeated = hasText(`sin.${sin.id}.defeated`) ? t(`sin.${sin.id}.defeated`) : capitalize(sin.name);
+      const left = remaining > 0 ? t("hall.sinsRemaining", { count: hasText(`number.${remaining}`) ? t(`number.${remaining}`) : remaining }) : t("hall.sinsRemaining.none");
+      lines.push(`${defeated} ${left}`);
+    }
+    lines.push(t("hall.dungeonCleared", { dungeon: outcome.dungeon, gold: outcome.gold }));
+    const report: HallReport = { title: t("hall.return.title"), lines };
+    this.scene.start("HallScene", { report });
   }
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import strings from "../data/strings.fr.json";
 import { getDb } from "./db";
-import { t } from "./i18n";
+import { capitalize, hasText, t, variantCount } from "./i18n";
 
 const table: Record<string, string> = strings;
 const sceneSources = import.meta.glob<string>("../scenes/**/*.ts", { query: "?raw", import: "default", eager: true });
@@ -29,10 +29,29 @@ describe("i18n", () => {
       ...["helmet", "chest", "arm1", "arm2", "legs", "weapon", "shield"].map((s) => `slot.${s}`),
       ...["helmet", "chest", "arm", "legs", "weapon", "shield"].map((s) => `itemSlot.${s}`),
       ...["monsters", "elite", "boss", "loot", "heal", "companion"].flatMap((r) => [`room.${r}`, `room.glyph.${r}`]),
-      ...["rewards", "loot", "heal", "companion", "combat"].flatMap((k) => [`roomScene.title.${k}`, `roomScene.desc.${k}`]),
+      ...["rewards", "companion", "combat"].flatMap((k) => [`roomScene.title.${k}`, `roomScene.desc.${k}`]),
+      ...db.sins.flatMap((sin) => [`sin.${sin.id}.definite`, `sin.${sin.id}.defeated`]),
+      ...[...db.heroes.keys()].flatMap((id) => [`heroClass.${id}.definite`, `hero.${id}.recruit`]),
+      ...[1, 2, 3, 4, 5].flatMap((i) => [`dungeon.avarice.${i}.name`, `dungeon.avarice.${i}.intro`]),
+      ...[1, 2, 3, 4, 5, 6].map((n) => `number.${n}`),
       ...["enemy", "ally", "self"].map((s) => `combat.side.${s}`),
       "combat.victory", "combat.defeat",
     ];
     expect(keys.filter((k) => !(k in table))).toEqual([]);
+  });
+
+  it("variantes et textes facultatifs", () => {
+    expect(variantCount("prologue")).toBe(4);
+    expect(variantCount("roomScene.heal", ".title")).toBe(3);
+    expect(variantCount("roomScene.loot", ".title")).toBe(4);
+    expect(variantCount("hall.ambience")).toBe(4);
+    expect(variantCount("combat.intro")).toBe(3);
+    expect(variantCount("cle.inconnue")).toBe(0);
+    // chaque variante de salle a un titre et une description
+    for (const kind of ["heal", "loot"]) {
+      for (let i = 1; i <= variantCount(`roomScene.${kind}`, ".title"); i++) expect(hasText(`roomScene.${kind}.${i}.desc`)).toBe(true);
+    }
+    expect(hasText("monster.boss_avarice.steal")).toBe(true);
+    expect(capitalize("l'Avarice")).toBe("L'Avarice");
   });
 });

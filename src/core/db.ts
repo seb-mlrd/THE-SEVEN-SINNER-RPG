@@ -1,5 +1,5 @@
 // Charge, indexe et valide le contenu JSON.
-import type { Effect, HeroData, ItemData, MonsterData, RulesData, SinData, SkillData, StatusEffectData } from "./types";
+import type { Effect, HeroData, HeroNamePools, ItemData, MonsterData, RulesData, SinData, SkillData, StatusEffectData } from "./types";
 import itemsJson from "../data/items.json";
 import statusesJson from "../data/statuses.json";
 import skillsJson from "../data/skills.json";
@@ -13,6 +13,7 @@ export interface RawData {
   statuses: StatusEffectData[];
   skills: SkillData[];
   heroes: HeroData[];
+  heroNames: HeroNamePools;
   monsters: MonsterData[];
   sins: SinData[];
   rules: RulesData;
@@ -23,6 +24,7 @@ export class Db {
   readonly statuses: ReadonlyMap<string, StatusEffectData>;
   readonly skills: ReadonlyMap<string, SkillData>;
   readonly heroes: ReadonlyMap<string, HeroData>;
+  readonly heroNames: HeroNamePools;
   readonly monsters: ReadonlyMap<string, MonsterData>;
   readonly sins: readonly SinData[];
   readonly rules: RulesData;
@@ -34,6 +36,7 @@ export class Db {
     this.statuses = indexById(raw.statuses);
     this.skills = indexById(raw.skills);
     this.heroes = indexById(raw.heroes);
+    this.heroNames = raw.heroNames;
     this.monsters = indexById(raw.monsters);
     this.sins = raw.sins;
     this.rules = raw.rules;
@@ -90,7 +93,13 @@ export function validateData(raw: RawData): string[] {
     checkEffects(`objet ${item.id}`, item.onUse);
   }
   for (const skill of raw.skills) checkEffects(`compétence ${skill.id}`, skill.effects);
-  for (const hero of raw.heroes) for (const s of hero.skills) checkRef(`héros ${hero.id}`, skillIds, s, "compétence");
+  for (const hero of raw.heroes) {
+    for (const s of hero.skills) checkRef(`héros ${hero.id}`, skillIds, s, "compétence");
+    if (hero.firstNames.length === 0) errors.push(`héros ${hero.id} : réserve de prénoms vide`);
+  }
+  const { surnames, nobleChance } = raw.heroNames;
+  if (surnames.common.length === 0 || surnames.noble.length === 0) errors.push("heroes.json : réserve de noms de famille vide");
+  if (nobleChance < 0 || nobleChance > 1) errors.push("heroes.json : nobleChance doit être entre 0 et 1");
   for (const m of raw.monsters) {
     for (const s of m.skills) checkRef(`monstre ${m.id}`, skillIds, s, "compétence");
     for (const l of m.loot ?? []) checkRef(`monstre ${m.id}`, itemIds, l.itemId, "objet");
@@ -108,7 +117,8 @@ export const defaultRawData: RawData = {
   items: itemsJson as unknown as ItemData[],
   statuses: statusesJson as unknown as StatusEffectData[],
   skills: skillsJson as unknown as SkillData[],
-  heroes: heroesJson as unknown as HeroData[],
+  heroes: heroesJson.heroes as unknown as HeroData[],
+  heroNames: { surnames: heroesJson.surnames, nobleChance: heroesJson.nobleChance },
   monsters: monstersJson as unknown as MonsterData[],
   sins: sinsJson as unknown as SinData[],
   rules: rulesJson as unknown as RulesData,

@@ -3,6 +3,7 @@ import type { Db } from "./db";
 import type { GameState } from "./GameState";
 import { INVENTORY_SIZE } from "./Inventory";
 import { EQUIPMENT_SLOTS } from "./Character";
+import { ensureHeroNames } from "./names";
 
 export const SAVE_VERSION = 1;
 export const SAVE_KEY = "seven-sinner.save";
@@ -39,7 +40,9 @@ export class SaveManager {
     try {
       const file = JSON.parse(raw) as SaveFile;
       if (file.saveVersion !== SAVE_VERSION) return null;
-      return isConsistent(db, file.state) ? file.state : null;
+      if (!isConsistent(db, file.state)) return null;
+      ensureHeroNames(db, file.state); // sauvegardes d'avant les noms de héros
+      return file.state;
     } catch {
       return null;
     }

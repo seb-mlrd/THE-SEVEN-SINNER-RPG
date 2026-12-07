@@ -2,6 +2,7 @@
 import { Character, canEquip, emptyEquipment } from "./Character";
 import type { Db } from "./db";
 import { Inventory, emptySlots, type Slot } from "./Inventory";
+import { nameForNewHero } from "./names";
 import { addStack, takeStack } from "./stacks";
 import { STAT_KEYS } from "./stats";
 import type { Equipment, EquipmentSlotKey, ItemId, ItemStack, StatKey } from "./types";
@@ -11,6 +12,8 @@ export const MAX_PARTY = 4;
 export interface HeroInstance {
   uid: string;
   heroId: string;
+  firstName: string;            // seul en combat, dans la barre d'ordre des tours et le journal
+  lastName: string;             // nom complet (« prénom nom ») au hall, au recrutement
   equipment: Equipment;
 }
 
@@ -23,6 +26,7 @@ export interface RunState {
   seed: number;
   dungeon: number;
   currentNodeId: string | null; // null = le run vient de commencer (seule la salle de départ est accessible)
+  introSeen?: boolean;          // l'écran d'entrée du donjon a été montré
   visited: string[];
   heroes: Record<string, RunHeroState>;
   gold: number;                 // or gagné pendant le run, ajouté au hall à la fin du donjon
@@ -39,6 +43,7 @@ export interface GameState {
   dungeon: number;              // numéro du donjon en cours ou du prochain
   defeatedSins: string[];
   runsStarted: number;
+  hallIntroSeen?: boolean;      // le texte d'accueil et l'aide du hall ont été refermés
   run: RunState | null;
 }
 
@@ -58,7 +63,8 @@ export function newGame(db: Db, seed: number): GameState {
 /** Ajoute un héros possédé ; il rejoint l'équipe s'il reste une place. */
 export function addHero(db: Db, state: GameState, heroId: string): HeroInstance {
   db.hero(heroId);
-  const hero: HeroInstance = { uid: `hero_${state.nextUid++}`, heroId, equipment: emptyEquipment() };
+  const uid = `hero_${state.nextUid++}`;
+  const hero: HeroInstance = { uid, heroId, ...nameForNewHero(db, state, heroId, uid), equipment: emptyEquipment() };
   state.heroes.push(hero);
   if (state.party.length < MAX_PARTY) state.party.push(hero.uid);
   return hero;
@@ -74,7 +80,7 @@ export function findHero(state: GameState, uid: string): HeroInstance {
 export function heroCharacter(db: Db, state: GameState, uid: string): Character {
   const h = findHero(state, uid);
   const run = state.run?.heroes[uid];
-  return new Character(db, { uid, side: "hero", data: db.hero(h.heroId), equipment: h.equipment, combat: run ? { hp: run.hp, mana: run.mana } : undefined });
+  return new Character(db, { uid, side: "hero", data: db.hero(h.heroId), name: h.firstName, equipment: h.equipment, combat: run ? { hp: run.hp, mana: run.mana } : undefined });
 }
 
 export function runInventory(state: GameState): Inventory {
@@ -145,6 +151,15 @@ export function moveRunToChest(state: GameState, slot: number): boolean {
   if (!taken) return false;
   addStack(state.hallChest, taken.itemId, taken.qty);
   return true;
+}
+
+// ─── Écrans vus une seule fois ──────────────────────────────────
+export function markHallIntroSeen(state: GameState): void {
+  state.hallIntroSeen = true;
+}
+
+export function markDungeonIntroSeen(state: GameState): void {
+  if (state.run) state.run.introSeen = true;
 }
 
 // ─── Équipe ─────────────────────────────────────────────────────

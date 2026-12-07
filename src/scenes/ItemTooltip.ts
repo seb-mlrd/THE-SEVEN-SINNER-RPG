@@ -56,6 +56,7 @@ export function itemTooltipText(db: Db, item: ItemData, compare: ItemComparison 
     lines.push("", t("itemTip.onUse"));
     for (const e of item.onUse) lines.push(`• ${effectLine(db, e)}`);
   }
+  if (item.flavor) lines.push("", t("itemTip.flavor", { text: item.flavor }));
   if (compare) {
     lines.push("", compare.replaced
       ? t("itemTip.compareReplace", { hero: compare.heroName, item: compare.replaced })

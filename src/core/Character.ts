@@ -25,14 +25,17 @@ export class Character {
   readonly side: Side;
   readonly data: HeroData | MonsterData;
   readonly equipment: Equipment;
+  /** Nom affiché : le prénom d'un héros ; à défaut, le nom de la classe ou du monstre. */
+  readonly name: string;
   combat: CombatState;
   private readonly db: Db;
 
-  constructor(db: Db, opts: { uid: string; side: Side; data: HeroData | MonsterData; equipment?: Equipment; combat?: Partial<CombatState> }) {
+  constructor(db: Db, opts: { uid: string; side: Side; data: HeroData | MonsterData; name?: string; equipment?: Equipment; combat?: Partial<CombatState> }) {
     this.db = db;
     this.uid = opts.uid;
     this.side = opts.side;
     this.data = opts.data;
+    this.name = opts.name ?? opts.data.name;
     this.equipment = opts.equipment ?? emptyEquipment();
     this.combat = { hp: 0, mana: 0, statuses: [], stolenItems: [] };
     this.combat = {
@@ -43,7 +46,6 @@ export class Character {
     };
   }
 
-  get name(): string { return this.data.name; }
   get alive(): boolean { return this.combat.hp > 0; }
 
   get skills(): SkillData[] {

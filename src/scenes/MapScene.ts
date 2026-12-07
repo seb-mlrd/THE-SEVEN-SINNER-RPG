@@ -1,11 +1,13 @@
 // Carte du donjon : graphe, position actuelle, salles accessibles ; panneau de l'équipe (ordre modifiable).
 import Phaser from "phaser";
-import { heroCharacter, swapPartyPositions } from "../core/GameState";
+import { heroCharacter, markDungeonIntroSeen, swapPartyPositions } from "../core/GameState";
 import type { MapNode } from "../core/dungeon/MapGenerator";
 import { sinForDungeon } from "../core/dungeon/encounters";
 import { t } from "../core/i18n";
 import { accessibleNodes, roomContent, runMap } from "../core/run";
+import { Dialog } from "./Dialog";
 import { itemTooltipText } from "./ItemTooltip";
+import { dungeonLore, dungeonTitle } from "./lore";
 import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
@@ -15,6 +17,9 @@ const MAP_X = 250;       // centre horizontal du graphe
 const FLOOR_GAP = 31;
 const ROOM_GAP = 70;
 const NODE = 16;
+/** Panneau de l'équipe et du sac, à droite : assez large pour « Potion de soin ×3 ». */
+const PANEL_W = 198;
+const PANEL_X = 640 - 6 - PANEL_W;
 
 export class MapScene extends Phaser.Scene {
   private selectedPartyIndex: number | null = null;
@@ -36,7 +41,7 @@ export class MapScene extends Phaser.Scene {
     const visited = new Set(run.visited);
     const sin = sinForDungeon(db, run.dungeon);
 
-    text(this, 8, 6, t("map.title", { dungeon: run.dungeon }), { size: 12, color: COLORS.gold });
+    text(this, 8, 6, dungeonTitle(db, run.dungeon), { size: 12, color: COLORS.gold });
     if (sin) text(this, 8, 22, t("map.sin", { sin: sin.name }), { size: 9, color: COLORS.dim });
     text(this, 8, 36, t("map.gold", { gold: run.gold }), { size: 9, color: COLORS.gold });
     this.drawLegend();
@@ -68,6 +73,18 @@ export class MapScene extends Phaser.Scene {
     }
 
     this.drawParty();
+    if (!run.introSeen) this.showIntro();
+  }
+
+  /** Entrée dans le donjon : son nom et une phrase, une seule fois par run. */
+  private showIntro(): void {
+    const { db, state } = session;
+    const run = state.run!;
+    const lore = dungeonLore(db, run.dungeon);
+    markDungeonIntroSeen(state);
+    session.save();
+    if (!lore) return;
+    new Dialog(this, { title: dungeonTitle(db, run.dungeon), body: lore.intro, buttons: [{ label: t("map.enter"), onClick: () => {} }] });
   }
 
   private drawLegend(): void {
@@ -84,15 +101,15 @@ export class MapScene extends Phaser.Scene {
   private drawParty(): void {
     const { db, state } = session;
     const run = state.run!;
-    const x0 = 452;
-    panel(this, x0, 6, 182, 20 + state.party.length * 44);
+    const x0 = PANEL_X;
+    panel(this, x0, 6, PANEL_W, 20 + state.party.length * 44);
     text(this, x0 + 6, 10, t("map.party"), { size: 9, color: COLORS.gold });
     state.party.forEach((uid, i) => {
       const c = heroCharacter(db, state, uid);
       const rs = run.heroes[uid];
       const y = 26 + i * 44;
       const ko = !rs || rs.hp <= 0;
-      new Button(this, x0 + 4, y, 174, 40, "", () => this.onPartyClick(i)).setSelected(this.selectedPartyIndex === i);
+      new Button(this, x0 + 4, y, PANEL_W - 8, 40, "", () => this.onPartyClick(i)).setSelected(this.selectedPartyIndex === i);
       text(this, x0 + 10, y + 4, `${i + 1}. ${c.name}${ko ? ` — ${t("map.ko")}` : ""}`, { size: 9, color: ko ? COLORS.dim : COLORS.text });
       bar(this, x0 + 10, y + 18, 120, 5, (rs?.hp ?? 0) / c.getStat("maxHp"), COLORS.hpBar);
       bar(this, x0 + 10, y + 26, 120, 3, (rs?.mana ?? 0) / Math.max(1, c.getStat("maxMana")), COLORS.manaBar);
@@ -105,14 +122,15 @@ export class MapScene extends Phaser.Scene {
   private drawBag(x0: number, y0: number): void {
     const { db, state } = session;
     const rows = Math.ceil(state.runInventory.length / 2);
-    panel(this, x0, y0, 182, 20 + rows * 20);
+    panel(this, x0, y0, PANEL_W, 20 + rows * 20);
     const used = state.runInventory.filter((s) => s !== null).length;
     text(this, x0 + 6, y0 + 4, t("map.inventory", { used }), { size: 9, color: COLORS.gold });
     const tooltip = new Tooltip(this);
     state.runInventory.forEach((s, i) => {
-      const x = x0 + 4 + (i % 2) * 88, y = y0 + 18 + Math.floor(i / 2) * 20;
+      const bw = (PANEL_W - 10) / 2;
+      const x = x0 + 4 + (i % 2) * (bw + 2), y = y0 + 18 + Math.floor(i / 2) * 20;
       const label = s ? `${db.item(s.itemId).name}${s.qty > 1 ? ` ×${s.qty}` : ""}` : t("inventory.empty");
-      const b = new Button(this, x, y, 86, 18, label, () => {}, 8).setEnabled(s !== null).oneLine();
+      const b = new Button(this, x, y, bw, 18, label, () => {}, 8).setEnabled(s !== null).oneLine();
       if (s) b.onHover(() => tooltip.show(itemTooltipText(db, db.item(s.itemId)), x0 - 4, y, 1, 0), () => tooltip.hide());
     });
   }

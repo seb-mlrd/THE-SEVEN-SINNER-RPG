@@ -3,21 +3,31 @@ import Phaser from "phaser";
 import { EQUIPMENT_SLOTS } from "../core/Character";
 import { bossForDungeon, sinForDungeon } from "../core/dungeon/encounters";
 import {
-  defaultSlotFor, equipFromChest, equipPreview, findHero, heroCharacter, moveChestToRun, moveRunToChest, swapPartyPositions, togglePartyMember, unequipToChest,
+  defaultSlotFor, equipFromChest, equipPreview, findHero, heroCharacter, markHallIntroSeen, moveChestToRun, moveRunToChest, swapPartyPositions, togglePartyMember, unequipToChest,
 } from "../core/GameState";
-import { t } from "../core/i18n";
+import { hallVariant } from "../core/flavor";
+import { t, variantCount } from "../core/i18n";
+import { fullName } from "../core/names";
 import { startRun } from "../core/run";
 import { STAT_KEYS } from "../core/stats";
 import type { ItemData } from "../core/types";
+import { Dialog } from "./Dialog";
 import { itemTooltipText, type ItemComparison } from "./ItemTooltip";
+import { sinDefinite } from "./lore";
 import { playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, H, W, panel, text } from "./ui";
 
+/** Compte rendu affiché en arrivant au hall (fin de donjon, défaite). */
+export interface HallReport {
+  title: string;
+  lines: string[];
+}
+
 interface HallData {
   selected?: string;
-  message?: string;
+  report?: HallReport;
   page?: number;
 }
 
@@ -40,6 +50,8 @@ export class HallScene extends Phaser.Scene {
     this.data_ = { ...data, selected };
 
     text(this, 8, 6, t("hall.title"), { size: 14, color: COLORS.gold });
+    const ambience = hallVariant(state, variantCount("hall.ambience"));
+    if (ambience > 0) text(this, 196, 10, t(`hall.ambience.${ambience}`), { size: 8, color: COLORS.dim, wrap: W - 196 - 76 });
     text(this, W - 8, 8, t("hall.gold", { gold: state.gold }), { size: 10, origin: 1, originY: 0, color: COLORS.gold });
     const sin = sinForDungeon(db, state.dungeon);
     const boss = bossForDungeon(db, state.dungeon);
@@ -47,39 +59,74 @@ export class HallScene extends Phaser.Scene {
       ? t("hall.nextBoss", { dungeon: state.dungeon, boss: db.monster(boss).name })
       : t("hall.next", { dungeon: state.dungeon, sin: sin?.name ?? "—" });
     text(this, 8, 26, next, { size: 9, color: COLORS.text });
-    if (data.message) text(this, W / 2, 40, data.message, { size: 9, origin: 0.5, originY: 0, color: COLORS.blood, wrap: W - 40 });
 
     this.drawRoster(selected);
     this.drawSheet(selected);
     this.drawChest(selected, data.page ?? 0);
     this.drawRunInventory();
+    this.drawBiography(selected);
     this.tooltip = new Tooltip(this);
 
-    new Button(this, W - 128, H - 30, 120, 24, t("hall.depart"), () => {
-      startRun(db, state);
-      session.save();
-      this.scene.start("MapScene", {});
-    });
+    new Button(this, W - 128, H - 30, 120, 24, t("hall.depart"), () => this.confirmDepart());
     new Button(this, 8, H - 30, 80, 24, t("hall.menu"), () => this.scene.start("BootScene"));
+
+    if (!state.hallIntroSeen) this.showIntro();
+    else if (data.report) new Dialog(this, { title: data.report.title, body: data.report.lines.join("\n\n"), buttons: [{ label: t("hall.continue"), onClick: () => {} }] });
   }
 
   private update_(patch: HallData): void {
     session.save();
-    this.scene.restart({ selected: this.data_.selected, page: this.data_.page, ...patch, message: undefined });
+    this.scene.restart({ selected: this.data_.selected, page: this.data_.page, ...patch, report: undefined });
+  }
+
+  /** Première visite : accueil et aide, une seule fois. */
+  private showIntro(): void {
+    new Dialog(this, {
+      title: t("hall.title"),
+      body: `${t("hall.intro.text")}\n\n${t("hall.intro.help")}`,
+      width: 460,
+      buttons: [{ label: t("hall.intro.close"), onClick: () => { markHallIntroSeen(session.state); session.save(); } }],
+    });
+  }
+
+  private confirmDepart(): void {
+    const { db, state } = session;
+    const sin = sinForDungeon(db, state.dungeon);
+    new Dialog(this, {
+      title: t("hall.confirm.title", { dungeon: state.dungeon }),
+      body: t("hall.confirm.sin", { sin: sin ? sinDefinite(sin.id, sin.name) : "—" }),
+      buttons: [
+        { label: t("hall.confirm.go"), onClick: () => {
+          startRun(db, state);
+          session.save();
+          this.scene.start("MapScene", {});
+        } },
+        { label: t("hall.confirm.stay"), onClick: () => {} },
+      ],
+    });
+  }
+
+  /** Biographie du héros sélectionné, sous le sac : seuls les héros de départ de chaque classe en ont une. */
+  private drawBiography(uid: string): void {
+    const { db, state } = session;
+    const hero = findHero(state, uid);
+    const data = db.hero(hero.heroId);
+    if (hero.firstName !== data.firstName || hero.lastName !== data.lastName) return;
+    text(this, (96 + W - 136) / 2, 308, data.description, { size: 8, origin: 0.5, originY: 0, color: COLORS.dim, wrap: W - 136 - 96 }).setAlign("center");
   }
 
   private drawRoster(selected: string): void {
-    const { db, state } = session;
+    const { state } = session;
     panel(this, 6, 56, 150, 200);
     text(this, 12, 60, t("hall.party"), { size: 9, color: COLORS.gold });
     state.party.forEach((uid, i) => {
-      new Button(this, 10, 74 + i * 20, 142, 18, `${i + 1}. ${db.hero(findHero(state, uid).heroId).name}`, () => this.update_({ selected: uid }), 9)
+      new Button(this, 10, 74 + i * 20, 142, 18, `${i + 1}. ${fullName(findHero(state, uid))}`, () => this.update_({ selected: uid }), 9)
         .setSelected(uid === selected);
     });
     const bench = state.heroes.filter((h) => !state.party.includes(h.uid));
     text(this, 12, 158, t("hall.bench"), { size: 9, color: COLORS.dim });
     bench.slice(0, 2).forEach((h, i) => {
-      new Button(this, 10, 172 + i * 20, 142, 18, db.hero(h.heroId).name, () => this.update_({ selected: h.uid }), 9).setSelected(h.uid === selected);
+      new Button(this, 10, 172 + i * 20, 142, 18, fullName(h), () => this.update_({ selected: h.uid }), 9).setSelected(h.uid === selected);
     });
     const idx = state.party.indexOf(selected);
     new Button(this, 10, 214, 70, 18, t("hall.forward"), () => { swapPartyPositions(state, idx, idx - 1); this.update_({}); }, 8).setEnabled(idx > 0);
@@ -94,20 +141,24 @@ export class HallScene extends Phaser.Scene {
   private drawSheet(uid: string): void {
     const { db, state } = session;
     const c = heroCharacter(db, state, uid);
+    const hero = findHero(state, uid);
+    const data = db.hero(hero.heroId);
     panel(this, 162, 56, 220, 200);
-    text(this, 168, 60, `${c.name} — ${t(`role.${db.hero(findHero(state, uid).heroId).role}`)}`, { size: 10, color: COLORS.gold });
+    text(this, 168, 60, fullName(hero), { size: 10, color: COLORS.gold });
+    text(this, 168, 73, t("hall.heroTitle", { class: data.name, title: data.title }), { size: 8, color: COLORS.dim });
     STAT_KEYS.forEach((s, i) => {
-      text(this, 168 + (i % 2) * 108, 78 + Math.floor(i / 2) * 12, `${t(`stat.${s}`)} : ${c.getStat(s)}`, { size: 8 });
+      text(this, 168 + (i % 2) * 108, 86 + Math.floor(i / 2) * 11, `${t(`stat.${s}`)} : ${c.getStat(s)}`, { size: 8 });
     });
-    text(this, 168, 128, t("hall.equipment"), { size: 9, color: COLORS.dim });
+    text(this, 168, 131, t("hall.equipment"), { size: 9, color: COLORS.dim });
     EQUIPMENT_SLOTS.forEach((slot, i) => {
       const id = c.equipment[slot];
       const label = `${t(`slot.${slot}`)} : ${id ? db.item(id).name : "—"}`;
-      const b = new Button(this, 166, 140 + i * 16, 212, 15, label, () => {
+      const y = 144 + i * 15;
+      const b = new Button(this, 166, y, 212, 14, label, () => {
         if (unequipToChest(db, state, uid, slot)) this.update_({});
       }, 8).setEnabled(id !== null);
       // L'infobulle s'ouvre à droite de la fiche, sur le coffre.
-      if (id) this.withTooltip(b, () => itemTooltipText(db, db.item(id)), 384, 140 + i * 16, 0, 0);
+      if (id) this.withTooltip(b, () => itemTooltipText(db, db.item(id)), 384, y, 0, 0);
     });
   }
 
@@ -164,7 +215,7 @@ export class HallScene extends Phaser.Scene {
     const preview = equipPreview(db, state, heroUid, item.id);
     if (!preview) return null;
     return {
-      heroName: db.hero(findHero(state, heroUid).heroId).name,
+      heroName: findHero(state, heroUid).firstName,
       replaced: preview.replaced ? db.item(preview.replaced).name : null,
       changes: preview.changes,
     };

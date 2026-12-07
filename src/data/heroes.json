@@ -1,14 +1,35 @@
-[
-  { "id": "gardien", "name": "Gardien", "role": "tank", "sprite": "hero_gardien",
-    "baseStats": { "maxHp": 60, "maxMana": 20, "ad": 9, "ap": 2, "defense": 25, "magicRes": 15, "speed": 3 },
-    "skills": ["frappe_bouclier", "coup_assommant", "provocation"] },
-  { "id": "lame", "name": "Lame", "role": "dps", "sprite": "hero_lame",
-    "baseStats": { "maxHp": 42, "maxMana": 20, "ad": 14, "ap": 2, "defense": 10, "magicRes": 8, "speed": 6 },
-    "skills": ["taillade", "entaille", "fureur", "couteau_lance"] },
-  { "id": "pretresse", "name": "Prêtresse", "role": "healer", "sprite": "hero_pretresse",
-    "baseStats": { "maxHp": 34, "maxMana": 40, "ad": 4, "ap": 14, "defense": 6, "magicRes": 18, "speed": 4 },
-    "skills": ["chatiment", "priere_soin", "purification", "benediction"] },
-  { "id": "arcaniste", "name": "Arcaniste", "role": "mage", "sprite": "hero_arcaniste",
-    "baseStats": { "maxHp": 30, "maxMana": 45, "ad": 3, "ap": 16, "defense": 5, "magicRes": 12, "speed": 5 },
-    "skills": ["trait_ombre", "nuee_toxique", "eclat_arcanique"] }
-]
+{
+  "heroes": [
+    { "id": "gardien", "name": "Gardien", "title": "le Rempart", "role": "tank", "sprite": "hero_gardien",
+      "firstName": "Aldric", "lastName": "de Valcendre",
+      "description": "Dernier chevalier de la maison Valcendre, dont le château brûla la nuit où s'ouvrirent les portes. Il a juré de protéger, et n'a plus personne d'autre que vous.",
+      "firstNames": ["Aldric", "Bertrand", "Gauvain", "Hugues", "Thibault", "Godefroy", "Ysolde", "Mathilde"],
+      "baseStats": { "maxHp": 60, "maxMana": 20, "ad": 9, "ap": 2, "defense": 25, "magicRes": 15, "speed": 3 },
+      "skills": ["frappe_bouclier", "coup_assommant", "provocation"] },
+    { "id": "lame", "name": "Lame", "title": "l'Écorcheur", "role": "dps", "sprite": "hero_lame",
+      "firstName": "Corvin", "lastName": "Maudrac",
+      "description": "Fils de personne, élevé dans les ruelles de Valombre. Mercenaire sans bannière : il ne croit à aucun serment, mais il tient toujours ses contrats.",
+      "firstNames": ["Corvin", "Lucan", "Rodrigue", "Vesna", "Isaure", "Darius", "Silas", "Oriane"],
+      "baseStats": { "maxHp": 42, "maxMana": 20, "ad": 14, "ap": 2, "defense": 10, "magicRes": 8, "speed": 6 },
+      "skills": ["taillade", "entaille", "fureur", "couteau_lance"] },
+    { "id": "pretresse", "name": "Prêtresse", "title": "la Lanterne", "role": "healer", "sprite": "hero_pretresse",
+      "firstName": "Séverine", "lastName": "Aubelune",
+      "description": "Dernière servante de la chapelle d'Aubelune, aujourd'hui éteinte. Sa lanterne brûle d'une flamme qu'aucun péché n'a pu souffler.",
+      "firstNames": ["Séverine", "Agnès", "Clémence", "Bénédicte", "Anselme", "Héloïse", "Ambroise", "Solène"],
+      "baseStats": { "maxHp": 34, "maxMana": 40, "ad": 4, "ap": 14, "defense": 6, "magicRes": 18, "speed": 4 },
+      "skills": ["chatiment", "priere_soin", "purification", "benediction"] },
+    { "id": "arcaniste", "name": "Arcaniste", "title": "l'Hérétique", "role": "mage", "sprite": "hero_arcaniste",
+      "firstName": "Malachie", "lastName": "Sombrecire",
+      "description": "Ancien archiviste, chassé de l'Ordre pour avoir lu ce qu'il ne fallait pas lire. Ce savoir interdit est peut-être la seule arme qui reste.",
+      "firstNames": ["Malachie", "Évrard", "Morgane", "Cassius", "Ophélie", "Zéphyrin", "Lysandre", "Barnabé"],
+      "baseStats": { "maxHp": 30, "maxMana": 45, "ad": 3, "ap": 16, "defense": 5, "magicRes": 12, "speed": 5 },
+      "skills": ["trait_ombre", "nuee_toxique", "eclat_arcanique"] }
+  ],
+  "surnames": {
+    "common": ["Maudrac", "Aubelune", "Sombrecire", "Ferrecœur", "Grisemoine", "Brûlepierre", "Noirval", "Cendrier",
+      "Vautrin", "Corbeval", "Mortelande", "Pâlefeu", "Gravelot", "Haubert", "Tranchefer", "Lacombe"],
+    "noble": ["de Valcendre", "de Morvane", "de Hautegrise", "de Rochenoire", "de Vermeil", "de Sainte-Ombre",
+      "de Bellefroide", "de Corbières"]
+  },
+  "nobleChance": 0.25
+}

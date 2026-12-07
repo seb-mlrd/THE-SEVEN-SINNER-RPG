@@ -4,8 +4,10 @@ import type { Character } from "../core/Character";
 import { CombatManager, type CombatAction } from "../core/combat/CombatManager";
 import { EventBus } from "../core/events";
 import { runInventory } from "../core/GameState";
-import { t } from "../core/i18n";
+import { roomVariant } from "../core/flavor";
+import { hasText, t, variantCount } from "../core/i18n";
 import { Rng } from "../core/rng";
+import type { MonsterData } from "../core/types";
 import { combatRewards, combatSetup, failRun, runMap, storeCombatResult } from "../core/run";
 import { findNode } from "../core/dungeon/MapGenerator";
 import { sinForDungeon } from "../core/dungeon/encounters";
@@ -14,6 +16,7 @@ import { CombatLog } from "./combat/CombatLog";
 import { skillTooltipText } from "./combat/SkillTooltip";
 import { TurnOrderBar } from "./combat/TurnOrderBar";
 import { FEET_Y, UnitView, type Highlight } from "./combat/UnitView";
+import type { HallReport } from "./HallScene";
 import { itemTooltipText } from "./ItemTooltip";
 import { combatTrack, playJingle, playMusic } from "./music";
 import { session } from "./session";
@@ -96,10 +99,19 @@ export class CombatScene extends Phaser.Scene {
     setup.enemies.forEach((u, i) => this.addView(u, i));
     this.listen();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.bus.clear());
+    this.log.push(this.introLine(data));
 
     this.cm.start();
     this.refresh();
     this.nextStep();
+  }
+
+  /** Phrase d'entrée dans le journal : celle du boss s'il y en a un, sinon une variante tirée avec la seed. */
+  private introLine(data: CombatSceneData): string {
+    const boss = data.enemyIds.find((id) => hasText(`monster.${id}.intro`));
+    if (boss) return t(`monster.${boss}.intro`);
+    const n = roomVariant(session.state.run!, data.nodeId, "combat_intro", variantCount("combat.intro"));
+    return n > 0 ? t(`combat.intro.${n}`) : "";
   }
 
   // ─── Affichage ──────────────────────────────────────────────────
@@ -244,6 +256,11 @@ export class CombatScene extends Phaser.Scene {
   // ─── Entrées ────────────────────────────────────────────────────
   private onUnitHover(unit: Character | null): void {
     this.updateHighlights(unit);
+    // Description du monstre survolé, en haut de l'écran sous la barre d'ordre des tours.
+    const description = unit?.side === "enemy" ? (unit.data as MonsterData).description : undefined;
+    const view = unit ? this.views.get(unit.uid) : undefined;
+    if (description && view) this.tooltip.show({ title: this.name(unit!.uid), body: description, warning: null }, view.x - 118, 42, 0, 0);
+    else this.tooltip.hide();
   }
 
   private onUnitClicked(unit: Character): void {
@@ -295,11 +312,13 @@ export class CombatScene extends Phaser.Scene {
     storeCombatResult(state, this.heroes);
     if (this.cm.result === "victory") {
       const rewards = combatRewards(db, state, this.nodeId, this.cm.fallen.map((u) => u.data.id));
-      this.scene.start("RoomScene", { nodeId: this.nodeId, content: { kind: "rewards", rewards } });
+      const bossId = this.cm.fallen.find((u) => u.side === "enemy" && (u.data as MonsterData).tier === "boss")?.data.id;
+      this.scene.start("RoomScene", { nodeId: this.nodeId, content: { kind: "rewards", rewards, bossId } });
     } else {
       failRun(db, state);
       session.save();
-      this.scene.start("HallScene", { message: t("hall.defeat") });
+      const report: HallReport = { title: t("hall.defeat.title"), lines: [t("hall.defeat.text")] };
+      this.scene.start("HallScene", { report });
     }
   }
 
@@ -346,7 +365,10 @@ export class CombatScene extends Phaser.Scene {
     });
     bus.on("item_stolen", (e) => {
       view(e.thiefId)?.floatText(db.item(e.itemId).name, COLORS.gold);
-      this.log.push(t("log.stolen", { name: this.name(e.thiefId), item: db.item(e.itemId).name }));
+      // Un voleur peut avoir sa propre réplique (le Thésaurier) ; sinon la ligne générique.
+      const key = `monster.${view(e.thiefId)?.unit.data.id}.steal`;
+      const item = db.item(e.itemId).name;
+      this.log.push(hasText(key) ? t(key, { item }) : t("log.stolen", { name: this.name(e.thiefId), item }));
     });
     bus.on("items_returned", () => this.log.push(t("log.returned")));
   }

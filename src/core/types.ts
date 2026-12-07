@@ -60,6 +60,7 @@ export interface ItemData {
   modifiers: StatModifier[]; // bonus quand l'objet est équipé
   onUse?: Effect[];          // pour les consommables : ce que fait l'objet quand on l'utilise
   lootWeight?: number;       // poids dans les coffres ; absent ou 0 = jamais tiré
+  flavor?: string;           // ligne d'ambiance sous les stats, dans l'infobulle
 }
 
 /** Une pile d'objets (case d'inventaire, coffre, objets volés). */
@@ -113,8 +114,13 @@ export type Role = "tank" | "dps" | "healer" | "mage";
 
 export interface HeroData {    // la classe de héros, dans heroes.json
   id: string;
-  name: string;
+  name: string;              // nom de la classe : « Gardien »
+  title: string;             // surnom de la classe : « le Rempart »
   role: Role;
+  firstName: string;         // nom du héros de départ de la classe (ou de sa première recrue)
+  lastName: string;          // « de Valcendre » pour un noble, « Maudrac » pour un roturier
+  description: string;       // biographie de ce héros, affichée dans sa fiche
+  firstNames: string[];      // réserve de prénoms pour les recrues suivantes
   sprite: string;
   baseStats: Stats;
   skills: SkillId[];
@@ -123,6 +129,7 @@ export interface HeroData {    // la classe de héros, dans heroes.json
 export interface MonsterData { // dans monsters.json
   id: string;
   name: string;
+  description?: string;      // texte d'ambiance affiché au survol en combat
   sprite: string;
   baseStats: Stats;
   skills: SkillId[];
@@ -133,6 +140,12 @@ export interface MonsterData { // dans monsters.json
   threatCost: number;        // coût dans le budget de menace d'un combat
   gold?: { min: number; max: number };
   onTurnStart?: Effect[];    // effets appliqués au début de chacun de ses tours (mécaniques de boss)
+}
+
+/** Noms de famille des recrues, dans heroes.json, communs à toutes les classes. */
+export interface HeroNamePools {
+  surnames: { common: string[]; noble: string[] };
+  nobleChance: number;       // 0 à 1 : part des recrues qui reçoivent un nom noble (« de + lieu »)
 }
 
 // État de combat, séparé des stats
