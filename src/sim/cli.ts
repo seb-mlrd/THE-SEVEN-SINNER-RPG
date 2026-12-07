@@ -37,7 +37,7 @@ function format(dungeonsPerSin: number, r: SimReport): string {
   const o = r.options;
   const lines = [
     `Équipe : ${o.party!.join(", ")} — ${o.seeds} campagnes (seeds ${o.firstSeed} à ${o.firstSeed + o.seeds - 1})`,
-    row(["Donjon", "Tentés", "Gagnés", "Victoire", "Or moyen", "Équip.", "Debout", "Rounds/combat"]),
+    row(["Donjon", "Tentés", "Gagnés", "Victoire", "Or moyen", "Équip.", "Debout", "Rounds/combat", "Réserve"]),
   ];
   for (const d of r.perDungeon) {
     if (d.attempts === 0) continue;
@@ -46,13 +46,14 @@ function format(dungeonsPerSin: number, r: SimReport): string {
     lines.push(row([
       `${d.dungeon}${boss}`, `${d.attempts}`, `${d.wins}`, `${Math.round((100 * d.wins) / d.attempts)} %`,
       avg(d.gold), avg(d.equipmentFound), avg(d.standing), d.combats > 0 ? (d.rounds / d.combats).toFixed(1) : "—",
+      (d.reserve / d.attempts).toFixed(0),
     ]));
   }
   lines.push(`Campagnes allées au bout : ${r.cleared}/${o.seeds} (${Math.round((100 * r.cleared) / o.seeds)} %)`);
   return lines.join("\n");
 }
 
-const WIDTHS = [11, 7, 7, 9, 9, 7, 7, 13];
+const WIDTHS = [11, 7, 7, 9, 9, 7, 7, 13, 8];
 function row(cells: string[]): string {
   return cells.map((c, i) => c.padStart(WIDTHS[i])).join(" ");
 }

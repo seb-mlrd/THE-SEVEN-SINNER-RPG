@@ -7,7 +7,7 @@
     "extraEdgeChance": 0.35,
     "roomWeights": { "monsters": 50, "loot": 20, "heal": 15, "companion": 15 }
   },
-  "threat": { "base": 3, "perDungeon": 0.75, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4 },
+  "threat": { "base": 3, "perDungeon": 1.2, "perFloor": 0.5, "eliteMultiplier": 1.5, "maxEnemies": 4 },
   "healRoomPercent": 40,
   "shop": {
     "consumables": ["potion_soin", "elixir_mana", "onguent"],

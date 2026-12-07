@@ -29,6 +29,8 @@ export interface DungeonStats {
   gold: number;
   standing: number;
   equipmentFound: number;
+  /** Somme, sur les tentatives, de l'or resté au hall après les achats du départ (l'or qui ne trouve pas d'usage). */
+  reserve: number;
   /** Sommes sur tous les combats joués dans ce donjon. */
   combats: number;
   rounds: number;
@@ -49,7 +51,7 @@ const POTION_ID = "potion_soin";
 
 export function simulate(db: Db, options: SimOptions): SimReport {
   const perDungeon: DungeonStats[] = Array.from({ length: options.dungeons }, (_, i) => ({
-    dungeon: i + 1, attempts: 0, wins: 0, gold: 0, standing: 0, equipmentFound: 0, combats: 0, rounds: 0,
+    dungeon: i + 1, attempts: 0, wins: 0, gold: 0, standing: 0, equipmentFound: 0, reserve: 0, combats: 0, rounds: 0,
   }));
   let cleared = 0;
   for (let s = 0; s < options.seeds; s++) {
@@ -59,6 +61,7 @@ export function simulate(db: Db, options: SimOptions): SimReport {
       hallStep(db, state);
       const stats = perDungeon[d - 1];
       stats.attempts++;
+      stats.reserve += state.gold;
       const result = playDungeon(db, state, stats);
       if (result.cleared) {
         stats.wins++;

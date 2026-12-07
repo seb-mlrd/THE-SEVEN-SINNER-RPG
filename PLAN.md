@@ -109,7 +109,7 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 - [x] **Boutique au hall** (`DESIGN.md` § 9) : stock tiré avec la seed à chaque retour au hall, prix dans les données (`price` sur les objets) — `core/shop.ts`, `ShopScene` (le service contre la Corruption attend la phase 12)
 - [x] **Récompenses de combat revues** : loot garanti sur l'élite finale, or des monstres réévalué (`rules.json`, `monsters.json`)
 - [x] **Script de simulation** (`npm run sim`, Node, sans Phaser) : joue N seeds avec l'IA côté héros et sort le taux de victoire par donjon et par composition d'équipe — `core/sim/simulate.ts`, `src/sim/cli.ts`, `scripts/sim.mjs`
-- [ ] Réglage du budget de menace et des récompenses à l'aide du script
+- [x] Réglage du budget de menace et des récompenses à l'aide du script — cible : 80 % de campagnes réussies pour l'équipe de départ (`DESIGN.md` § 12)
 
 **Acceptation :** l'or a un usage ; le script donne des chiffres reproductibles et l'équilibrage des donjons de l'Avarice est noté dans `DESIGN.md`.
 

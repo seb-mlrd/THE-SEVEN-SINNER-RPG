@@ -336,3 +336,19 @@ Choix faits pendant le MVP (phases 0 à 8) :
   - Les combats durent 3 à 4 rounds en moyenne, 4,2 contre le Thésaurier.
   - L'or rapporté par donjon réussi monte de 152 (donjon 1) à 278 (donjon boss), et l'on trouve environ 4 équipements par donjon.
   - **Constat** : même ce joueur médiocre gagne presque toujours. La difficulté ne monte presque pas d'un donjon à l'autre, et le Thésaurier n'est pas plus dur qu'une élite. L'or dépasse vite les prix du Colporteur. Le réglage du budget de menace, du Thésaurier et des prix est à faire (dernier point de la phase 11).
+- [ ] **Réglage de la difficulté** (phase 11), avec `npm run sim`. **Cible décidée : 80 %** de campagnes réussies (donjons 1 à 5) pour l'équipe de départ jouée par le simulateur.
+  - Budget de menace : `perDungeon` passe de 0,75 à **1,2** (base 3, `perFloor` 0,5 inchangés).
+  - Le Thésaurier : PV 240 → **330**, AD 14 → **17**, AP 12 → **14**.
+  - Prix et or : inchangés. L'IA de hall dépense presque tout son or ; elle garde en moyenne 142 or avant le boss, sur environ 740 gagnés.
+  - Pourquoi ces valeurs : monter seulement la menace rendait les donjons 3 et 4 trop durs, et les PV du boss ne changeaient presque rien (ses défaites venaient des étages d'avant). Le couple retenu donne une montée progressive et un boss qui compte. Les rencontres plafonnent vers le donjon 4 (4 ennemis, une Mimique, 2 tireurs) : au-delà, il faudra faire grandir les monstres eux-mêmes.
+
+  Résultats sur 500 campagnes :
+
+  | Équipe | D1 | D2 | D3 | D4 | Thésaurier | Campagne |
+  |---|---|---|---|---|---|---|
+  | Gardien, Lame, Prêtresse | 98 % | 99 % | 99 % | 95 % | 88 % | **80 %** |
+  | Les 4 classes | 100 % | 100 % | 100 % | 97 % | 89 % | 85 % |
+
+  Les combats durent 3,5 rounds au donjon 1, et 4,9 contre le Thésaurier.
+
+  **À refaire** quand on passera à 3 donjons par péché (phase 14) : le Thésaurier arrivera au donjon 3, avec moins de matériel.

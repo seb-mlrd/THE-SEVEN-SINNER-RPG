@@ -16,7 +16,7 @@
     "loot": [{ "itemId": "elixir_mana", "chance": 0.1 }, { "itemId": "casque_fer", "chance": 0.05 }] },
   { "id": "boss_avarice", "name": "Le Thésaurier", "sprite": "boss_avarice", "tier": "boss",
     "sin": "avarice", "positions": [1, 2, 3, 4], "threatCost": 0,
-    "baseStats": { "maxHp": 240, "maxMana": 40, "ad": 14, "ap": 12, "defense": 20, "magicRes": 20, "speed": 4 },
+    "baseStats": { "maxHp": 330, "maxMana": 40, "ad": 17, "ap": 14, "defense": 20, "magicRes": 20, "speed": 4 },
     "skills": ["coup_sceptre", "pluie_or"], "gold": { "min": 80, "max": 120 },
     "onTurnStart": [{ "type": "stealItem" }], "immovable": true }
 ]
