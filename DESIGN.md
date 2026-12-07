@@ -6,7 +6,7 @@ Référence pour le thème, les règles et la direction artistique. En cas de do
 
 ## 1. Vision
 
-Le joueur dirige une équipe de 4 héros au maximum, qui part d'un **hall** de préparation pour conquérir des donjons de plus en plus difficiles. Tous les 5 donjons, un **donjon boss** incarne l'un des **7 péchés capitaux**. Après les 7 péchés, l'équipe atteint le **manoir du boss final**.
+Le joueur dirige une équipe de 4 héros au maximum, qui part d'un **hall** de préparation pour conquérir des donjons de plus en plus difficiles. Tous les 3 donjons, un **donjon boss** incarne l'un des **7 péchés capitaux**. Après les 7 péchés, l'équipe atteint le **manoir du boss final**.
 
 **Piliers :**
 1. **Tension tactique** : chaque combat demande de réfléchir aux positions, aux ressources et aux statuts.
@@ -32,16 +32,23 @@ Dark fantasy grave et oppressante. Le monde est corrompu par les péchés. Les t
 ## 3. Structure d'une partie
 
 ```
-Hall → Donjon 1 → Donjon 2 → Donjon 3 → Donjon 4 → DONJON BOSS (péché 1)
-     → Donjon 6 → ... → DONJON BOSS (péché 2) → ... → 7 péchés → MANOIR FINAL
+Hall → Donjon 1 → Donjon 2 → DONJON BOSS (péché 1)
+     → Donjon 4 → Donjon 5 → DONJON BOSS (péché 2) → ... → 7 péchés → MANOIR FINAL
 ```
 
-- 7 × 5 = 35 donjons, puis le manoir.
+- 7 × 3 = 21 donjons, puis le manoir.
 - Entre deux donjons, retour au hall (équiper, réorganiser l'inventaire, soigner).
 - Ordre des péchés : fixe pour le MVP. **[À confirmer]** ordre aléatoire par run plus tard.
 
 ### Mort et méta-progression — [À confirmer]
 Choix provisoire pour le MVP : si toute l'équipe meurt, le run est perdu, l'inventaire du run est perdu et on revient au hall. L'or et les objets déjà rapportés au hall sont conservés. La progression (numéro du prochain donjon) recule au dernier boss vaincu.
+
+**Proposition après le MVP [À confirmer]** : une défaite doit laisser quelque chose, sinon recommencer jusqu'à 4 donjons décourage. À la défaite, **50 % de l'or du run** est rapporté au hall. Des jalons (premier boss vaincu, premier donjon terminé sans héros à terre, etc.) débloquent des **améliorations permanentes du hall** : un emplacement de boutique en plus, une recrue disponible au hall, une case de coffre supplémentaire.
+
+### Durée de la progression — décidé
+**3 donjons par péché** (2 normaux et le donjon boss), soit 21 donjons puis le manoir. Les donjons gardent 10 étages. Raison : 5 donjons par péché, avec 3 à 5 types de monstres, faisaient environ 40 combats contre les mêmes ennemis avant chaque boss.
+
+Pas encore appliqué dans le jeu : `dungeonsPerSin` vaut toujours 5 dans `rules.json`. Le passage à 3 est prévu en phase 14 (`PLAN.md`), avec les noms des donjons de l'Avarice et la migration des sauvegardes.
 
 ## 4. Carte d'un donjon (style Slay the Spire)
 
@@ -58,8 +65,19 @@ Choix provisoire pour le MVP : si toute l'équipe meurt, le run est perdu, l'inv
 | Loot | Coffre : or et/ou objets | 20 % |
 | Soin | Soigne l'équipe (PV et mana) de X % | 15 % |
 | Compagnon | Recrute un héros si l'équipe en compte moins de 4 ; sinon, propose un bonus | 15 % |
+| Tentation *(après le MVP)* | Un choix propre au péché : gros gain contre un coût (voir ci-dessous) | — |
+
+Avec les Tentations, poids proposés **[À confirmer]** : Monstres 45 %, Trésor 15 %, Soin 15 %, Compagnon 10 %, Tentation 15 %.
 
 Contraintes : pas deux salles de soin consécutives sur un même chemin, au moins une salle de soin accessible avant l'étage 10.
+
+### Salles Tentation (après le MVP) — [À confirmer]
+Elles servent le pilier 2 (choix risqués) et le pilier 3 (identité des péchés). Le joueur lit un texte court et choisit entre 2 ou 3 options, dont toujours « Passer son chemin ». Accepter rapporte beaucoup (or, objet rare, soin complet) contre un coût : Corruption (§ 11), malus pour quelques combats, perte de PV ou d'objet, ou combat imprévu. Chaque option est une liste d'`Effect` génériques dans `temptations.json` ; une tentation n'apparaît que dans les donjons de son péché.
+
+Exemples pour l'Avarice :
+- **Le gisant aux pièces** : prendre l'or (+60 or, +25 Corruption pour un héros choisi) ou passer.
+- **Le coffre scellé** : l'ouvrir (un objet maudit, ou une Mimique 1 fois sur 3) ou passer.
+- **La balance du changeur** : donner 30 % de ses PV max (un héros) contre un équipement tiré au hasard, ou passer.
 
 ### Difficulté
 Chaque combat dispose d'un **budget de menace** qui augmente avec le numéro du donjon et l'étage. Chaque monstre a un coût. Le générateur tire des monstres jusqu'à épuiser le budget, avec 4 ennemis au maximum.
@@ -98,6 +116,12 @@ Ressource des sorts : la **mana**. **[À confirmer]** On pourra ajouter des temp
 `stat finale = (base + somme des bonus fixes) × (1 + somme des pourcentages / 100)`
 Sources des modificateurs : équipement porté et statuts de type `modifier` actifs.
 
+### Niveaux (après le MVP) — [À confirmer]
+Sans progression des héros, un Gardien reste le même Gardien pendant toute la partie. Proposition :
+- Chaque héros gagne de l'expérience à la fin d'un donjon (davantage s'il est resté debout). Niveau maximum : 10.
+- À chaque niveau : un petit gain de stats fixe propre à la classe (`growth` dans `heroes.json`), puis **un choix entre 2 améliorations** tirées dans la réserve de la classe : une nouvelle compétence, ou une version améliorée d'une compétence connue (ratio, coût, statut ajouté).
+- Un héros a au plus 4 compétences actives, choisies au hall.
+
 ## 6. Équipement et inventaire
 
 ### Emplacements d'équipement (par héros)
@@ -109,6 +133,12 @@ Un objet de type `arm` peut aller dans `arm1` ou `arm2`.
 - Les objets peuvent s'empiler jusqu'à leur `maxStack` **par case**. Un objet peut occuper plusieurs cases. **[À confirmer]** On pourra passer à une limite globale par objet.
 - Les équipements ont `maxStack = 1`.
 - Quand l'inventaire est plein, le loot propose de jeter ou remplacer un objet.
+
+### Objets à contrepartie et objets maudits (après le MVP) — [À confirmer]
+Les objets du MVP ne donnent que des bonus fixes : le meilleur choix est toujours évident. Proposition :
+- **Objets à contrepartie** : un bonus fort et un malus (par exemple « Lame de l'usurier » : +5 AD, −3 défense). Uniquement avec des `StatModifier` négatifs.
+- **Objets maudits** propres à chaque péché, trouvés surtout dans les Tentations : très puissants, mais ils donnent de la Corruption (§ 11) à leur porteur à chaque combat. Exemple pour l'Avarice : « Bourse sans fond », +25 % d'or gagné, +5 Corruption par combat.
+- Chaque objet reçoit un `price` pour la boutique (§ 9).
 
 ## 7. Combat
 
@@ -133,6 +163,22 @@ La puissance d'un statut est calculée **au moment où il est posé**. Les statu
 ### IA ennemie (MVP)
 Elle choisit au hasard parmi les compétences utilisables, en préférant les cibles à PV bas. Elle cible le héros qui a posé une provocation, s'il y en a un.
 
+### Intentions ennemies (après le MVP) — [À confirmer]
+Une IA au hasard est imprévisible : le joueur ne peut rien anticiper. Proposition :
+- Au début de chaque round, après le calcul de l'ordre des tours, chaque ennemi choisit son action (compétence et cible) avec l'IA habituelle.
+- Cette **intention** est affichée au-dessus de lui : une icône (attaque, zone, statut, soin, déplacement) et la cible visée.
+- À son tour, l'ennemi joue son intention. Si elle n'est plus possible (cible morte, ennemi déplacé hors de `usableFrom`, provocation posée entre-temps), il choisit de nouveau.
+- Le tirage passe par la RNG du combat : même seed, mêmes intentions.
+
+Le joueur peut ainsi contrer une intention : tuer l'ennemi, l'étourdir, le déplacer, ou provoquer pour détourner un coup.
+
+### Déplacements (après le MVP) — [À confirmer]
+Pour que les positions comptent (pilier 1), deux nouveaux effets :
+- `push` : recule la cible de N positions ; les unités dépassées avancent d'une case.
+- `pull` : avance la cible de N positions ; les unités dépassées reculent d'une case.
+
+Une unité ne sort jamais des positions 1 à 4. Les boss sont immobiles (`immovable`). Exemple : tirer un Squelette mineur à l'avant le prive de son arbalète ; repousser la Mimique hors de la position 1 l'empêche de mordre.
+
 ## 8. Les 7 péchés — boss
 
 Chaque boss impose une **règle** qui modifie le combat. Les 4 donjons avant un boss annoncent son thème : monstres liés, statuts associés, nom et ambiance des salles.
@@ -149,7 +195,12 @@ Chaque boss impose une **règle** qui modifie le combat. Les 4 donjons avant un 
 
 Le boss final et le manoir ne sont pas encore conçus (hors périmètre pour l'instant).
 
-### Monstres de l'Avarice (donjons 1 à 5)
+**Le Thésaurier revu (après le MVP) [À confirmer]** : voler un objet à chaque tour, sans prévenir, punit sans laisser de réponse. Proposition :
+- Le vol devient une **intention** (§ 7) : il annonce l'objet qu'il convoite et le vole à son tour. Le joueur peut l'utiliser avant.
+- Sous 50 % de PV, il appelle 2 Gobelins thésauriseurs : nouveau déclencheur générique `onHpBelow` et nouvel effet `summon`, en données.
+- Tout est toujours rendu à sa mort.
+
+### Monstres de l'Avarice (donjons du premier péché)
 
 Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un péché n'a pas de monstres, ses donjons utilisent tous les monstres normaux.
 
@@ -159,6 +210,8 @@ Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un p�
 | Mimique | Corps à corps | 1 | Coffre vivant à gros PV, lent ; morsure puissante, son couvercle peut étourdir. |
 | Squelette mineur | Distance (arbalète) | 3–4 | Squelette qui prélève son dû à coups de carreaux ; coup de crosse faible s'il est poussé devant. |
 
+Aucun de ces monstres ne soigne ni ne protège ses alliés : la seule question en combat est « qui tuer en premier ». Après le MVP, chaque péché aura aussi **un monstre de soutien** (soigne, protège ou renforce) et **un monstre de l'arrière qui pose des statuts**. Ceux de l'Avarice sont à concevoir.
+
 ## 9. Hall
 
 - Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
@@ -166,6 +219,12 @@ Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un p�
 - Préparer l'inventaire de run (8 cases) depuis le coffre du hall.
 - Lancer le prochain donjon (affiche le numéro et le péché à venir).
 - Après le MVP : boutique, recrutement, améliorations permanentes.
+
+### Boutique (après le MVP) — [À confirmer]
+Dans le MVP, l'or s'accumule sans usage. Proposition :
+- 6 emplacements : 3 consommables toujours en vente, 3 équipements tirés avec la seed à chaque retour au hall.
+- Prix dans les données (`price` dans `items.json`). Revente au hall à 50 % du prix.
+- Service : réduire la Corruption d'un héros (§ 11) contre de l'or, à un prix qui augmente à chaque achat.
 
 ## 10. Direction artistique
 
@@ -178,7 +237,18 @@ Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un p�
 - Couleurs de péché (indicatives) : Orgueil violet, Avarice or, Luxure rose sombre, Envie vert, Gourmandise orange, Colère rouge, Paresse bleu-gris.
 - Avant la phase Graphismes : uniquement des placeholders (rectangles de couleur selon le rôle, texte du nom, barres PV et mana).
 
-## 11. Décisions à confirmer
+## 11. Corruption et vices (après le MVP) — [À confirmer]
+
+La mécanique propre au jeu : les péchés rongent les héros. Elle relie la carte (Tentations), les combats et les péchés, et donne des conséquences durables sans mort définitive.
+
+- Chaque héros a une jauge de **Corruption** de 0 à 100, conservée entre les donjons et dans la sauvegarde.
+- **Sources** : accepter certaines tentations (§ 4), porter un objet maudit (§ 6), tomber à 0 PV (+15), certaines compétences ennemies du péché.
+- **À 100** : le héros gagne un **vice** tiré parmi ceux du péché du donjon en cours, puis la jauge retombe à 0.
+- Un **vice** est un statut permanent fait de `StatModifier`, avec un malus et un petit bonus. Exemple pour l'Avarice : « Cupide », +20 % d'or rapporté, −10 % de PV max. Il est décrit dans `vices.json`.
+- Un héros a au plus **2 vices** ; au-delà, sa jauge reste bloquée à 100. Les vices ne s'effacent pas.
+- Au hall, la boutique (§ 9) peut réduire la Corruption contre de l'or.
+
+## 12. Décisions à confirmer
 
 Claude Code ajoute ici chaque choix qu'il a dû faire sans indication.
 
@@ -186,6 +256,20 @@ Claude Code ajoute ici chaque choix qu'il a dû faire sans indication.
 - [ ] Limite de pile par case ou globale (voir § 6)
 - [ ] Temps de recharge en plus de la mana (voir § 5)
 - [ ] Ordre des péchés fixe ou aléatoire (voir § 3)
+
+Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
+
+- [x] **Durée de la progression** : 3 donjons par péché, 10 étages chacun (§ 3) — validé
+- [ ] **Méta-progression** : 50 % de l'or conservé à la défaite, améliorations permanentes du hall débloquées par des jalons (§ 3)
+- [ ] **Salles Tentation** et nouveaux poids des salles (§ 4)
+- [ ] **Niveaux** : niveau max 10, choix entre 2 améliorations par niveau, 4 compétences actives au plus (§ 5)
+- [ ] **Objets à contrepartie et objets maudits**, prix des objets (§ 6)
+- [ ] **Intentions ennemies** : choisies au début du round, nouveau choix si l'intention devient impossible (§ 7)
+- [ ] **Déplacements** `push` et `pull`, boss immobiles (§ 7)
+- [ ] **Thésaurier revu** : vol annoncé, appel de Gobelins sous 50 % de PV (§ 8)
+- [ ] **Monstres de soutien et de l'arrière** pour chaque péché (§ 8)
+- [ ] **Boutique** : 6 emplacements, revente à 50 %, service contre la Corruption (§ 9)
+- [ ] **Corruption et vices** : jauge de 0 à 100, 2 vices au plus, vices permanents (§ 11)
 
 Choix faits pendant le MVP (phases 0 à 8) :
 

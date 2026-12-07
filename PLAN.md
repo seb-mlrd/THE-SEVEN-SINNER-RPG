@@ -84,15 +84,59 @@ Objectif immédiat : le **MVP**, phases 0 à 8. Il contient 4 héros, 3 monstres
 
 ## Après le MVP
 
-### Phase 9 — Graphismes et son
+Ordre de priorité décidé après l'analyse du MVP : d'abord des combats lisibles et tactiques, puis une économie qui a du sens, puis l'identité des péchés (Tentations, Corruption), enfin la progression des héros. Le contenu des 6 autres péchés vient après, quand ces systèmes sont réglés.
+
+### Phase 9 — Graphismes et son (en cours)
 - [ ] Choisir la palette Lospec et la police ; remplacer les placeholders par des sprites (sources et licences dans `CREDITS.md`)
 - [ ] Animations d'attaque, de dégâts et de mort ; transitions entre scènes ; musique d'ambiance et effets sonores
+- [ ] Ressenti des coups : courte pause à l'impact, couleurs distinctes pour les dégâts physiques, magiques et de statut
+- [ ] Dette technique : découper `CombatScene.ts` (plus de 300 lignes) en sortant la barre d'actions et la gestion des événements
 
-### Phase 10 — Contenu des péchés
-- [ ] Les 6 autres boss et leurs mécaniques, des monstres thématiques par péché, la progression sur 35 donjons et l'équilibrage du budget de menace
+**Acceptation :** plus aucun placeholder en combat, sur la carte et au hall ; chaque action de combat a une animation et un son.
 
-### Phase 11 — Profondeur
-- [ ] Critique, précision et esquive ; résistances ; boutique au hall ; améliorations permanentes ; nouveaux héros
+### Phase 10 — Combat lisible et tactique
+- [ ] **Intentions ennemies** (`DESIGN.md` § 7) : chaque ennemi choisit son action au début du round ; elle est affichée au-dessus de lui (type d'action et cible) et jouée telle quelle à son tour, sauf si elle devient impossible
+- [ ] **Déplacements** : nouveaux effets `push` et `pull` dans l'union `Effect` (`types.ts`), appliqués dans `effects.ts`, avec leurs tests
+- [ ] Ajouter au moins une compétence de déplacement par héros concerné (Gardien : tirer ; Lame : repousser) et une chez l'ennemi
+- [ ] IA : prise en compte des intentions et des déplacements (un ennemi déplacé hors de ses positions avance au lieu d'agir)
+- [ ] Tests : une intention annoncée est bien celle qui est jouée ; une poussée réorganise correctement les deux lignes
 
-### Phase 12 — Manoir final
+**Acceptation :** en combat, le joueur voit ce que chaque ennemi va faire, et peut l'empêcher en tuant, étourdissant ou déplaçant l'ennemi.
+
+### Phase 11 — Économie et équilibrage
+- [ ] **Boutique au hall** (`DESIGN.md` § 9) : stock tiré avec la seed à chaque retour au hall, prix dans les données (`price` sur les objets)
+- [ ] **Récompenses de combat revues** : loot garanti sur l'élite finale, or des monstres réévalué (`rules.json`, `monsters.json`)
+- [ ] **Script de simulation** (`npm run sim`, Node, sans Phaser) : joue N seeds avec l'IA côté héros et sort le taux de victoire par donjon et par composition d'équipe
+- [ ] Réglage du budget de menace et des récompenses à l'aide du script
+
+**Acceptation :** l'or a un usage ; le script donne des chiffres reproductibles et l'équilibrage des donjons de l'Avarice est noté dans `DESIGN.md`.
+
+### Phase 12 — Tentations et Corruption
+- [ ] **Salles Tentation** (`DESIGN.md` § 4) : nouveau type de salle, choix décrits en données (`temptations.json`) avec des `Effect` génériques ; au moins 3 tentations de l'Avarice
+- [ ] **Corruption** (`DESIGN.md` § 11) : jauge par héros, sauvegardée ; sources (tentations, héros à terre, certains coups ennemis)
+- [ ] **Vices** : au seuil, le héros gagne un vice tiré parmi ceux du péché en cours (`vices.json`, statuts permanents à base de `StatModifier`)
+- [ ] Moyen de réduire la Corruption au hall (contre de l'or)
+- [ ] Tests : seuil et tirage du vice, sauvegarde de la Corruption, choix de tentation appliqués
+
+**Acceptation :** un run traverse au moins une Tentation ; accepter a un coût visible qui suit le héros après le donjon.
+
+### Phase 13 — Progression des héros et objets
+- [ ] **Niveaux** (`DESIGN.md` § 5) : expérience gagnée par donjon ; à chaque niveau, choix entre 2 améliorations (nouvelle compétence ou version améliorée d'une compétence)
+- [ ] **Objets à contrepartie** et **objets maudits** du péché (`DESIGN.md` § 6) : au moins 6 nouveaux objets, uniquement en données
+- [ ] **Méta-progression à la défaite** (`DESIGN.md` § 3) : une partie de l'or est conservée et des déblocages permanents au hall
+- [ ] Tests : gain d'expérience et passage de niveau, conservation partielle de l'or
+
+**Acceptation :** deux runs avec les mêmes héros de départ peuvent mener à des équipes nettement différentes.
+
+### Phase 14 — Contenu des péchés
+- [ ] **3 donjons par péché** (décidé, `DESIGN.md` § 3) : `dungeonsPerSin` à 3 dans `rules.json`, noms et intros des donjons de l'Avarice réduits à 3, migration des sauvegardes (`saveVersion`) pour un numéro de donjon déjà au-delà, tests de `encounters` et `run` adaptés
+- [ ] Par péché : au moins un monstre de soutien (soigne ou protège) et un monstre de l'arrière qui pose des statuts, en plus des monstres de base
+- [ ] Le Thésaurier revu (`DESIGN.md` § 8) : vol annoncé un tour à l'avance, appel de 2 Gobelins sous 50 % de PV ; déclencheur générique `onHpBelow` et effet `summon`, en données
+- [ ] Quelques rencontres composées à la main, mêlées au tirage par budget de menace
+- [ ] Les 6 autres boss et leurs mécaniques, leurs monstres, leurs tentations et leurs vices, et l'équilibrage du budget de menace sur toute la progression
+
+### Phase 15 — Profondeur
+- [ ] Critique, précision et esquive ; résistances aux statuts ; nouveaux héros
+
+### Phase 16 — Manoir final
 - [ ] À concevoir
