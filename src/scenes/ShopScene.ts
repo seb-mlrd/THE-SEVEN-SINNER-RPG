@@ -1,5 +1,6 @@
 // Boutique du hall : stock et prix calculés par core/shop ; la scène affiche et transmet les clics.
 import Phaser from "phaser";
+import { buyIndulgence, corruptionOf, indulgencePrice } from "../core/corruption";
 import { t } from "../core/i18n";
 import { buy, sell, sellPrice, shopStock, type ShopOffer } from "../core/shop";
 import { heroComparison, itemTooltipText } from "./ItemTooltip";
@@ -96,6 +97,31 @@ export class ShopScene extends Phaser.Scene {
       }
       y += 8;
     }
+    this.drawIndulgences(y);
+  }
+
+  /** Indulgences : une ligne par héros corrompu (les plus corrompus d'abord), autant que la colonne en contient. */
+  private drawIndulgences(top: number): void {
+    const { db, state } = session;
+    const { amount } = db.rules.corruption.indulgence;
+    text(this, BUY_X + 6, top, t("shop.indulgences"), { size: 8, color: COLORS.dim });
+    text(this, BUY_X + COL_W - 6, top, t("shop.indulgenceHelp", { amount }), { size: 8, origin: 1, originY: 0, color: COLORS.dim });
+    const room = Math.max(0, Math.floor((TOP + COL_H - top - 14) / ROW_STEP));
+    const corrupted = state.heroes
+      .filter((h) => corruptionOf(state, h.uid) > 0)
+      .sort((a, b) => corruptionOf(state, b.uid) - corruptionOf(state, a.uid))
+      .slice(0, room);
+    if (corrupted.length === 0) {
+      text(this, BUY_X + 10, top + 14, t("shop.noIndulgence"), { size: 8, color: COLORS.dim });
+      return;
+    }
+    const price = indulgencePrice(db, state);
+    corrupted.forEach((hero, i) => {
+      const label = t("shop.indulgenceRow", { name: hero.firstName, corruption: corruptionOf(state, hero.uid) });
+      this.row(BUY_X, top + 12 + i * ROW_STEP, label, price, state.gold >= price, () => {
+        if (buyIndulgence(db, state, hero.uid)) this.refresh();
+      });
+    });
   }
 
   private drawSellList(page: number): void {

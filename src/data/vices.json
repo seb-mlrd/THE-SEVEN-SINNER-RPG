@@ -1,0 +1,11 @@
+[
+  { "id": "cupide", "name": "Cupide", "sin": "avarice",
+    "description": "Il frappe comme on arrache une bourse, et ne pense plus à se garder.",
+    "modifiers": [{ "stat": "ad", "type": "percent", "value": 15 }, { "stat": "maxHp", "type": "percent", "value": -10 }] },
+  { "id": "avare", "name": "Avare", "sin": "avarice",
+    "description": "Il se ramasse sur lui-même comme sur un trésor, lent à tout ce qui ne protège pas.",
+    "modifiers": [{ "stat": "defense", "type": "flat", "value": 3 }, { "stat": "speed", "type": "flat", "value": -2 }] },
+  { "id": "usurier", "name": "Usurier", "sin": "avarice",
+    "description": "Chaque sort se paie de sa propre chair, et il compte les intérêts.",
+    "modifiers": [{ "stat": "ap", "type": "flat", "value": 3 }, { "stat": "maxHp", "type": "flat", "value": -8 }] }
+]

@@ -17,6 +17,7 @@ import { intentBadge, intentTooltipLines } from "./combat/intentText";
 import { skillTooltipText } from "./combat/SkillTooltip";
 import { TurnOrderBar } from "./combat/TurnOrderBar";
 import { FEET_Y, UnitView, type Highlight } from "./combat/UnitView";
+import { corruptionLines } from "./corruptionText";
 import type { HallReport } from "./HallScene";
 import { itemTooltipText } from "./ItemTooltip";
 import { combatTrack, playJingle, playMusic } from "./music";
@@ -350,15 +351,16 @@ export class CombatScene extends Phaser.Scene {
 
   private finish(): void {
     const { db, state } = session;
-    storeCombatResult(state, this.heroes);
+    const corruption = storeCombatResult(db, state, this.heroes);
     if (this.cm.result === "victory") {
       const rewards = combatRewards(db, state, this.nodeId, this.cm.fallen.map((u) => u.data.id));
       const bossId = this.cm.fallen.find((u) => u.side === "enemy" && (u.data as MonsterData).tier === "boss")?.data.id;
-      this.scene.start("RoomScene", { nodeId: this.nodeId, content: { kind: "rewards", rewards, bossId } });
+      const notes = corruptionLines(db, state, corruption);
+      this.scene.start("RoomScene", { nodeId: this.nodeId, content: { kind: "rewards", rewards, bossId, notes } });
     } else {
       failRun(db, state);
       session.save();
-      const report: HallReport = { title: t("hall.defeat.title"), lines: [t("hall.defeat.text")] };
+      const report: HallReport = { title: t("hall.defeat.title"), lines: [t("hall.defeat.text"), ...corruptionLines(db, state, corruption)] };
       this.scene.start("HallScene", { report });
     }
   }
@@ -420,5 +422,6 @@ export class CombatScene extends Phaser.Scene {
     onImpact("items_returned", () => this.log.push(t("log.returned")));
     onImpact("unit_displaced", (e) => this.log.push(t(e.to > e.from ? "log.pushed" : "log.pulled", { target: this.name(e.targetId), to: e.to })));
     onImpact("displace_resisted", (e) => this.log.push(t("log.immovable", { target: this.name(e.targetId) })));
+    onImpact("corruption_gained", (e) => this.log.push(t("log.corrupted", { target: this.name(e.targetId), amount: e.amount })));
   }
 }

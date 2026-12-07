@@ -51,7 +51,9 @@ export type Effect =
   | { type: "stealItem" }                                                        // vole 1 objet de l'inventaire de run, rendu à la mort du voleur
   // Déplacements (DESIGN.md § 7) : push recule la cible de `distance` positions, pull l'avance ; chance : 0 à 1
   | { type: "push"; distance: number; chance?: number }
-  | { type: "pull"; distance: number; chance?: number };
+  | { type: "pull"; distance: number; chance?: number }
+  // Corruption (DESIGN.md § 11) donnée à un héros ciblé ; elle s'ajoute à sa jauge à la fin du combat
+  | { type: "corrupt"; amount: number };
 
 // ─── Objets ──────────────────────────────────────────────────────
 export interface ItemData {
@@ -160,6 +162,7 @@ export interface CombatState {
   mana: number;
   statuses: StatusEffect[];
   stolenItems: ItemStack[];  // objets volés pendant le combat, rendus à sa mort
+  corruption: number;        // Corruption reçue pendant le combat, ajoutée à la jauge du héros à la fin
 }
 
 // ─── Péchés ──────────────────────────────────────────────────────
@@ -171,7 +174,49 @@ export interface SinData {     // dans sins.json, dans l'ordre des donjons boss
 }
 
 // ─── Donjon ──────────────────────────────────────────────────────
-export type RoomType = "monsters" | "loot" | "heal" | "companion" | "elite" | "boss";
+export type RoomType = "monsters" | "loot" | "heal" | "companion" | "temptation" | "elite" | "boss";
+
+// ─── Tentations et vices (DESIGN.md § 4 et § 11) ─────────────────
+/**
+ * Effet d'une tentation, appliqué hors combat à l'état du run.
+ * `target` : "chosen" = le héros choisi par le joueur, "party" = tous les héros encore debout.
+ */
+export type RunEffect =
+  | { type: "gold"; amount: number }
+  | { type: "corruption"; amount: number; target: "chosen" | "party" }
+  | { type: "hpPercent"; percent: number; target: "chosen" | "party" } // % des PV max ; une perte laisse au moins 1 PV
+  | { type: "loot"; count: number; equipment?: boolean }                // objets tirés comme dans un coffre
+  | { type: "item"; itemId: ItemId; qty?: number }
+  | { type: "combat"; enemyIds: string[] };                             // combat imprévu dans la salle
+
+export interface TemptationOutcome {
+  text: string;              // ce qui arrive, affiché après le choix
+  effects: RunEffect[];
+}
+
+export interface TemptationChoice {
+  label: string;
+  outcome: TemptationOutcome;
+  risk?: TemptationOutcome & { chance: number }; // remplace `outcome` avec cette chance (0 à 1)
+}
+
+/** Dans temptations.json. Le jeu ajoute toujours le choix « Passer son chemin ». */
+export interface TemptationData {
+  id: string;
+  sin: string;               // n'apparaît que dans les donjons de ce péché
+  title: string;
+  text: string;
+  choices: TemptationChoice[];
+}
+
+/** Vice permanent gagné quand la Corruption atteint le seuil ; dans vices.json. */
+export interface ViceData {
+  id: string;
+  name: string;
+  sin: string;
+  description: string;
+  modifiers: StatModifier[];
+}
 
 /** Réglages chiffrés du jeu, dans rules.json. */
 export interface RulesData {
@@ -181,7 +226,7 @@ export interface RulesData {
     floors: number;
     roomsPerFloor: { min: number; max: number };
     extraEdgeChance: number;  // chance qu'une salle reliée à 1 salle le soit à une 2e
-    roomWeights: Record<"monsters" | "loot" | "heal" | "companion", number>;
+    roomWeights: Record<"monsters" | "loot" | "heal" | "companion" | "temptation", number>;
   };
   threat: {
     base: number;
@@ -191,6 +236,12 @@ export interface RulesData {
     maxEnemies: number;
   };
   healRoomPercent: number;
+  corruption: {
+    max: number;              // seuil : un vice est gagné, puis la jauge repart de 0
+    onFall: number;           // gagnée par un héros qui tombe à 0 PV en combat
+    maxVices: number;         // au-delà, la jauge reste bloquée au seuil
+    indulgence: { amount: number; basePrice: number; priceStep: number }; // au Colporteur : prix = base + step × indulgences déjà achetées
+  };
   shop: {
     consumables: ItemId[];    // toujours en vente, sans limite
     baseEquipment: ItemId[];  // set de base du Colporteur ; les équipements à minDungeon atteint s'y ajoutent

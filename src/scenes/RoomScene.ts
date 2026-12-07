@@ -14,8 +14,14 @@ import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, panel, text } from "./ui";
 
-/** `bossId` : boss vaincu dans ce combat, pour afficher ses derniers mots. */
-export type RoomSceneContent = RoomContent | { kind: "rewards"; rewards: Rewards; bossId?: string };
+/**
+ * `rewards` : après un combat gagné ; `bossId` = boss vaincu, pour ses derniers mots ; `notes` = Corruption gagnée.
+ * `outcome` : issue d'une tentation, déjà appliquée par core/temptations ; `enemyIds` = combat imprévu à lancer.
+ */
+export type RoomSceneContent =
+  | Exclude<RoomContent, { kind: "temptation" }>
+  | { kind: "rewards"; rewards: Rewards; bossId?: string; notes?: string[] }
+  | { kind: "outcome"; title: string; desc: string; lines: string[]; items: ItemStack[]; enemyIds?: string[] };
 
 export interface RoomSceneData {
   nodeId: string;
@@ -31,6 +37,8 @@ export class RoomScene extends Phaser.Scene {
   private tooltip!: Tooltip;
   /** Haut du compte rendu : sous la description, qui peut faire plusieurs lignes. */
   private linesTop = 96;
+  /** Combat imprévu d'une tentation : le bouton de sortie le lance au lieu de revenir à la carte. */
+  private fightAfter: string[] | null = null;
 
   constructor() {
     super("RoomScene");
@@ -41,6 +49,7 @@ export class RoomScene extends Phaser.Scene {
     this.pending = [];
     this.lines = [];
     this.dynamic = [];
+    this.fightAfter = null;
     this.tooltip = new Tooltip(this);
     playMusic(this, "dungeon");
     panel(this, 60, 30, W - 120, 300);
@@ -52,8 +61,17 @@ export class RoomScene extends Phaser.Scene {
 
     switch (c.kind) {
       case "loot":
-      case "rewards":
         this.receive(c.rewards);
+        break;
+      case "rewards":
+        for (const note of c.notes ?? []) this.lines.push({ text: note });
+        this.receive(c.rewards);
+        break;
+      case "outcome":
+        this.fightAfter = c.enemyIds ?? null;
+        for (const line of c.lines) this.lines.push({ text: line });
+        this.pending = c.items.map((st) => ({ ...st }));
+        this.processPending();
         break;
       case "heal":
         healParty(session.db, session.state, c.percent);
@@ -86,6 +104,7 @@ export class RoomScene extends Phaser.Scene {
     if (c.kind === "rewards" && c.bossId && hasText(`monster.${c.bossId}.death`)) {
       return { title: t("roomScene.title.rewards"), desc: t(`monster.${c.bossId}.death`) };
     }
+    if (c.kind === "outcome") return { title: c.title, desc: c.desc };
     return { title: t(`roomScene.title.${c.kind}`), desc: t(`roomScene.desc.${c.kind}`) };
   }
 
@@ -184,7 +203,9 @@ export class RoomScene extends Phaser.Scene {
       y += label.height + 2;
     }
     if (withContinue && this.pending.length === 0) {
-      this.track(new Button(this, W / 2 - 60, 296, 120, 24, t("roomScene.continue"), () => this.leave()));
+      const enemyIds = this.fightAfter;
+      if (enemyIds) this.track(new Button(this, W / 2 - 60, 296, 120, 24, t("temptation.fight"), () => this.scene.start("CombatScene", { nodeId: this.nodeId, enemyIds })));
+      else this.track(new Button(this, W / 2 - 60, 296, 120, 24, t("roomScene.continue"), () => this.leave()));
     }
   }
 

@@ -15,6 +15,8 @@ export interface HeroInstance {
   firstName: string;            // seul en combat, dans la barre d'ordre des tours et le journal
   lastName: string;             // nom complet (« prénom nom ») au hall, au recrutement
   equipment: Equipment;
+  corruption?: number;          // jauge de Corruption (DESIGN.md § 11), 0 si absente
+  vices?: string[];             // ids de vices.json, permanents
 }
 
 export interface RunHeroState {
@@ -45,6 +47,7 @@ export interface GameState {
   runsStarted: number;
   hallIntroSeen?: boolean;      // le texte d'accueil et l'aide du hall ont été refermés
   shop?: { visit: number; bought: ItemId[] }; // équipements achetés à la boutique pendant ce passage au hall
+  indulgencesBought?: number;   // indulgences achetées au Colporteur depuis le début : leur prix monte
   run: RunState | null;
 }
 
@@ -81,7 +84,7 @@ export function findHero(state: GameState, uid: string): HeroInstance {
 export function heroCharacter(db: Db, state: GameState, uid: string): Character {
   const h = findHero(state, uid);
   const run = state.run?.heroes[uid];
-  return new Character(db, { uid, side: "hero", data: db.hero(h.heroId), name: h.firstName, equipment: h.equipment, combat: run ? { hp: run.hp, mana: run.mana } : undefined });
+  return new Character(db, { uid, side: "hero", data: db.hero(h.heroId), name: h.firstName, equipment: h.equipment, vices: h.vices, combat: run ? { hp: run.hp, mana: run.mana } : undefined });
 }
 
 export function runInventory(state: GameState): Inventory {
@@ -128,8 +131,8 @@ export function equipPreview(db: Db, state: GameState, heroUid: string, itemId: 
   const slot = defaultSlotFor(db, hero, itemId);
   if (!slot) return null;
   const data = db.hero(hero.heroId);
-  const now = new Character(db, { uid: heroUid, side: "hero", data, equipment: hero.equipment });
-  const then = new Character(db, { uid: heroUid, side: "hero", data, equipment: { ...hero.equipment, [slot]: itemId } });
+  const now = new Character(db, { uid: heroUid, side: "hero", data, equipment: hero.equipment, vices: hero.vices });
+  const then = new Character(db, { uid: heroUid, side: "hero", data, equipment: { ...hero.equipment, [slot]: itemId }, vices: hero.vices });
   const changes = STAT_KEYS
     .map((stat) => ({ stat, before: now.getStat(stat), after: then.getStat(stat) }))
     .filter((c) => c.before !== c.after);

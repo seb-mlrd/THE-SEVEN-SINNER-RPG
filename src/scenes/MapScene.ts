@@ -1,5 +1,6 @@
 // Carte du donjon : graphe, position actuelle, salles accessibles ; panneau de l'équipe (ordre modifiable).
 import Phaser from "phaser";
+import { corruptionOf } from "../core/corruption";
 import { heroCharacter, markDungeonIntroSeen, swapPartyPositions } from "../core/GameState";
 import type { MapNode } from "../core/dungeon/MapGenerator";
 import { sinForDungeon } from "../core/dungeon/encounters";
@@ -88,13 +89,13 @@ export class MapScene extends Phaser.Scene {
   }
 
   private drawLegend(): void {
-    const types = ["monsters", "elite", "boss", "loot", "heal", "companion"] as const;
+    const types = ["monsters", "elite", "boss", "loot", "heal", "companion", "temptation"] as const;
     types.forEach((type, i) => {
       const y = 62 + i * 14;
       this.add.rectangle(14, y, 10, 10, ROOM_COLORS[type]);
       text(this, 24, y, t(`room.${type}`), { size: 8, originY: 0.5, color: COLORS.dim });
     });
-    text(this, 8, 150, t("map.help"), { size: 8, color: COLORS.dim, wrap: 120 });
+    text(this, 8, 164, t("map.help"), { size: 8, color: COLORS.dim, wrap: 120 });
   }
 
   /** L'ordre de l'équipe se change entre deux salles : cliquer deux héros pour les échanger. */
@@ -114,6 +115,8 @@ export class MapScene extends Phaser.Scene {
       bar(this, x0 + 10, y + 18, 120, 5, (rs?.hp ?? 0) / c.getStat("maxHp"), COLORS.hpBar);
       bar(this, x0 + 10, y + 26, 120, 3, (rs?.mana ?? 0) / Math.max(1, c.getStat("maxMana")), COLORS.manaBar);
       text(this, x0 + 134, y + 16, `${rs?.hp ?? 0}/${c.getStat("maxHp")}`, { size: 8, color: COLORS.dim });
+      const corruption = corruptionOf(state, uid);
+      if (corruption > 0) text(this, x0 + 134, y + 26, t("map.corruption", { corruption }), { size: 8, color: COLORS.blood });
     });
     this.drawBag(x0, 32 + state.party.length * 44);
   }
@@ -147,6 +150,7 @@ export class MapScene extends Phaser.Scene {
   private enter(nodeId: string): void {
     const content = roomContent(session.db, session.state, nodeId);
     if (content.kind === "combat") this.scene.start("CombatScene", { nodeId, enemyIds: content.enemyIds });
+    else if (content.kind === "temptation") this.scene.start("TemptationScene", { nodeId, temptationId: content.temptationId });
     else this.scene.start("RoomScene", { nodeId, content });
   }
 }

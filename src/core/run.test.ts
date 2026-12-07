@@ -23,7 +23,7 @@ function playDungeon(state: GameState): "cleared" | "defeat" {
       const cm = new CombatManager({ db, rng: new Rng(setup.seed), bus: new EventBus(), heroes: setup.heroes, enemies: setup.enemies, inventory: runInventory(state) });
       cm.start();
       for (let i = 0; i < 3000 && cm.phase !== "END"; i++) cm.playAiTurn();
-      storeCombatResult(state, setup.heroes);
+      storeCombatResult(db, state, setup.heroes);
       if (cm.result !== "victory") { failRun(db, state); return "defeat"; }
       const r = combatRewards(db, state, node.id, cm.fallen.map((u) => u.data.id));
       collectGold(state, r.gold);
@@ -33,6 +33,8 @@ function playDungeon(state: GameState): "cleared" | "defeat" {
       for (const it of content.rewards.items) collectItem(db, state, it.itemId, it.qty);
     } else if (content.kind === "heal") {
       healParty(db, state, content.percent);
+    } else if (content.kind === "temptation") {
+      // passer son chemin
     } else if (content.offer.kind === "recruit") {
       recruitHero(db, state, content.offer.heroId);
     } else {

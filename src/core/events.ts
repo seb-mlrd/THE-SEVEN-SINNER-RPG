@@ -38,6 +38,7 @@ export interface GameEvents {
   unit_displaced: { sourceId: string; targetId: string; from: Position; to: Position };
   /** Déplacement sans effet : cible immobile (boss) ou chance ratée. */
   displace_resisted: { targetId: string };
+  corruption_gained: { targetId: string; amount: number };
   item_stolen: { thiefId: string; itemId: ItemId };
   items_returned: { thiefId: string; items: ItemStack[] };
   inventory_changed: Record<string, never>;

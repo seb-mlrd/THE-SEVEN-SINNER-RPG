@@ -27,7 +27,7 @@ function signed(n: number): string {
   return n >= 0 ? `+${n}` : `${n}`;
 }
 
-function modifierLine(m: StatModifier): string {
+export function modifierLine(m: StatModifier): string {
   return t(`itemTip.modifier.${m.type}`, { value: signed(m.value), stat: t(`stat.${m.stat}`) });
 }
 
@@ -54,6 +54,7 @@ function effectLine(db: Db, e: Effect): string {
     case "stealItem": return t("itemTip.effect.stealItem");
     case "push":
     case "pull": return displaceLine(e.type, e.distance, e.chance);
+    case "corrupt": return t("tooltip.corrupt", { amount: e.amount });
     case "applyStatus": {
       const status = db.status(e.statusId);
       let line = t("tooltip.status", { status: status.name, turns: e.turns });

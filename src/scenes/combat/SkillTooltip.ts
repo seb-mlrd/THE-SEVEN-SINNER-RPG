@@ -32,6 +32,7 @@ export function skillTooltipText(db: Db, cm: CombatManager, unit: Character, ski
   }
   if (preview.cleanse) lines.push(t("tooltip.cleanse"));
   if (preview.displace) lines.push(displaceLine(preview.displace.type, preview.displace.distance, preview.displace.chance));
+  if (preview.corruption) lines.push(t("tooltip.corrupt", { amount: preview.corruption }));
 
   lines.push("");
   lines.push(t("tooltip.from", { positions: skill.usableFrom.join("-") }));

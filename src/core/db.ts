@@ -1,5 +1,7 @@
 // Charge, indexe et valide le contenu JSON.
-import type { Effect, HeroData, HeroNamePools, ItemData, MonsterData, RulesData, SinData, SkillData, StatusEffectData } from "./types";
+import type {
+  Effect, HeroData, HeroNamePools, ItemData, MonsterData, RulesData, SinData, SkillData, StatusEffectData, TemptationData, ViceData,
+} from "./types";
 import itemsJson from "../data/items.json";
 import statusesJson from "../data/statuses.json";
 import skillsJson from "../data/skills.json";
@@ -7,6 +9,8 @@ import heroesJson from "../data/heroes.json";
 import monstersJson from "../data/monsters.json";
 import sinsJson from "../data/sins.json";
 import rulesJson from "../data/rules.json";
+import temptationsJson from "../data/temptations.json";
+import vicesJson from "../data/vices.json";
 
 export interface RawData {
   items: ItemData[];
@@ -16,6 +20,8 @@ export interface RawData {
   heroNames: HeroNamePools;
   monsters: MonsterData[];
   sins: SinData[];
+  temptations: TemptationData[];
+  vices: ViceData[];
   rules: RulesData;
 }
 
@@ -27,6 +33,8 @@ export class Db {
   readonly heroNames: HeroNamePools;
   readonly monsters: ReadonlyMap<string, MonsterData>;
   readonly sins: readonly SinData[];
+  readonly temptations: ReadonlyMap<string, TemptationData>;
+  readonly vices: ReadonlyMap<string, ViceData>;
   readonly rules: RulesData;
 
   constructor(raw: RawData) {
@@ -39,6 +47,8 @@ export class Db {
     this.heroNames = raw.heroNames;
     this.monsters = indexById(raw.monsters);
     this.sins = raw.sins;
+    this.temptations = indexById(raw.temptations);
+    this.vices = indexById(raw.vices);
     this.rules = raw.rules;
   }
 
@@ -47,6 +57,8 @@ export class Db {
   skill(id: string): SkillData { return get(this.skills, id, "compétence"); }
   hero(id: string): HeroData { return get(this.heroes, id, "héros"); }
   monster(id: string): MonsterData { return get(this.monsters, id, "monstre"); }
+  temptation(id: string): TemptationData { return get(this.temptations, id, "tentation"); }
+  vice(id: string): ViceData { return get(this.vices, id, "vice"); }
 }
 
 function indexById<T extends { id: string }>(list: T[]): Map<string, T> {
@@ -65,6 +77,7 @@ export function validateData(raw: RawData): string[] {
   const collections: [string, { id: string }[]][] = [
     ["items", raw.items], ["statuses", raw.statuses], ["skills", raw.skills],
     ["heroes", raw.heroes], ["monsters", raw.monsters], ["sins", raw.sins],
+    ["temptations", raw.temptations], ["vices", raw.vices],
   ];
   for (const [name, list] of collections) {
     const seen = new Set<string>();
@@ -107,6 +120,21 @@ export function validateData(raw: RawData): string[] {
     if (m.sin && !raw.sins.some((sin) => sin.id === m.sin)) errors.push(`monstre ${m.id} : péché inconnu "${m.sin}"`);
     if (m.positions.length === 0 || m.positions.some((p) => p < 1 || p > 4)) errors.push(`monstre ${m.id} : positions invalides`);
   }
+  const sinIds = ids(raw.sins);
+  for (const v of raw.vices) checkRef(`vice ${v.id}`, sinIds, v.sin, "péché");
+  for (const tp of raw.temptations) {
+    const where = `tentation ${tp.id}`;
+    checkRef(where, sinIds, tp.sin, "péché");
+    if (tp.choices.length === 0) errors.push(`${where} : aucun choix`);
+    for (const c of tp.choices) {
+      if (c.risk && (c.risk.chance <= 0 || c.risk.chance > 1)) errors.push(`${where} : chance de risque hors de ]0, 1]`);
+      for (const e of [...c.outcome.effects, ...(c.risk?.effects ?? [])]) {
+        if (e.type === "item") checkRef(where, itemIds, e.itemId, "objet");
+        if (e.type === "combat") for (const id of e.enemyIds) checkRef(where, monsterIds, id, "monstre");
+        if (e.type === "combat" && (e.enemyIds.length === 0 || e.enemyIds.length > 4)) errors.push(`${where} : un combat compte 1 à 4 ennemis`);
+      }
+    }
+  }
   for (const sin of raw.sins) if (sin.bossId) checkRef(`péché ${sin.id}`, monsterIds, sin.bossId, "boss");
   for (const h of raw.rules.start.heroes) checkRef("rules.start", heroIds, h, "héros");
   for (const s of [...raw.rules.start.hallChest, ...raw.rules.start.runInventory]) checkRef("rules.start", itemIds, s.itemId, "objet");
@@ -135,6 +163,8 @@ export const defaultRawData: RawData = {
   heroNames: { surnames: heroesJson.surnames, nobleChance: heroesJson.nobleChance },
   monsters: monstersJson as unknown as MonsterData[],
   sins: sinsJson as unknown as SinData[],
+  temptations: temptationsJson as unknown as TemptationData[],
+  vices: vicesJson as unknown as ViceData[],
   rules: rulesJson as unknown as RulesData,
 };
 

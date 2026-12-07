@@ -114,11 +114,11 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 **Acceptation :** l'or a un usage ; le script donne des chiffres reproductibles et l'équilibrage des donjons de l'Avarice est noté dans `DESIGN.md`.
 
 ### Phase 12 — Tentations et Corruption
-- [ ] **Salles Tentation** (`DESIGN.md` § 4) : nouveau type de salle, choix décrits en données (`temptations.json`) avec des `Effect` génériques ; au moins 3 tentations de l'Avarice
-- [ ] **Corruption** (`DESIGN.md` § 11) : jauge par héros, sauvegardée ; sources (tentations, héros à terre, certains coups ennemis)
-- [ ] **Vices** : au seuil, le héros gagne un vice tiré parmi ceux du péché en cours (`vices.json`, statuts permanents à base de `StatModifier`)
-- [ ] Moyen de réduire la Corruption au hall (contre de l'or)
-- [ ] Tests : seuil et tirage du vice, sauvegarde de la Corruption, choix de tentation appliqués
+- [x] **Salles Tentation** (`DESIGN.md` § 4) : nouveau type de salle, choix décrits en données (`temptations.json`) avec des `Effect` génériques ; au moins 3 tentations de l'Avarice
+- [x] **Corruption** (`DESIGN.md` § 11) : jauge par héros, sauvegardée ; sources (tentations, héros à terre, certains coups ennemis)
+- [x] **Vices** : au seuil, le héros gagne un vice tiré parmi ceux du péché en cours (`vices.json`, statuts permanents à base de `StatModifier`)
+- [x] Moyen de réduire la Corruption au hall (contre de l'or)
+- [x] Tests : seuil et tirage du vice, sauvegarde de la Corruption, choix de tentation appliqués
 
 **Acceptation :** un run traverse au moins une Tentation ; accepter a un coût visible qui suit le héros après le donjon.
 

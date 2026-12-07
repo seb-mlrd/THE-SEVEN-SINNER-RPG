@@ -42,6 +42,17 @@ describe("db", () => {
     expect(errors.some((e) => e.includes("statut_fantome"))).toBe(true);
   });
 
+  it("tentations et vices : péché, objets et monstres référencés", () => {
+    const raw = clone();
+    raw.vices[0].sin = "inconnu";
+    raw.temptations[0].sin = "inconnu";
+    raw.temptations[1].choices[0].risk!.effects = [{ type: "combat", enemyIds: ["fantome"] }];
+    const errors = validateData(raw);
+    expect(errors.some((e) => e.includes("vice") && e.includes("inconnu"))).toBe(true);
+    expect(errors.some((e) => e.includes("gisant_aux_pieces") && e.includes("péché"))).toBe(true);
+    expect(errors.some((e) => e.includes("fantome"))).toBe(true);
+  });
+
   it("un getter lève une erreur sur un id inconnu", () => {
     expect(() => getDb().item("nope")).toThrow();
   });

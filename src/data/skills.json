@@ -100,5 +100,5 @@
     "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.1 }] },
   { "id": "pluie_or", "name": "Pluie d'or fondu", "description": "De l'or fondu se déverse sur toute l'équipe.", "icon": "skill_pluie_or", "manaCost": 10,
     "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": true },
-    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5 }] }
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5 }, { "type": "corrupt", "amount": 5 }] }
 ]

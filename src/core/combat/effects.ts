@@ -85,6 +85,12 @@ export function applyEffect(effect: Effect, source: Character, target: Character
     case "pull":
       displace(effect, source, target, ctx);
       return;
+    case "corrupt": {
+      if (target.side !== "hero" || effect.amount <= 0) return;
+      target.combat.corruption += effect.amount;
+      ctx.bus.emit("corruption_gained", { targetId: target.uid, amount: effect.amount });
+      return;
+    }
   }
 }
 

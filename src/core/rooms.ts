@@ -16,7 +16,7 @@ function unlocked(minDungeon: number | undefined, dungeon: number): boolean {
 }
 
 /** Objet tiré selon lootWeight parmi ceux débloqués à ce donjon (équipements seulement si demandé). */
-function lootableItem(db: Db, rng: Rng, dungeon: number, equipmentOnly = false): ItemId {
+export function lootableItem(db: Db, rng: Rng, dungeon: number, equipmentOnly = false): ItemId {
   const entries = [...db.items.values()]
     .filter((i) => unlocked(i.minDungeon, dungeon) && (!equipmentOnly || i.slot))
     .map((i) => ({ value: i.id, weight: i.lootWeight ?? 0 }));

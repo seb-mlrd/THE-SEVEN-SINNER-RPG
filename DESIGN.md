@@ -248,6 +248,8 @@ La mécanique propre au jeu : les péchés rongent les héros. Elle relie la car
 - Un héros a au plus **2 vices** ; au-delà, sa jauge reste bloquée à 100. Les vices ne s'effacent pas.
 - Au hall, la boutique (§ 9) peut réduire la Corruption contre de l'or.
 
+- **Implémentation (phase 12)** : voir § 12, « Corruption et vices ».
+
 ## 12. Décisions à confirmer
 
 Claude Code ajoute ici chaque choix qu'il a dû faire sans indication.
@@ -262,6 +264,13 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
 - [x] **Durée de la progression** : 3 donjons par péché, 10 étages chacun (§ 3) — validé
 - [ ] **Méta-progression** : 50 % de l'or conservé à la défaite, améliorations permanentes du hall débloquées par des jalons (§ 3)
 - [ ] **Salles Tentation** et nouveaux poids des salles (§ 4)
+  - Implémentées (phase 12), avec les poids proposés (Monstres 45, Trésor 15, Soin 15, Compagnon 10, Tentation 15). Choix faits :
+    - Les choix sont décrits dans `temptations.json` avec un type d'effet à part, `RunEffect` (or, Corruption, % de PV, objets tirés, objet précis, combat imprévu), et non avec les `Effect` de combat : ces effets s'appliquent hors combat, à l'état du run, sans lanceur ni cible en combat.
+    - Un choix qui coûte de la Corruption ou des PV demande de désigner un héros encore debout. Le coût est visible au survol du choix ; un risque n'annonce que sa chance (« Un risque : 33 % »), pas son issue.
+    - Le risque est tiré avec la seed de la salle : recharger ne change pas l'issue.
+    - Un péché sans tentation écrite transforme la salle en coffre.
+    - Le combat imprévu (la Mimique du coffre scellé) se joue dans la salle, et ses récompenses suivent la règle d'un combat ordinaire.
+    - Le joueur garde l'objet du coffre scellé et de la balance dans son sac ; il n'y a pas encore d'objet maudit (phase 13), le coffre donne donc un équipement tiré au hasard, plus 10 de Corruption.
 - [ ] **Niveaux** : niveau max 10, choix entre 2 améliorations par niveau, 4 compétences actives au plus (§ 5)
 - [ ] **Objets à contrepartie et objets maudits**, prix des objets (§ 6)
 - [ ] **Intentions ennemies** : choisies au début du round, nouveau choix si l'intention devient impossible (§ 7)
@@ -272,6 +281,16 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
   - **Coup de botte** (Lame, 4 mana, depuis 1-2, vise 1-2 : 60 % de l'AD et repousse d'1 case) **remplace Couteau lancé** (décidé). Conséquence : la Lame n'a plus d'attaque depuis les positions 3-4 ; reléguée à l'arrière, elle ne peut que lancer Fureur ou échanger sa place. Couteau lancé pourra revenir comme amélioration au choix avec les niveaux (§ 5).
 - [ ] **Thésaurier revu** : vol annoncé, appel de Gobelins sous 50 % de PV (§ 8)
 - [ ] **Monstres de soutien et de l'arrière** pour chaque péché (§ 8)
+- [ ] **Corruption et vices** (§ 11)
+  - Implémentés (phase 12). Chiffres dans `rules.json` (`corruption`), provisoires. Choix faits :
+    - Au seuil (100), le surplus est perdu : la jauge repart de 0. Le vice est tiré parmi ceux du péché du donjon en cours que le héros n'a pas encore ; le tirage dépend de la seed de la partie, du héros et de son nombre de vices.
+    - Sans vice possible (2 vices déjà, ou péché sans vice écrit), la jauge reste bloquée à 100.
+    - Un vice ne modifie que des stats (`StatModifier`) : « +20 % d'or rapporté » n'existe pas comme stat. Les 3 vices de l'Avarice : **Cupide** (+15 % AD, −10 % PV max), **Avare** (+3 défense, −2 vitesse), **Usurier** (+3 AP, −8 PV max).
+    - Sources en place : tentations, chute à 0 PV en combat (+15, appliqué à la fin du combat, victoire ou défaite), et l'effet de combat `corrupt` : la Pluie d'or fondu du Thésaurier donne +5 à chaque héros touché.
+    - La Corruption reçue en combat est notée dans le journal, puis ajoutée à la jauge à la fin du combat ; le compte rendu de la salle (ou de la défaite) l'annonce.
+    - Indulgences chez le Colporteur : −25 de Corruption pour un héros, prix 30 or puis +10 à chaque indulgence achetée (compteur global, jamais remis à zéro). Seuls les héros corrompus sont listés.
+    - La jauge s'affiche sur la fiche du hall (vices et règle au survol) et sur la carte (« Corr. N » quand elle n'est pas nulle).
+    - Simulation (`npm run sim -- --accept`, 500 campagnes, équipe de départ) : 79 % de campagnes réussies en passant les tentations, 77 % en les acceptant. Accepter rapporte environ +25 or et +0,6 équipement par donjon. En répartissant la Corruption, aucun héros n'atteint de vice en 5 donjons ; en la concentrant sur un héros, l'équipe a 0,36 vice en moyenne au boss.
 - [ ] **Boutique** : 6 emplacements, revente à 50 %, service contre la Corruption (§ 9)
   - Implémentée (phase 11), sous le nom de « Colporteur », dans un écran à part ouvert depuis le hall. Choix faits :
     - Le stock d'équipement change quand un run commence, donc à chaque retour du gouffre, victoire ou défaite. Il est tiré selon `lootWeight`, sans doublon.

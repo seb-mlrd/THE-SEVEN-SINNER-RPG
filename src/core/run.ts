@@ -1,5 +1,6 @@
 // Déroulé d'un run : départ du hall, progression sur la carte, fin du donjon, défaite.
 import { Character } from "./Character";
+import { addCorruption, type CorruptionResult } from "./corruption";
 import type { Db } from "./db";
 import { bossForDungeon, generateEncounter, sinForDungeon, threatBudget } from "./dungeon/encounters";
 import { findNode, generateMap, type DungeonMap, type MapNode } from "./dungeon/MapGenerator";
@@ -7,12 +8,14 @@ import { emptySlots } from "./Inventory";
 import { heroCharacter, type GameState, type RunState } from "./GameState";
 import { Rng, deriveSeed } from "./rng";
 import { companionOffer, rollChest, rollCombatRewards, standingHeroes, type CompanionOffer, type Rewards } from "./rooms";
+import { pickTemptation } from "./temptations";
 
 export type RoomContent =
   | { kind: "combat"; enemyIds: string[] }
   | { kind: "loot"; rewards: Rewards }
   | { kind: "heal"; percent: number }
-  | { kind: "companion"; offer: CompanionOffer };
+  | { kind: "companion"; offer: CompanionOffer }
+  | { kind: "temptation"; temptationId: string };
 
 export function isBossDungeon(db: Db, dungeon: number): boolean {
   return bossForDungeon(db, dungeon) !== null;
@@ -74,6 +77,11 @@ export function roomContent(db: Db, state: GameState, nodeId: string): RoomConte
       return { kind: "heal", percent: db.rules.healRoomPercent };
     case "companion":
       return { kind: "companion", offer: companionOffer(db, state, rng) };
+    case "temptation": {
+      const temptationId = pickTemptation(db, rng, sinId);
+      // Péché sans tentation écrite : la salle devient un coffre.
+      return temptationId ? { kind: "temptation", temptationId } : { kind: "loot", rewards: rollChest(db, rng, run.dungeon) };
+    }
   }
 }
 
@@ -95,10 +103,20 @@ export function combatSetup(db: Db, state: GameState, nodeId: string, enemyIds: 
   };
 }
 
-/** Reporte PV et mana des héros après un combat (les statuts disparaissent). */
-export function storeCombatResult(state: GameState, heroes: readonly Character[]): void {
+/**
+ * Reporte PV et mana des héros après un combat (les statuts disparaissent) et leur Corruption :
+ * celle reçue pendant le combat, plus `corruption.onFall` pour un héros tombé (DESIGN.md § 11).
+ * Renvoie les gains de Corruption, pour le compte rendu.
+ */
+export function storeCombatResult(db: Db, state: GameState, heroes: readonly Character[]): CorruptionResult[] {
   const run = requireRun(state);
-  for (const h of heroes) run.heroes[h.uid] = { hp: Math.max(0, h.combat.hp), mana: h.combat.mana };
+  const results: CorruptionResult[] = [];
+  for (const h of heroes) {
+    run.heroes[h.uid] = { hp: Math.max(0, h.combat.hp), mana: h.combat.mana };
+    const amount = h.combat.corruption + (h.alive ? 0 : db.rules.corruption.onFall);
+    if (amount > 0) results.push(addCorruption(db, state, h.uid, amount));
+  }
+  return results;
 }
 
 export function combatRewards(db: Db, state: GameState, nodeId: string, defeatedMonsterIds: readonly string[]): Rewards {

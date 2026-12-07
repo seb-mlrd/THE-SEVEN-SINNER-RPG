@@ -11,6 +11,8 @@ import { Rng, deriveSeed } from "../rng";
 import { collectGold, collectItem, healParty, recruitHero } from "../rooms";
 import { accessibleNodes, combatRewards, combatSetup, completeRoom, failRun, finishDungeon, roomContent, startRun, storeCombatResult } from "../run";
 import { buy, shopStock } from "../shop";
+import { corruptionOf } from "../corruption";
+import { needsHeroChoice, resolveTemptation } from "../temptations";
 
 export interface SimOptions {
   seeds: number;
@@ -19,6 +21,8 @@ export interface SimOptions {
   dungeons: number;
   /** Classes de l'équipe de départ ; absent = celle des règles. */
   party?: string[];
+  /** Tentations : passer son chemin (défaut) ou toujours prendre le premier choix. */
+  temptations?: "pass" | "accept";
 }
 
 export interface DungeonStats {
@@ -34,6 +38,8 @@ export interface DungeonStats {
   /** Sommes sur tous les combats joués dans ce donjon. */
   combats: number;
   rounds: number;
+  /** Somme, sur les tentatives, des vices portés par l'équipe à la sortie du donjon. */
+  vices: number;
 }
 
 export interface SimReport {
@@ -51,7 +57,7 @@ const POTION_ID = "potion_soin";
 
 export function simulate(db: Db, options: SimOptions): SimReport {
   const perDungeon: DungeonStats[] = Array.from({ length: options.dungeons }, (_, i) => ({
-    dungeon: i + 1, attempts: 0, wins: 0, gold: 0, standing: 0, equipmentFound: 0, reserve: 0, combats: 0, rounds: 0,
+    dungeon: i + 1, attempts: 0, wins: 0, gold: 0, standing: 0, equipmentFound: 0, reserve: 0, combats: 0, rounds: 0, vices: 0,
   }));
   let cleared = 0;
   for (let s = 0; s < options.seeds; s++) {
@@ -62,7 +68,8 @@ export function simulate(db: Db, options: SimOptions): SimReport {
       const stats = perDungeon[d - 1];
       stats.attempts++;
       stats.reserve += state.gold;
-      const result = playDungeon(db, state, stats);
+      const result = playDungeon(db, state, stats, options.temptations ?? "pass");
+      stats.vices += state.party.reduce((n, uid) => n + (findHero(state, uid).vices?.length ?? 0), 0);
       if (result.cleared) {
         stats.wins++;
         stats.gold += result.gold;
@@ -133,7 +140,7 @@ interface DungeonResult {
   equipment: number;
 }
 
-function playDungeon(db: Db, state: GameState, stats: DungeonStats): DungeonResult {
+function playDungeon(db: Db, state: GameState, stats: DungeonStats, temptations: "pass" | "accept"): DungeonResult {
   const run = startRun(db, state);
   const path = new Rng(deriveSeed(state.seed, "sim-path", run.dungeon));
   let equipment = 0;
@@ -143,26 +150,39 @@ function playDungeon(db: Db, state: GameState, stats: DungeonStats): DungeonResu
       collectItem(db, state, s.itemId, s.qty); // ce qui ne rentre pas dans le sac est laissé sur place
     }
   };
+  /** Combat de la salle ; false = défaite. */
+  const fight = (nodeId: string, enemyIds: string[]): boolean => {
+    const setup = combatSetup(db, state, nodeId, enemyIds);
+    const cm = new CombatManager({ db, rng: new Rng(setup.seed), bus: new EventBus(), heroes: setup.heroes, enemies: setup.enemies, inventory: runInventory(state) });
+    cm.start();
+    for (let i = 0; i < 5000 && cm.phase !== "END"; i++) playTurn(cm);
+    stats.combats++;
+    stats.rounds += cm.round;
+    storeCombatResult(db, state, setup.heroes);
+    if (cm.result !== "victory") return false;
+    const rewards = combatRewards(db, state, nodeId, cm.fallen.map((u) => u.data.id));
+    collectGold(state, rewards.gold);
+    loot(rewards.items);
+    return true;
+  };
+  const lost = { cleared: false, gold: 0, standing: 0, equipment: 0 };
   for (let guard = 0; guard < 50; guard++) {
     const node = path.pick(accessibleNodes(db, run));
     const content = roomContent(db, state, node.id);
     if (content.kind === "combat") {
-      const setup = combatSetup(db, state, node.id, content.enemyIds);
-      const cm = new CombatManager({ db, rng: new Rng(setup.seed), bus: new EventBus(), heroes: setup.heroes, enemies: setup.enemies, inventory: runInventory(state) });
-      cm.start();
-      for (let i = 0; i < 5000 && cm.phase !== "END"; i++) playTurn(cm);
-      stats.combats++;
-      stats.rounds += cm.round;
-      storeCombatResult(state, setup.heroes);
-      if (cm.result !== "victory") return { cleared: false, gold: 0, standing: 0, equipment };
-      const rewards = combatRewards(db, state, node.id, cm.fallen.map((u) => u.data.id));
-      collectGold(state, rewards.gold);
-      loot(rewards.items);
+      if (!fight(node.id, content.enemyIds)) return { ...lost, equipment };
     } else if (content.kind === "loot") {
       collectGold(state, content.rewards.gold);
       loot(content.rewards.items);
     } else if (content.kind === "heal") {
       healParty(db, state, content.percent);
+    } else if (content.kind === "temptation") {
+      if (temptations === "accept") {
+        const choice = db.temptation(content.temptationId).choices[0];
+        const result = resolveTemptation(db, state, node.id, content.temptationId, 0, needsHeroChoice(choice) ? leastCorrupted(state) : undefined);
+        loot(result.items);
+        if (result.enemyIds && !fight(node.id, result.enemyIds)) return { ...lost, equipment };
+      }
     } else if (content.offer.kind === "recruit") {
       recruitHero(db, state, content.offer.heroId);
     } else {
@@ -174,6 +194,12 @@ function playDungeon(db: Db, state: GameState, stats: DungeonStats): DungeonResu
     }
   }
   throw new Error("Simulation : le donjon ne se termine pas");
+}
+
+/** Héros debout le moins corrompu : celui que l'IA désigne quand une tentation en demande un. */
+function leastCorrupted(state: GameState): string {
+  const standing = state.party.filter((uid) => (state.run?.heroes[uid]?.hp ?? 0) > 0);
+  return standing.sort((a, b) => corruptionOf(state, a) - corruptionOf(state, b))[0];
 }
 
 /** Un tour : potion si un héros est en danger, sinon l'IA. */

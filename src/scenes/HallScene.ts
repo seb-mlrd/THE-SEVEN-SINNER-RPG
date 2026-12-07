@@ -1,6 +1,7 @@
 // Hall : fiches des héros et équipement, coffre, inventaire de run, ordre de l'équipe, départ.
 import Phaser from "phaser";
 import { EQUIPMENT_SLOTS } from "../core/Character";
+import { corruptionOf, vicesOf } from "../core/corruption";
 import { bossForDungeon, sinForDungeon } from "../core/dungeon/encounters";
 import {
   defaultSlotFor, equipFromChest, findHero, heroCharacter, markHallIntroSeen, moveChestToRun, moveRunToChest, swapPartyPositions, togglePartyMember, unequipToChest,
@@ -10,6 +11,7 @@ import { t, variantCount } from "../core/i18n";
 import { fullName } from "../core/names";
 import { startRun } from "../core/run";
 import { STAT_KEYS } from "../core/stats";
+import { viceLines } from "./corruptionText";
 import { Dialog } from "./Dialog";
 import { heroComparison, itemTooltipText } from "./ItemTooltip";
 import { sinDefinite } from "./lore";
@@ -168,6 +170,20 @@ export class HallScene extends Phaser.Scene {
     }, 8);
   }
 
+  /** Jauge de Corruption, en rouge dès qu'un vice est pris ; les vices et la règle au survol. */
+  private drawCorruption(uid: string, x: number, y: number): void {
+    const { db, state } = session;
+    const { max, maxVices } = db.rules.corruption;
+    const vices = vicesOf(state, uid);
+    const label = text(this, x, y, t("hall.corruption", { corruption: corruptionOf(state, uid), max }) + (vices.length > 0 ? ` (${vices.length})` : ""), {
+      size: 8, color: vices.length > 0 || corruptionOf(state, uid) > 0 ? COLORS.blood : COLORS.dim,
+    });
+    const body = [...(vices.length > 0 ? viceLines(db, vices) : [t("hall.noVice")]), "", t("hall.corruptionHelp", { max, maxVices })].join("\n");
+    label.setInteractive();
+    label.on("pointerover", () => this.tooltip.show({ title: t("hall.vices"), body, warning: null }, x, y + 12, 0, 0));
+    label.on("pointerout", () => this.tooltip.hide());
+  }
+
   private drawSheet(uid: string): void {
     const { db, state } = session;
     const c = heroCharacter(db, state, uid);
@@ -187,6 +203,7 @@ export class HallScene extends Phaser.Scene {
     STAT_KEYS.forEach((s, i) => {
       text(this, x + (i % 2) * 124, TOP + 34 + Math.floor(i / 2) * 11, `${t(`stat.${s}`)} : ${c.getStat(s)}`, { size: 8 });
     });
+    this.drawCorruption(uid, x + 124, TOP + 34 + 3 * 11);
     const eqTop = TOP + 84;
     text(this, x, eqTop, t("hall.equipment"), { size: 9, color: COLORS.gold });
     text(this, SHEET_X + SHEET_W - 6, eqTop + 1, t("hall.equipmentHelp"), { size: 8, origin: 1, originY: 0, color: COLORS.dim });

@@ -40,6 +40,7 @@ export const ROOM_COLORS: Record<RoomType, number> = {
   loot: 0x8a7f5c,
   heal: 0x4d7a4a,
   companion: 0x4f6fa8,
+  temptation: 0x6e3f8f,
 };
 
 export function text(scene: Phaser.Scene, x: number, y: number, value: string, opts: { size?: number; color?: string; origin?: number; originY?: number; wrap?: number } = {}): Phaser.GameObjects.Text {

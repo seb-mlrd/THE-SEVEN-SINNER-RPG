@@ -12,6 +12,19 @@ const gobelin = () => new Character(db, { uid: "gobelin", side: "enemy", data: d
 const ctx = (inventory?: Inventory) => ({ db, rng: new Rng(3), bus: new EventBus(), inventory });
 
 describe("applyEffect", () => {
+  it("corrupt : s'ajoute à la Corruption de combat d'un héros, sans effet sur un monstre", () => {
+    const hero = lame(), monster = gobelin();
+    const c = ctx();
+    const seen: number[] = [];
+    c.bus.on("corruption_gained", (e) => seen.push(e.amount));
+    applyEffect({ type: "corrupt", amount: 5 }, monster, hero, c);
+    applyEffect({ type: "corrupt", amount: 5 }, monster, hero, c);
+    applyEffect({ type: "corrupt", amount: 5 }, hero, monster, c);
+    expect(hero.combat.corruption).toBe(10);
+    expect(monster.combat.corruption).toBe(0);
+    expect(seen).toEqual([5, 5]);
+  });
+
   it("damage : stat × ratio, réduite par la défense", () => {
     const a = lame(), t = gobelin(); // ad 14 ; gobelin : défense 6, 26 PV
     applyEffect({ type: "damage", damageType: "physical", scaling: "ad", ratio: 1.5 }, a, t, ctx());

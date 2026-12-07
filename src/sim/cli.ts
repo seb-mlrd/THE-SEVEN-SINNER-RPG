@@ -7,7 +7,9 @@ const HELP = `Usage : npm run sim -- [options]
   --seed S         première seed (défaut 1)
   --dungeons D     donjons enchaînés par campagne (défaut 5, jusqu'au Thésaurier)
   --party a,b,c    une seule composition (ids de heroes.json) ; sans cette option,
-                   l'équipe de départ des règles puis l'équipe complète à 4`;
+                   l'équipe de départ des règles puis l'équipe complète à 4
+  --accept         les héros prennent toujours le premier choix des tentations
+                   (sinon ils passent leur chemin)`;
 
 /** Point d'entrée appelé par scripts/sim.mjs ; renvoie le texte à afficher. */
 export function main(args: string[]): string {
@@ -19,7 +21,10 @@ export function main(args: string[]): string {
     if (!Number.isInteger(n) || n < 1) throw new Error(`${flag} attend un entier ≥ 1`);
     return n;
   };
-  const base = { seeds: num("--seeds", 50), firstSeed: num("--seed", 1), dungeons: num("--dungeons", 5) };
+  const base = {
+    seeds: num("--seeds", 50), firstSeed: num("--seed", 1), dungeons: num("--dungeons", 5),
+    temptations: args.includes("--accept") ? "accept" as const : "pass" as const,
+  };
   const partyArg = args.indexOf("--party");
   const parties = partyArg >= 0
     ? [args[partyArg + 1].split(",")]
@@ -36,8 +41,8 @@ export function main(args: string[]): string {
 function format(dungeonsPerSin: number, r: SimReport): string {
   const o = r.options;
   const lines = [
-    `Équipe : ${o.party!.join(", ")} — ${o.seeds} campagnes (seeds ${o.firstSeed} à ${o.firstSeed + o.seeds - 1})`,
-    row(["Donjon", "Tentés", "Gagnés", "Victoire", "Or moyen", "Équip.", "Debout", "Rounds/combat", "Réserve"]),
+    `Équipe : ${o.party!.join(", ")} — ${o.seeds} campagnes (seeds ${o.firstSeed} à ${o.firstSeed + o.seeds - 1}), tentations : ${o.temptations === "accept" ? "acceptées" : "refusées"}`,
+    row(["Donjon", "Tentés", "Gagnés", "Victoire", "Or moyen", "Équip.", "Debout", "Rounds/combat", "Réserve", "Vices"]),
   ];
   for (const d of r.perDungeon) {
     if (d.attempts === 0) continue;
@@ -46,14 +51,14 @@ function format(dungeonsPerSin: number, r: SimReport): string {
     lines.push(row([
       `${d.dungeon}${boss}`, `${d.attempts}`, `${d.wins}`, `${Math.round((100 * d.wins) / d.attempts)} %`,
       avg(d.gold), avg(d.equipmentFound), avg(d.standing), d.combats > 0 ? (d.rounds / d.combats).toFixed(1) : "—",
-      (d.reserve / d.attempts).toFixed(0),
+      (d.reserve / d.attempts).toFixed(0), (d.vices / d.attempts).toFixed(2),
     ]));
   }
   lines.push(`Campagnes allées au bout : ${r.cleared}/${o.seeds} (${Math.round((100 * r.cleared) / o.seeds)} %)`);
   return lines.join("\n");
 }
 
-const WIDTHS = [11, 7, 7, 9, 9, 7, 7, 13, 8];
+const WIDTHS = [11, 7, 7, 9, 9, 7, 7, 13, 8, 6];
 function row(cells: string[]): string {
   return cells.map((c, i) => c.padStart(WIDTHS[i])).join(" ");
 }

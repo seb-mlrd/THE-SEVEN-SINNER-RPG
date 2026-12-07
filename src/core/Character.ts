@@ -27,22 +27,26 @@ export class Character {
   readonly equipment: Equipment;
   /** Nom affiché : le prénom d'un héros ; à défaut, le nom de la classe ou du monstre. */
   readonly name: string;
+  /** Vices du héros (ids de vices.json) : modificateurs permanents. */
+  readonly vices: readonly string[];
   combat: CombatState;
   private readonly db: Db;
 
-  constructor(db: Db, opts: { uid: string; side: Side; data: HeroData | MonsterData; name?: string; equipment?: Equipment; combat?: Partial<CombatState> }) {
+  constructor(db: Db, opts: { uid: string; side: Side; data: HeroData | MonsterData; name?: string; equipment?: Equipment; vices?: readonly string[]; combat?: Partial<CombatState> }) {
     this.db = db;
     this.uid = opts.uid;
     this.side = opts.side;
     this.data = opts.data;
     this.name = opts.name ?? opts.data.name;
     this.equipment = opts.equipment ?? emptyEquipment();
-    this.combat = { hp: 0, mana: 0, statuses: [], stolenItems: [] };
+    this.vices = opts.vices ?? [];
+    this.combat = { hp: 0, mana: 0, statuses: [], stolenItems: [], corruption: 0 };
     this.combat = {
       hp: opts.combat?.hp ?? this.getStat("maxHp"),
       mana: opts.combat?.mana ?? this.getStat("maxMana"),
       statuses: opts.combat?.statuses ?? [],
       stolenItems: opts.combat?.stolenItems ?? [],
+      corruption: opts.combat?.corruption ?? 0,
     };
   }
 
@@ -52,13 +56,14 @@ export class Character {
     return this.data.skills.map((id) => this.db.skill(id));
   }
 
-  /** Modificateurs actifs : équipement porté + statuts qui portent des modificateurs (× nombre de piles). */
+  /** Modificateurs actifs : équipement porté, vices, statuts qui portent des modificateurs (× nombre de piles). */
   modifiers(): StatModifier[] {
     const out: StatModifier[] = [];
     for (const key of EQUIPMENT_SLOTS) {
       const id = this.equipment[key];
       if (id) out.push(...this.db.item(id).modifiers);
     }
+    for (const v of this.vices) out.push(...this.db.vice(v).modifiers);
     for (const s of this.combat.statuses) {
       for (const m of this.db.status(s.dataId).modifiers ?? []) out.push({ ...m, value: m.value * s.stacks });
     }
