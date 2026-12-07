@@ -11,7 +11,7 @@
       "description": "Fils de personne, élevé dans les ruelles de Valombre. Mercenaire sans bannière : il ne croit à aucun serment, mais il tient toujours ses contrats.",
       "firstNames": ["Corvin", "Lucan", "Rodrigue", "Vesna", "Isaure", "Darius", "Silas", "Oriane"],
       "baseStats": { "maxHp": 42, "maxMana": 20, "ad": 14, "ap": 2, "defense": 10, "magicRes": 8, "speed": 6 },
-      "skills": ["taillade", "entaille", "fureur", "couteau_lance"] },
+      "skills": ["taillade", "entaille", "fureur", "coup_de_botte"] },
     { "id": "pretresse", "name": "Prêtresse", "title": "la Lanterne", "role": "healer", "sprite": "hero_pretresse",
       "firstName": "Séverine", "lastName": "Aubelune",
       "description": "Dernière servante de la chapelle d'Aubelune, aujourd'hui éteinte. Sa lanterne brûle d'une flamme qu'aucun péché n'a pu souffler.",

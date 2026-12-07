@@ -269,7 +269,7 @@ Propositions issues de l'analyse du MVP (phases 10 à 14 de `PLAN.md`) :
 - [ ] **Déplacements** `push` et `pull`, boss immobiles (§ 7)
   - Implémenté (phase 10). Choix faits : les effets `push` et `pull` ont une `distance` et une `chance` facultative. Le déplacement est borné aux unités présentes dans la ligne : une unité seule ne bouge pas. Hors combat, il n'a aucun effet. Les boss sont marqués `immovable` dans `monsters.json`, et un déplacement raté ou bloqué s'écrit dans le journal. Les positions reprennent l'ordre de l'équipe au combat suivant, comme après un échange.
   - Contenu ajouté, chiffres provisoires : **Saisie** (Gardien, 5 mana, depuis 1-2, vise 2-4 : 50 % de l'AD et tire de 2 cases) et **Bousculade** (Gobelin thésauriseur, depuis 1-2, vise 1-2 : 50 % de l'AD et repousse d'1 case).
-  - **À trancher** : la Lame a déjà 4 compétences, le maximum de la barre d'actions. Pour lui donner « repousser », il faut soit remplacer une compétence (Couteau lancé, par exemple), soit attendre le système de compétences actives des niveaux (§ 5).
+  - **Coup de botte** (Lame, 4 mana, depuis 1-2, vise 1-2 : 60 % de l'AD et repousse d'1 case) **remplace Couteau lancé** (décidé). Conséquence : la Lame n'a plus d'attaque depuis les positions 3-4 ; reléguée à l'arrière, elle ne peut que lancer Fureur ou échanger sa place. Couteau lancé pourra revenir comme amélioration au choix avec les niveaux (§ 5).
 - [ ] **Thésaurier revu** : vol annoncé, appel de Gobelins sous 50 % de PV (§ 8)
 - [ ] **Monstres de soutien et de l'arrière** pour chaque péché (§ 8)
 - [ ] **Boutique** : 6 emplacements, revente à 50 %, service contre la Corruption (§ 9)

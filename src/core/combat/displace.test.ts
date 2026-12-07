@@ -108,4 +108,19 @@ describe("déplacements", () => {
     expect(canUseSkill(cm, archer, db.skill("carreau"), cm.ctx)).toBe(false);
     expect(canUseSkill(cm, archer, db.skill("coup_de_crosse"), cm.ctx)).toBe(true);
   });
+
+  it("en combat : le Coup de botte de la Lame repousse la Mimique, qui ne peut plus mordre", () => {
+    const heroes = units("hero", ["gardien", "lame"]);
+    const enemies = units("enemy", ["mimique", "gobelin_thesauriseur"]);
+    const cm = new CombatManager({ db, rng: new Rng(5), bus: new EventBus(), heroes, enemies });
+    cm.start();
+    for (let i = 0; i < 20 && cm.active?.uid !== heroes[1].uid; i++) cm.playAiTurn();
+    expect(cm.active).toBe(heroes[1]);
+    const mimique = enemies[0];
+    expect(cm.position(mimique)).toBe(1);
+    expect(cm.act({ type: "skill", skillId: "coup_de_botte", targetId: mimique.uid }).ok).toBe(true);
+    expect(cm.position(mimique)).toBe(2);
+    expect(canUseSkill(cm, mimique, db.skill("morsure_du_coffre"), cm.ctx)).toBe(false);
+    expect(canUseSkill(cm, mimique, db.skill("couvercle_brutal"), cm.ctx)).toBe(false);
+  });
 });

@@ -72,8 +72,8 @@ describe("CombatManager", () => {
     const { cm, heroes } = setup(["gardien", "lame", "pretresse", "arcaniste"], ["mimique", "gobelin_thesauriseur", "percepteur_os"]);
     const [gardien, lame, pretresse, arcaniste] = heroes;
     const ctx = cm.ctx;
-    // Couteau lancé : utilisable depuis 3-4 seulement
-    expect(canUseSkill(cm, lame, db.skill("couteau_lance"), ctx)).toBe(false);
+    // Nuée toxique : utilisable depuis 3-4 seulement, la Lame est en 2
+    expect(canUseSkill(cm, lame, db.skill("nuee_toxique"), ctx)).toBe(false);
     expect(canUseSkill(cm, lame, db.skill("taillade"), ctx)).toBe(true);
     // Coup assommant ne vise que la position 1
     expect(validTargets(cm, gardien, db.skill("coup_assommant"), ctx).map((c) => c.uid)).toEqual(["e1_mimique"]);
@@ -180,7 +180,8 @@ describe("CombatManager", () => {
   it("skillBlocker explique pourquoi une compétence est grisée", () => {
     const { cm, heroes, enemies } = setup(["gardien", "lame", "pretresse", "arcaniste"], ["mimique"]);
     const [gardien, lame, , arcaniste] = heroes;
-    expect(cm.skillBlocker(lame, "couteau_lance")).toBe("position");   // utilisable depuis 3-4, la Lame est en 2
+    expect(cm.skillBlocker(arcaniste, "trait_ombre")).toBeNull();
+    expect(cm.skillBlocker(lame, "nuee_toxique")).toBe("position");    // utilisable depuis 3-4, la Lame est en 2
     arcaniste.combat.mana = 0;
     expect(cm.skillBlocker(arcaniste, "nuee_toxique")).toBe("mana");
     expect(cm.skillBlocker(arcaniste, "eclat_arcanique")).toBe("mana");

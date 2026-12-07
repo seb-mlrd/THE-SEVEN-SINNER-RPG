@@ -31,9 +31,12 @@
   { "id": "fureur", "name": "Fureur", "description": "La Lame se laisse emporter : son attaque grimpe pour quelques tours.", "icon": "skill_fureur", "manaCost": 6,
     "usableFrom": [1, 2, 3, 4], "targets": { "side": "self", "positions": [1, 2, 3, 4], "aoe": false },
     "effects": [{ "type": "applyStatus", "statusId": "rage", "turns": 3 }] },
-  { "id": "couteau_lance", "name": "Couteau lancé", "description": "Un couteau lancé depuis l'arrière-garde.", "icon": "skill_couteau_lance", "manaCost": 0,
-    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [2, 3, 4], "aoe": false },
-    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 }] },
+  { "id": "coup_de_botte", "name": "Coup de botte", "description": "Un coup de botte en pleine poitrine qui renvoie l'ennemi dans ses rangs.", "icon": "skill_coup_de_botte", "manaCost": 4,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6 },
+      { "type": "push", "distance": 1 }
+    ] },
 
   { "id": "chatiment", "name": "Châtiment", "description": "Une lumière froide qui brûle les impurs.", "icon": "skill_chatiment", "manaCost": 0,
     "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },

@@ -35,9 +35,9 @@ describe("previewSkill", () => {
   });
 
   it("donne une estimation même quand aucune cible n'est valide", () => {
-    const { cm, heroes, enemies } = setup(["lame"], ["gobelin_thesauriseur"]);
-    // Couteau lancé vise les positions 2 à 4 : un seul ennemi, en position 1, donc aucune cible valide.
-    const p = cm.previewSkill(heroes[0], "couteau_lance");
+    const { cm, heroes, enemies } = setup(["gardien"], ["gobelin_thesauriseur"]);
+    // Saisie vise les positions 2 à 4 : un seul ennemi, en position 1, donc aucune cible valide.
+    const p = cm.previewSkill(heroes[0], "saisie");
     expect(p.estimatedOn).toEqual(enemies);
     expect(p.damage).not.toBeNull();
   });

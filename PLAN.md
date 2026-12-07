@@ -99,7 +99,7 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 
 - [x] **Intentions ennemies** (`DESIGN.md` § 7) : chaque ennemi choisit son action au début du round ; elle est affichée au-dessus de lui (type d'action et cible) et jouée telle quelle à son tour, sauf si elle devient impossible
 - [x] **Déplacements** : nouveaux effets `push` et `pull` dans l'union `Effect` (`types.ts`), appliqués dans `effects.ts`, avec leurs tests
-- [ ] Ajouter au moins une compétence de déplacement par héros concerné (Gardien : tirer ; Lame : repousser) et une chez l'ennemi — fait : Saisie (Gardien, tirer) et Bousculade (Gobelin, repousser). Reste la Lame, déjà à 4 compétences (limite de la barre) : à trancher
+- [x] Ajouter au moins une compétence de déplacement par héros concerné (Gardien : tirer ; Lame : repousser) et une chez l'ennemi — Saisie (Gardien), Coup de botte (Lame, remplace Couteau lancé), Bousculade (Gobelin)
 - [x] IA : prise en compte des intentions et des déplacements (un ennemi déplacé hors de ses positions avance au lieu d'agir)
 - [x] Tests : une intention annoncée est bien celle qui est jouée (`intents.test.ts`) ; une poussée réorganise correctement les deux lignes (`displace.test.ts`)
 
