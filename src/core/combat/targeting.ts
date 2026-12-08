@@ -8,6 +8,14 @@ import { isTaunting } from "./statuses";
 export interface Lines {
   heroes: Character[];
   enemies: Character[];
+  /** L'unité se bat-elle pour l'autre camp (charme) ? Absent : personne n'est charmé. */
+  isCharmed?(unit: Character): boolean;
+}
+
+/** Camp pour lequel une unité se bat : un charmé se bat pour l'autre camp, sans quitter sa ligne. */
+export function fightsFor(lines: Lines, unit: Character): Character["side"] {
+  if (!lines.isCharmed?.(unit)) return unit.side;
+  return unit.side === "hero" ? "enemy" : "hero";
 }
 
 export function lineOf(lines: Lines, unit: Character): Character[] {
@@ -29,8 +37,11 @@ export function positionOf(lines: Lines, unit: Character): Position | null {
  */
 export function validTargets(lines: Lines, unit: Character, skill: SkillData, ctx: EffectContext): Character[] {
   if (skill.targets.side === "self") return [unit];
-  const line = skill.targets.side === "ally" ? lineOf(lines, unit) : opponentsOf(lines, unit);
-  const inRange = line.filter((c, i) => c.alive && skill.targets.positions.includes((i + 1) as Position));
+  // Un charmé frappe sa propre ligne et soigne l'autre. On ne frappe pas qui se bat pour son camp, on ne soigne pas qui se bat contre.
+  const side = fightsFor(lines, unit);
+  const ally = skill.targets.side === "ally";
+  const line = (side === "hero") === ally ? lines.heroes : lines.enemies;
+  const inRange = line.filter((c, i) => c.alive && skill.targets.positions.includes((i + 1) as Position) && (fightsFor(lines, c) === side) === ally);
   if (skill.targets.side === "enemy" && !skill.targets.aoe) {
     const taunters = inRange.filter((c) => isTaunting(c, ctx));
     if (taunters.length > 0) return taunters;

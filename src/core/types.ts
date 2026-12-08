@@ -83,7 +83,7 @@ export interface ItemStack {
 }
 
 // ─── Effets de statut ────────────────────────────────────────────
-export type StatusKind = "dot" | "hot" | "modifier" | "stun" | "taunt" | "mark"; // taunt : les ennemis doivent cibler ce personnage ; mark : ils le visent en priorité
+export type StatusKind = "dot" | "hot" | "modifier" | "stun" | "taunt" | "mark" | "charm"; // taunt : les ennemis doivent cibler ce personnage ; mark : ils le visent en priorité ; charm : il se bat pour l'autre camp
 
 export interface StatusEffectData {   // la définition, dans statuses.json
   id: StatusId;              // "poison", "saignement", "rage"...

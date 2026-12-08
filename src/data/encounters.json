@@ -23,5 +23,9 @@
   {"id": "les_jaloux", "sin": "envie", "enemyIds": ["envieux_defigure", "contrefait", "guetteur"]},
   {"id": "le_voisinage", "sin": "envie", "enemyIds": ["envieux_defigure", "envieux_defigure", "commere", "guetteur"]},
   {"id": "les_contrefacons", "sin": "envie", "enemyIds": ["contrefait", "contrefait", "commere"]},
-  {"id": "l_aigreur", "sin": "envie", "enemyIds": ["colosse_de_bile", "contrefait", "commere", "guetteur"]}
+  {"id": "l_aigreur", "sin": "envie", "enemyIds": ["colosse_de_bile", "contrefait", "commere", "guetteur"]},
+  {"id": "les_soupirants", "sin": "luxure", "enemyIds": ["amant_transi", "amant_transi", "sirene_des_bains"]},
+  {"id": "le_salon", "sin": "luxure", "enemyIds": ["amant_transi", "courtisane_masquee", "entremetteuse", "sirene_des_bains"]},
+  {"id": "le_bal_masque", "sin": "luxure", "enemyIds": ["courtisane_masquee", "courtisane_masquee", "entremetteuse"]},
+  {"id": "la_porte_du_boudoir", "sin": "luxure", "enemyIds": ["gardien_du_boudoir", "courtisane_masquee", "entremetteuse", "sirene_des_bains"]}
 ]

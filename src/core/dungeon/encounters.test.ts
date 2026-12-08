@@ -49,9 +49,8 @@ describe("encounters", () => {
   });
 
   it("un péché sans monstres retombe sur tous les monstres normaux", () => {
-    const empty = db.sins.find((sin) => ![...db.monsters.values()].some((m) => m.sin === sin.id))!;
-    expect(monsterPool(db, empty.id).length).toBe(monsterPool(db, undefined).length);
-    expect(generateEncounter(db, new Rng(1), 9, empty.id).length).toBeGreaterThan(0);
+    expect(monsterPool(db, "peche_inconnu").length).toBe(monsterPool(db, undefined).length);
+    expect(generateEncounter(db, new Rng(1), 9, "peche_inconnu").length).toBeGreaterThan(0);
   });
 
   it("place chaque monstre à ses positions : Mimique devant, Squelette mineur derrière", () => {

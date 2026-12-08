@@ -314,6 +314,26 @@ Tentations : l'arène sanglante, la forge des rancœurs, le tambour de guerre. V
 
 Tentations : le jardin du voisin, la galerie des visages, la lettre anonyme. Vices : Jaloux, Médisant, Insatisfait. Objets maudits : Bague volée, Visage d'emprunt (tirés dans la galerie des visages).
 
+### La Luxure (donjons 19 à 21) — phase 14 [À confirmer]
+
+**La Charmeresse** (boss du donjon 21) :
+- **Baiser** (15 de mana) : elle **charme** un héros pendant 2 tours.
+- **Charmé** : le héros se bat pour l'ennemi. Ses tours sont joués par l'IA : ses attaques visent ses alliés (jamais lui-même), ses soins vont aux ennemis. Les ennemis ne le visent plus. Comme l'étourdissement, le charme est lu au début de son tour, avant le décompte : 2 tours, ce sont 2 tours joués pour l'ennemi. Une **purification** le libère.
+- Le joueur protège donc ses soigneurs (une purification à portée), et peut éloigner ou laisser souffrir le héros charmé plutôt que de le frapper.
+- Autres compétences : Caresse d'épines (dégâts magiques), Parfum enivrant (zone, peut donner **Langueur** : −25 % de vitesse, −15 % de défense ; 5 de Corruption).
+- Sous 50 % de PV : Rage (4 tours). Inamovible.
+- Brique générique ajoutée : statut de type `charm`. Le ciblage lit le camp pour lequel une unité se bat (`fightsFor`), pas sa ligne. La Courtisane masquée peut aussi charmer (Œillade : 40 %, 1 tour).
+
+| Monstre | Rôle | Positions | Profil |
+|---|---|---|---|
+| Amant transi | Corps à corps | 1–2 | Étreinte désespérée, Baiser amer (Langueur). |
+| Courtisane masquée | Corps à corps, rapide | 1–2 | Dague de jarretière (saignement), Œillade (peut charmer 1 tour). |
+| Entremetteuse | Soutien | 2–3 | Philtre (soin), Ivresse (Rage sur un allié) ; coup d'éventail faible. |
+| Sirène des bains | Arrière, statuts | 3–4 | Chant langoureux (zone, Langueur), Appel des bains (tire d'une case). |
+| Gardien du boudoir | Tank | 1 | Grosse défense, vitesse 2 ; Masse dorée, Garde jalouse (Provocation sur lui-même). |
+
+Tentations : le boudoir entrouvert, les bains de musc, la lettre parfumée. Vices : Lascif, Volage, Possessif. Objets maudits : Ruban de soie, Masque de velours (tirés dans les bains de musc).
+
 ## 9. Hall
 
 - Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
@@ -521,3 +541,9 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Équilibrage de l'Envie** (`npm run sim -- --dungeons 18 --seeds 1200`). Renfort des monstres à 0 % par donjon, comme la Colère (`monsterStatsBySin` : 18, 18, 6, 6, 0, 0). Le Miroir : 440 PV, 13 d'AD et d'AP. Résultats, équipe de départ / équipe à 4 : donjon 16 à 77-80 %, donjon 17 à 83-84 %, donjon 18 (le Miroir) à 77-79 %. La ligne du boss compte tout le donjon : les stats du Miroir y pèsent peu, ses salles normales beaucoup. Le simulateur pose ses bienfaits sans tenir compte du Miroir et lui lance ses plus gros coups : un joueur qui en tient compte fera mieux.
 
 - [ ] **Intention du Reflet** : l'intention annoncée montre la compétence Reflet sans chiffre de dégâts, car la compétence rejouée peut changer avant son tour. À voir si l'on affiche la compétence retenue au moment de l'annonce.
+
+- [ ] **Équilibrage de la Luxure** (`npm run sim -- --dungeons 21 --seeds 1200`). Avec 0 % de renfort, comme l'Envie, la Luxure était trop facile (donjon 21 à 91-93 %) : le dernier péché doit être le plus dur. Renfort à **6 %** pour ce péché (`monsterStatsBySin` : 18, 18, 6, 6, 0, 0, 6). La Charmeresse : 470 PV, 15 d'AP, Baiser à 15 de mana. Résultats, équipe de départ / équipe à 4 : donjon 19 à 86-91 %, donjon 20 à 84-86 %, donjon 21 (la Charmeresse) à 75-79 %. Le simulateur ne purifie pas exprès un héros charmé : un joueur qui le fait fera mieux.
+
+- [ ] **Charme : ce que fait le héros charmé**. Option la plus simple retenue : l'IA ennemie joue son tour avec ses propres compétences (elle n'utilise pas les objets du sac). Il ne frappe jamais lui-même, et les ennemis ne le visent pas. Un coup d'un allié ne le libère pas ; seule une purification le fait.
+
+- [ ] **Tests des péchés vides** : les 7 péchés ont maintenant leur contenu. Les tests du repli (péché sans monstres, sans tentations, sans vices) utilisent un id de péché inconnu ou le Manoir (donjon 22).

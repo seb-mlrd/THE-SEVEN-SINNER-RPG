@@ -18,8 +18,7 @@ describe("tentations", () => {
   it("au moins 3 tentations de l'Avarice, tirées seulement dans leur péché", () => {
     expect([...db.temptations.values()].filter((t) => t.sin === "avarice").length).toBeGreaterThanOrEqual(3);
     expect(db.temptation(pickTemptation(db, new Rng(1), "avarice")!).sin).toBe("avarice");
-    const empty = db.sins.find((sin) => ![...db.temptations.values()].some((tp) => tp.sin === sin.id))!;
-    expect(pickTemptation(db, new Rng(1), empty.id)).toBeNull();
+    expect(pickTemptation(db, new Rng(1), "peche_inconnu")).toBeNull(); // un péché sans tentations
   });
 
   it("le gisant : or au run et Corruption au héros choisi", () => {

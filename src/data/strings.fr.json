@@ -478,5 +478,17 @@
   "tooltip.copyBuffs": "Prend les bienfaits de la cible",
   "tooltip.mimic": "Rejoue la dernière compétence reçue",
   "log.buffCopied": "{name} prend {status} à {target}",
-  "log.mimicked": "{name} vous rend {skill}"
+  "log.mimicked": "{name} vous rend {skill}",
+  "dungeon.luxure.1.name": "Le Salon de velours",
+  "dungeon.luxure.1.intro": "Des tentures pourpres, des coussins tièdes, des rires derrière chaque rideau. Personne ne vous menace. C'est bien ce qui inquiète.",
+  "dungeon.luxure.2.name": "Les Bains de musc",
+  "dungeon.luxure.2.intro": "La vapeur est si épaisse qu'on n'y voit pas à deux pas. On y entend chanter. On a envie d'avancer.",
+  "dungeon.luxure.3.name": "La Chambre de la Charmeresse",
+  "dungeon.luxure.3.intro": "Un lit immense, des voiles, et une silhouette qui vous attend depuis toujours. Elle connaît déjà vos noms.",
+  "status.short.charme": "CHA",
+  "status.short.langueur": "LAN",
+  "monster.boss_luxure.intro": "Elle se lève du lit sans hâte, et chaque héros croit qu'elle ne regarde que lui.\n« Pourquoi vous battre ? Restez. Tout ce que vous voulez est ici. »\nSon baiser charme un héros, qui se bat pour elle pendant 2 tours. Une purification le libère.",
+  "monster.boss_luxure.threshold": "Le masque de douceur se fissure. Dessous, quelque chose d'affamé vous regarde.",
+  "monster.boss_luxure.death": "« Vous auriez pu... être heureux... »\nElle s'effondre dans les voiles. Le parfum se dissipe, et la chambre n'est plus qu'une cave humide.",
+  "combat.charmedTurn": "{name} est charmé et se bat pour l'ennemi…"
 }

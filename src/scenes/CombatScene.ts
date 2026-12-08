@@ -263,7 +263,9 @@ export class CombatScene extends Phaser.Scene {
       this.updateHighlights(null);
       return;
     }
-    this.hint.setText(t("combat.enemyTurn", { name: this.name(this.cm.active!.uid) }));
+    // Un héros qui n'est pas au joueur est charmé : il joue pour l'ennemi.
+    const key = this.cm.active!.side === "hero" ? "combat.charmedTurn" : "combat.enemyTurn";
+    this.hint.setText(t(key, { name: this.name(this.cm.active!.uid) }));
     this.time.delayedCall(700, () => {
       this.cm.playAiTurn();
       this.afterAction();

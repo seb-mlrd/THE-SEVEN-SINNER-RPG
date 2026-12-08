@@ -55,11 +55,9 @@ describe("corruption", () => {
     expect(addCorruption(db, s, uid, 10).gained).toBe(0);
   });
 
-  it("péché sans vice : la jauge reste bloquée au seuil", () => {
+  it("sans vice à tirer (au-delà des 7 péchés) : la jauge reste bloquée au seuil", () => {
     const s = newGame(db, 4);
-    const empty = db.sins.findIndex((sin) => ![...db.vices.values()].some((v) => v.sin === sin.id));
-    expect(empty).toBeGreaterThanOrEqual(0); // un péché pas encore écrit
-    s.dungeon = db.rules.dungeonsPerSin * empty + 1;
+    s.dungeon = db.rules.dungeonsPerSin * db.sins.length + 1; // le Manoir, qui n'a pas de vices
     const r = addCorruption(db, s, s.party[0], max + 20);
     expect(r).toMatchObject({ vice: null, corruption: max });
   });

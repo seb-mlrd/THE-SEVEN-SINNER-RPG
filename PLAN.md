@@ -135,13 +135,13 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 - [x] Par péché : au moins un monstre de soutien (soigne ou protège) et un monstre de l'arrière qui pose des statuts, en plus des monstres de base — fait pour l'Avarice ; les autres péchés suivent avec leur boss
 - [x] Le Thésaurier revu (`DESIGN.md` § 8) : vol annoncé un tour à l'avance, appel de 2 Gobelins sous 50 % de PV ; déclencheur générique `onHpBelow` et effet `summon`, en données
 - [x] Quelques rencontres composées à la main, mêlées au tirage par budget de menace
-- [ ] Les 6 autres boss et leurs mécaniques, leurs monstres, leurs tentations et leurs vices, et l'équilibrage du budget de menace sur toute la progression
+- [x] Les 6 autres boss et leurs mécaniques, leurs monstres, leurs tentations et leurs vices, et l'équilibrage du budget de menace sur toute la progression
   - [x] Paresse : la Torpeur (statut permanent, Éveil en passant son tour, sommeil réparateur sous 50 %), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibrée au simulateur
   - [x] Gourmandise : l'Insatiable (Faim qui aspire les soins, Gavé qui la fait grandir, Engloutir qui dévore les consommables annoncés, Larves sous 50 %), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; renfort des monstres réglable par péché ; équilibrée au simulateur
   - [x] Orgueil : le Couronné (marque chaque round le héros qui a fait le plus de dégâts ; les ennemis le visent ; riposte contre lui), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibré au simulateur
   - [x] Colère : le Furieux (chaque coup reçu lui donne +8 % d'AD, jusqu'à 8 piles ; il faut frapper fort mais rarement), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibré au simulateur
   - [x] Envie : le Miroir (prend chaque round les bienfaits de l'équipe ; son Reflet rejoue la dernière compétence qu'on lui a lancée), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibré au simulateur
-  - [ ] Luxure
+  - [x] Luxure : la Charmeresse (son Baiser charme un héros, qui se bat pour elle pendant 2 tours ; une purification le libère), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibrée au simulateur
 
 ### Phase 15 — Profondeur
 - [ ] Critique, précision et esquive ; résistances aux statuts ; nouveaux héros

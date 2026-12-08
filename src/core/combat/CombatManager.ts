@@ -11,7 +11,7 @@ import type { EffectContext } from "./context";
 import { DamageTally, applyRules } from "./rules";
 import { applyEffects, returnStolenItems } from "./effects";
 import { describeIntent } from "./intents";
-import { tickStatuses } from "./statuses";
+import { hasCharm, tickStatuses } from "./statuses";
 import { previewSkill, type SkillPreview } from "./preview";
 import { affectedTargets, canSwap, canUseSkill, lineOf, positionOf, skillBlocker, validTargets, type Lines, type SkillBlocker } from "./targeting";
 import { TurnQueue } from "./TurnQueue";
@@ -53,6 +53,8 @@ export class CombatManager implements Lines {
   private readonly triggered = new Set<string>();
   private readonly tally = new DamageTally();
   private summoned = 0;
+  /** Unité charmée au début de son tour : elle joue pour l'autre camp jusqu'à la fin de ce tour, même si le charme vient d'expirer. */
+  private charmedActor: Character | null = null;
 
   constructor(opts: CombatOptions) {
     this.heroes = opts.heroes.filter((h) => h.alive);
@@ -127,9 +129,14 @@ export class CombatManager implements Lines {
       return action ? [describeIntent(this, e, action, this.ctx, (uid) => this.unit(uid))] : [];
     });
   }
-  /** Le tour courant attend-il une décision du joueur ? */
+  /** Le tour courant attend-il une décision du joueur ? Un héros charmé joue pour l'ennemi, avec l'IA. */
   isPlayerTurn(): boolean {
-    return this.phase === "AWAIT_ACTION" && this.active?.side === "hero";
+    return this.phase === "AWAIT_ACTION" && this.active?.side === "hero" && !this.isCharmed(this.active);
+  }
+
+  /** L'unité se bat-elle pour l'autre camp (statut de type « charm ») ? */
+  isCharmed(unit: Character): boolean {
+    return unit === this.charmedActor || hasCharm(unit, this.ctx);
   }
 
   /**
@@ -249,6 +256,7 @@ export class CombatManager implements Lines {
         }
         case "CHECK_END": {
           this.active = null;
+          this.charmedActor = null;
           if (this.heroes.length === 0 || this.enemies.length === 0) {
             this.result = this.heroes.length === 0 ? "defeat" : "victory";
             this.phase = "END";
@@ -268,7 +276,9 @@ export class CombatManager implements Lines {
   private beginTurn(unit: Character): boolean {
     this.active = unit;
     this.ctx.bus.emit("turn_started", { unitId: unit.uid });
+    const charmed = hasCharm(unit, this.ctx); // comme l'étourdissement : lu avant le décompte
     const { skipTurn } = tickStatuses(unit, this.ctx);
+    this.charmedActor = charmed ? unit : null;
     this.processDeaths();
     if (!unit.alive) return false;
     if (skipTurn) {

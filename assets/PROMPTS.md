@@ -1937,13 +1937,286 @@ Side view, everything stays on the same ground line.
 
 ---
 
-# À VENIR (après le MVP)
+# MONSTRES — Thème : Luxure (donjons 19 à 21)
 
-Le dernier péché : ses monstres thématiques et son boss (la Paresse, la Gourmandise, l'Orgueil, la Colère et l'Envie sont faits plus haut). Couleur d'accent à utiliser à la place de l'or terni :
+Couleur d'accent : **`dark rose pink`** à la place de l'or terni. Ambiance : salons de velours fanés, tentures pourpres, vapeur des bains, bougies, soie déchirée, dorures ternies. Les poses sont lentes, langoureuses, trop proches. Rien d'explicite : la séduction passe par les regards, les gestes et les tissus.
 
-| Péché | Boss | Couleur d'accent |
+## 41. Amant transi — corps à corps, positions 1-2
+
+Il a tout donné pour une nuit. Il étreint à étouffer (Étreinte désespérée) et ses baisers alourdissent (Baiser amer : Langueur).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a gaunt pale young man in a faded wedding coat with torn lace cuffs, a withered rose pinned to his chest,
+hollow lovesick eyes ringed with dark circles, arms reaching forward as if for an embrace, long dirty fingernails,
+a broken locket hanging around his neck, swaying yearning silhouette.
+Muted desaturated palette: faded ivory, dusty greys, dried petals, dark rose pink accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
 |---|---|---|
-| Luxure | La Charmeresse | `dark rose pink` |
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A gaunt lovesick young man performs a desperate embrace.
+He starts swaying, arms half raised.
+He opens his arms wide and lunges forward to the left,
+then he wraps his arms around the empty air in front of him and squeezes with all his strength,
+and he lets go and stumbles back into his swaying stance.
+Keep the exact same character design, proportions, colors and clothing in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A gaunt lovesick young man is struck by a blow from the left.
+He staggers back to the right, clutching the withered rose on his chest, petals falling,
+then he straightens and reaches forward again, returning to his swaying stance.
+Keep the exact same character design, proportions, colors and clothing in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 42. Courtisane masquée — corps à corps, rapide, positions 1-2
+
+Rapide et fragile ; une lame cachée (Dague de jarretière : saignement) et un regard qui fait oublier de quel côté on se bat (Œillade : peut charmer 1 tour).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a slender masked woman in a dark layered gown with a high lace collar, a black lace masquerade mask hiding the upper half of her face,
+a folding fan of black feathers in one hand, a thin stiletto dagger in the other, long gloves,
+a faint knowing smile, elegant poised silhouette.
+Muted desaturated palette: deep blacks, faded burgundy, tarnished silver, dark rose pink accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A slender masked woman performs a hidden dagger strike.
+She starts poised, the open fan held before her face.
+She lowers the fan slowly with a knowing look,
+then in one quick motion she darts forward to the left and stabs with the stiletto hidden behind the fan,
+and she steps back, raising the fan again, returning to her poised stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A slender masked woman is struck by a blow from the left.
+She turns away to the right, shielding her mask with her fan, her gown swirling,
+then she turns back with a cold smile and returns to her poised stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 43. Entremetteuse — soutien, positions 2-3
+
+Elle soigne ses alliés d'un philtre (Philtre) et les enivre (Ivresse : Rage) ; coup d'éventail faible.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a plump middle-aged woman in an overdecorated faded velvet dress, heavy makeup cracking on her face,
+a tall powdered wig with a wilted flower, a tray of small crystal vials of pink liquid in one hand,
+a steel-ribbed fan hanging from her wrist, a sly calculating smile, upright matronly silhouette.
+Muted desaturated palette: faded velvet reds, powdery greys, tarnished gold, dark rose pink accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) : coup d'éventail | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A plump overdressed matron strikes with her fan.
+She starts standing upright, holding her tray of vials.
+She snaps her steel-ribbed fan shut with a flick of the wrist,
+then she swings it down sharply in front of her to the left,
+and she opens it again with a sly smile and returns to her upright stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A plump overdressed matron is struck by a blow from the left.
+She totters back to the right, her vials clinking on the tray, her wig tilting,
+then she steadies her wig with an offended huff and returns to her upright stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 44. Sirène des bains — à l'arrière, pose des statuts, positions 3-4
+
+Elle chante dans la vapeur (Chant langoureux : zone, Langueur) et attire les héros vers elle (Appel des bains : tire d'une case).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a pale woman with long wet dark hair covering most of her body, wrapped in clinging grey silk veils,
+the lower half of her body hidden in a curling mist of steam, her mouth open in a silent song,
+empty glassy eyes, thin arms beckoning, eerie drifting silhouette.
+Muted desaturated palette: wet greys, pale skin, cold steam whites, dark rose pink accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom : flotte dans la vapeur, cheveux qui ondulent | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A pale woman wrapped in veils sings a languid song.
+She starts drifting in her mist.
+She tilts her head back and opens her mouth wide, faint dark rose pink ripples of sound spreading toward the left,
+her arms slowly beckoning forward,
+then the ripples fade and she returns to her drifting pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, she stays at the same height in her mist.
+```
+
+**Coup reçu :**
+```
+A pale woman wrapped in veils is struck by a blow from the left.
+Her body ripples like a reflection in water and the mist around her scatters to the right,
+then the mist gathers again and she returns to her drifting pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, she stays at the same height in her mist.
+```
+
+## 45. Gardien du boudoir — corps à corps, tank, position 1
+
+Une montagne de chair enchaînée à la porte de sa maîtresse. Grosse défense, très lent (Masse dorée ; Garde jalouse : Provocation sur lui-même).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a towering bald brute in a faded silk loincloth and a gilded iron collar chained to a heavy door ring,
+his massive body covered with old gold body paint now flaking off, a huge gilded mace in his hands,
+a blank devoted stare, enormous immovable silhouette.
+Muted desaturated palette: dusky skin, flaking gold, faded crimson silk, dark rose pink accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom : respire lourdement, la chaîne qui pend | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A towering chained brute swings his gilded mace.
+He starts standing heavily, the mace held across his body, his chain hanging.
+He slowly raises the mace high over his shoulder, the chain clinking,
+then brings it down in a crushing blow in front of him to the left,
+and he slowly lifts it back across his body and returns to his heavy stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A towering chained brute is struck by a blow from the left.
+He barely moves, flakes of gold paint fall from his chest, his chain rattles,
+then he plants his feet and returns to his heavy stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+---
+
+# BOSS — Luxure
+
+## 46. La Charmeresse — Luxure (donjon 21)
+
+Taille : la plus grande disponible. Canvas des animations : agrandir au maximum.
+
+Sa règle : son Baiser charme un héros, qui se bat pour elle pendant 2 tours (il frappe ses alliés et la soigne). Une purification le libère. Sous 50 % de PV, elle entre en rage.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a tall gracefully beautiful woman in a flowing gown of torn dark rose silk and sheer black veils, a long train trailing behind her,
+pale porcelain skin with faint cracks like an old doll, long dark hair woven with wilted roses and thorns,
+a half-veiled face with a gentle sorrowful smile, one gloved hand extended invitingly, the other holding a thorned rose,
+a faint perfumed mist curling around her, elegant and dangerous silhouette, embodiment of the sin of Lust.
+Muted desaturated palette: porcelain whites, deep blacks, faded crimson, dominant dark rose pink accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon. Elegant, not revealing.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) : Caresse d'épines | [ ] |
+| **Baiser** (mécanique) | Custom (prompt ci-dessous) — jouée quand elle charme un héros | [ ] |
+| Coup reçu | Custom, ou flash rose dans Phaser | [ ] |
+| Mort | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A tall elegant woman in torn rose silk stands gracefully in place,
+her veils and the train of her gown drifting slowly, the perfumed mist curling around her,
+she slowly turns the thorned rose between her gloved fingers with a gentle smile.
+She does not move from her spot. The motion is slow, graceful and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A tall elegant woman in torn rose silk performs a caress of thorns.
+She starts standing gracefully, the thorned rose in her hand.
+She extends her gloved hand slowly toward the left as if to caress a face,
+then thorny vines lash out from her fingertips toward the left with a flash of dark rose pink,
+and she withdraws her hand and returns to her graceful stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Baiser :**
+```
+A tall elegant woman in torn rose silk blows a charming kiss.
+She starts standing gracefully.
+She lifts her veil slightly, brings her gloved fingertips to her lips,
+then blows a kiss toward the left, a swirl of dark rose pink mist and petals drifting away from her hand,
+and she lowers her veil with a gentle smile and returns to her graceful stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Mort :**
+```
+A tall elegant woman in torn rose silk dies.
+The cracks across her porcelain skin spread, the roses in her hair wither and fall,
+she sinks slowly to her knees in a pool of silk, her gentle smile fading,
+and she collapses gracefully onto her side among the falling petals and lies still as the mist disperses.
+Keep the exact same character design, colors and details while she collapses.
+Side view, everything stays on the same ground line.
+```
+
+---
+
+# À VENIR
+
+Les 7 péchés ont leurs monstres et leurs boss. Reste le Manoir final et son boss, pas encore conçus (`DESIGN.md`, `PLAN.md` phase 16).
 
 ---
 
@@ -1959,4 +2232,5 @@ Le dernier péché : ses monstres thématiques et son boss (la Paresse, la Gourm
 | 2026-12-08 | Monstres de l'Orgueil, Le Couronné | — | prompts ajoutés (phase 14) | — |
 | 2026-12-08 | Monstres de la Colère, Le Furieux | — | prompts ajoutés (phase 14) | — |
 | 2026-12-08 | Monstres de l'Envie, Le Miroir | — | prompts ajoutés (phase 14) | — |
+| 2026-12-08 | Monstres de la Luxure, La Charmeresse | — | prompts ajoutés (phase 14) | — |
 | | | | | |

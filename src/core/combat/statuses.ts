@@ -37,6 +37,11 @@ export function isStunned(unit: Character, ctx: EffectContext): boolean {
   return unit.combat.statuses.some((s) => ctx.db.status(s.dataId).kind === "stun");
 }
 
+/** Charmé : il se bat pour l'autre camp (ses tours sont joués par l'IA). */
+export function hasCharm(unit: Character, ctx: EffectContext): boolean {
+  return unit.combat.statuses.some((s) => ctx.db.status(s.dataId).kind === "charm");
+}
+
 export function isTaunting(unit: Character, ctx: EffectContext): boolean {
   return unit.combat.statuses.some((s) => ctx.db.status(s.dataId).kind === "taunt");
 }
