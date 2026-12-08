@@ -15,5 +15,9 @@
   {"id": "la_garde_d_honneur", "sin": "orgueil", "enemyIds": ["chevalier_vaniteux", "chevalier_vaniteux", "herault_couronne", "juge_d_argent"]},
   {"id": "le_tribunal", "sin": "orgueil", "enemyIds": ["duelliste_dechu", "herault_couronne", "juge_d_argent", "juge_d_argent"]},
   {"id": "la_galerie_des_gloires", "sin": "orgueil", "enemyIds": ["statue_de_gloire", "duelliste_dechu", "herault_couronne"]},
-  {"id": "le_duel", "sin": "orgueil", "enemyIds": ["duelliste_dechu", "duelliste_dechu", "juge_d_argent"]}
+  {"id": "le_duel", "sin": "orgueil", "enemyIds": ["duelliste_dechu", "duelliste_dechu", "juge_d_argent"]},
+  {"id": "la_meute", "sin": "colere", "enemyIds": ["molosse_enrage", "molosse_enrage", "incendiaire"]},
+  {"id": "les_fanatiques", "sin": "colere", "enemyIds": ["ecorche_furieux", "ecorche_furieux", "pretre_de_la_rage", "incendiaire"]},
+  {"id": "la_forge", "sin": "colere", "enemyIds": ["colosse_de_braise", "molosse_enrage", "pretre_de_la_rage"]},
+  {"id": "l_emeute", "sin": "colere", "enemyIds": ["ecorche_furieux", "molosse_enrage", "incendiaire", "incendiaire"]}
 ]

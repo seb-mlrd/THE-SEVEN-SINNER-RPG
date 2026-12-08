@@ -28,5 +28,8 @@
     "modifiers": [{ "stat": "maxHp", "type": "flat", "value": 6 }, { "stat": "maxMana", "type": "flat", "value": -6 }] },
   {"id": "vaniteux", "name": "Vaniteux", "sin": "orgueil", "description": "Il frappe pour être vu, et oublie de parer.", "modifiers": [{"stat": "ad", "type": "flat", "value": 3}, {"stat": "defense", "type": "flat", "value": -3}]},
   {"id": "hautain", "name": "Hautain", "sin": "orgueil", "description": "Il ne s'abaisse plus à courir ; les sorts glissent sur son dédain.", "modifiers": [{"stat": "magicRes", "type": "flat", "value": 4}, {"stat": "speed", "type": "flat", "value": -2}]},
-  {"id": "orgueilleux", "name": "Orgueilleux", "sin": "orgueil", "description": "Sa magie enfle avec son ego ; son corps, lui, n'a pas suivi.", "modifiers": [{"stat": "ap", "type": "flat", "value": 3}, {"stat": "maxHp", "type": "flat", "value": -8}]}
+  {"id": "orgueilleux", "name": "Orgueilleux", "sin": "orgueil", "description": "Sa magie enfle avec son ego ; son corps, lui, n'a pas suivi.", "modifiers": [{"stat": "ap", "type": "flat", "value": 3}, {"stat": "maxHp", "type": "flat", "value": -8}]},
+  {"id": "irascible", "name": "Irascible", "sin": "colere", "description": "Il frappe le premier, toujours ; et ne se protège plus des sorts.", "modifiers": [{"stat": "speed", "type": "flat", "value": 2}, {"stat": "magicRes", "type": "flat", "value": -3}]},
+  {"id": "brutal", "name": "Brutal", "sin": "colere", "description": "Ses poings parlent avant lui ; sa magie, elle, se tait.", "modifiers": [{"stat": "ad", "type": "flat", "value": 3}, {"stat": "ap", "type": "flat", "value": -3}]},
+  {"id": "rancunier", "name": "Rancunier", "sin": "colere", "description": "Il encaisse tout et n'oublie rien ; il ne se presse que pour se venger.", "modifiers": [{"stat": "maxHp", "type": "flat", "value": 8}, {"stat": "speed", "type": "flat", "value": -1}]}
 ]

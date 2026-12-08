@@ -1385,13 +1385,287 @@ Side view, everything stays on the same ground line.
 
 ---
 
+# MONSTRES — Thème : Colère (donjons 13 à 15)
+
+Couleur d'accent : **`burning crimson red`** à la place de l'or terni. Ambiance : fosses de combat, forges, braises, fumée, chaînes, sable taché de sang. Les poses sont tendues, penchées en avant, prêtes à frapper.
+
+## 29. Écorché furieux — corps à corps, positions 1-2
+
+Un combattant de fosse à la peau arrachée. Il frappe sans réfléchir (Coup rageur) et s'enrage lui-même (Hurlement : Rage).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a gaunt pit fighter whose skin has been flayed in strips, raw red muscle showing on his arms and chest,
+crude iron shackles still hanging from his wrists with broken chains, a jagged cleaver in one hand,
+bared teeth, bulging furious eyes, hunched forward aggressive silhouette.
+Muted desaturated palette: dried blood browns, ash greys, rusted iron, burning crimson red accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A flayed pit fighter performs a furious cleaver blow.
+He starts hunched forward, the cleaver held low, chains swinging from his wrists.
+He raises the cleaver high above his head with a scream,
+then he brings it down hard in front of him to the left, his whole body following the blow,
+and he straightens back into his hunched stance, panting.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A flayed pit fighter is struck by a blow from the left.
+He staggers back to the right, then immediately lunges his head forward with a roar of rage,
+and returns to his hunched stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 30. Molosse enragé — corps à corps, rapide, positions 1-2 (Character Type : Custom)
+
+Un chien de combat rapide et fragile ; il mord pour faire saigner (Morsure sauvage) ou déchirer (Croc déchirant).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different creature:
+a huge emaciated war mastiff with a spiked iron collar and a broken chain, patches of fur torn away showing scars,
+foam dripping from its jaws, red glowing eyes, hackles raised, low crouching four-legged silhouette.
+Muted desaturated palette: dirty greys, dark browns, rusted iron, burning crimson red accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom : grogne en place, flancs qui se soulèvent | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A huge war mastiff performs a savage bite.
+It starts crouched low, growling, its chain dragging on the ground.
+It springs forward to the left with its jaws wide open,
+snaps them shut violently and shakes its head from side to side,
+then it jumps back to its crouching position.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, paws stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A huge war mastiff is struck by a blow from the left.
+It yelps and skids back to the right, then lowers its head and growls even louder,
+and returns to its crouching position.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, paws stay on the same ground line.
+```
+
+## 31. Prêtre de la rage — soutien, positions 2-3
+
+Il prêche la vengeance (Sermon ardent : Rage sur un allié), referme les plaies au fer rouge (Cautérisation : soin) ; coup d'encensoir faible.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a fanatical priest in a scorched black cassock, a red stole embroidered with flames, a shaved scarred head,
+an iron censer on a chain spewing thick red smoke in one hand, a branding iron glowing at his belt,
+mouth open mid-sermon, one fist raised, zealous upright silhouette.
+Muted desaturated palette: charred blacks, ash greys, dull bronze, burning crimson red accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) : coup d'encensoir | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A fanatical priest swings his censer.
+He starts standing upright, the smoking censer hanging from its chain.
+He whirls the censer in a wide circle above his head, trailing red smoke,
+then he slams it forward to the left on the end of its chain,
+and he pulls it back and returns to his preaching stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A fanatical priest is struck by a blow from the left.
+He reels back to the right, clutching his chest, his censer swinging wildly,
+then he raises his fist again and returns to his preaching stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 32. Incendiaire — à l'arrière, pose des statuts, positions 3-4
+
+Il met le feu (Brandon : brûlure) et attise la colère des héros (Invective : Emporté, +20 % d'attaque mais −30 % de défense).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a thin hooded arsonist in a soot-covered rag coat, a burn-scarred face half hidden by a scarf,
+a flaming torch in one hand and a clay pot of burning pitch in the other, bottles of oil hanging from his belt,
+a wild grin, wiry crouched silhouette.
+Muted desaturated palette: soot blacks, ash greys, dirty browns, burning crimson red and ember accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A hooded arsonist throws a pot of burning pitch.
+He starts crouched, the torch in one hand and the clay pot in the other.
+He lights the pot with the torch, it bursts into flame,
+then he hurls it in a high arc to the left,
+and he steps back and returns to his crouched stance, grinning.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A hooded arsonist is struck by a blow from the left.
+He stumbles back to the right, nearly dropping his torch, sparks scattering,
+then he catches it and returns to his crouched stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 33. Colosse de braise — corps à corps, tank, position 1
+
+Un géant de fonte et de charbon, lent et massif (Poing brûlant : brûlure, Onde de choc : zone, peut repousser).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a towering brute made of cracked black cast iron and coal, glowing embers visible through the cracks in his body,
+huge anvil-like fists, a furnace grate where his chest should be, smoke rising from his shoulders,
+a small head sunk between enormous shoulders, massive heavy silhouette.
+Muted desaturated palette: black iron, charcoal greys, ash, glowing burning crimson red embers.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom : braises qui pulsent, fumée qui monte | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A towering iron and coal brute performs a burning punch.
+He starts standing heavily, embers pulsing in his cracks.
+He slowly draws one huge fist back, it glows brighter and brighter,
+then he swings it forward to the left in a crushing punch with a burst of sparks,
+and he slowly returns to his heavy stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A towering iron and coal brute is struck by a blow from the left.
+He barely moves, a shower of sparks and ash bursts from his cracks,
+then the embers flare up angrily and he settles back into his heavy stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+---
+
+# BOSS — Colère
+
+## 34. Le Furieux — Colère (donjon 15)
+
+Taille : la plus grande disponible. Canvas des animations : agrandir au maximum.
+
+Sa règle : chaque coup qu'il reçoit lui donne une pile de Colère montante (+8 % d'attaque, jusqu'à 8 piles, pour tout le combat). Il faut le frapper fort mais rarement. Sous 50 % de PV, il entre en rage.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a gigantic berserker warlord, his bare torso covered in old scars and fresh wounds that never closed,
+a broken iron helm fused to his skull, a burning crimson glow in his eyes and in the cracks of his skin,
+an enormous jagged two-handed axe dragging behind him, broken chains and trophies of past enemies hanging from his belt,
+veins swollen, smoke rising from his shoulders, hulking forward-leaning silhouette, embodiment of the sin of Wrath.
+Muted desaturated palette: ash greys, scorched blacks, dried blood browns, dominant burning crimson red accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) : Déferlement | [ ] |
+| **Enragement** (mécanique) | Custom (prompt ci-dessous) — jouée quand il gagne une pile de Colère montante | [ ] |
+| Coup reçu | Custom, ou flash rouge dans Phaser | [ ] |
+| Mort | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A gigantic berserker warlord stands in place, breathing heavily, his shoulders rising and falling,
+his huge axe resting on the ground beside him, smoke curling from his shoulders, his glowing eyes fixed ahead.
+He does not move from his spot. The motion is heavy, tense and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A gigantic berserker warlord unleashes a devastating axe blow.
+He starts standing, breathing heavily, the axe resting beside him.
+He heaves the huge axe up over his shoulder with both hands, roaring,
+then brings it down in a wide, crushing diagonal swing in front of him to the left, sparks flying where it hits the ground,
+and he drags the axe back and returns to his heavy stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Enragement :**
+```
+A gigantic berserker warlord grows angrier.
+He starts standing, breathing heavily.
+He throws his head back and roars, his veins swelling, the crimson glow in his eyes and cracks flaring brighter,
+a burst of embers and smoke rising around him,
+then he lowers his head and returns to his heavy stance, glowing slightly brighter than before.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Mort :**
+```
+A gigantic berserker warlord dies.
+He staggers, still trying to raise his axe, then it slips from his hands and falls,
+he drops to one knee, the crimson glow in his eyes and cracks slowly fading to grey ash,
+and he collapses forward and lies still, smoke rising from his body.
+Keep the exact same character design, colors and details while he collapses.
+Side view, everything stays on the same ground line.
+```
+
+---
+
 # À VENIR (après le MVP)
 
-Les 3 autres péchés : leurs monstres thématiques et leurs boss (la Paresse, la Gourmandise et l'Orgueil sont faits plus haut). Couleur d'accent à utiliser à la place de l'or terni :
+Les 2 autres péchés : leurs monstres thématiques et leurs boss (la Paresse, la Gourmandise, l'Orgueil et la Colère sont faits plus haut). Couleur d'accent à utiliser à la place de l'or terni :
 
 | Péché | Boss | Couleur d'accent |
 |---|---|---|
-| Colère | Le Furieux | `burning crimson red` |
 | Envie | Le Miroir | `poisonous dark green` |
 | Luxure | La Charmeresse | `dark rose pink` |
 
@@ -1407,4 +1681,5 @@ Les 3 autres péchés : leurs monstres thématiques et leurs boss (la Paresse, l
 | 2026-12-07 | Monstres de la Paresse, La Torpeur | — | prompts ajoutés (phase 14) | — |
 | 2026-12-08 | Monstres de la Gourmandise, L'Insatiable | — | prompts ajoutés (phase 14) | — |
 | 2026-12-08 | Monstres de l'Orgueil, Le Couronné | — | prompts ajoutés (phase 14) | — |
+| 2026-12-08 | Monstres de la Colère, Le Furieux | — | prompts ajoutés (phase 14) | — |
 | | | | | |

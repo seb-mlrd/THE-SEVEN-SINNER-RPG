@@ -94,6 +94,7 @@ const handlers: { [K in EffectType]: Handler<K> } = {
     const amount = damageAmount(effect, source, target);
     target.combat.hp = Math.max(0, target.combat.hp - amount);
     ctx.bus.emit("damage", { sourceId: source.uid, targetId: target.uid, amount, damageType: effect.damageType });
+    if (amount > 0) onDamaged(target, ctx);
     riposte(target, source, ctx);
   }),
 
@@ -150,6 +151,14 @@ const handlers: { [K in EffectType]: Handler<K> } = {
     ctx.bus.emit("corruption_gained", { targetId: target.uid, amount: effect.amount });
   },
 };
+
+// ─── Réactions aux coups ─────────────────────────────────────────
+
+/** Un coup qui touche (pas un dégât sur la durée) : les statuts du porteur réagissent, s'il est encore debout. */
+function onDamaged(target: Character, ctx: EffectContext): void {
+  if (!target.alive) return;
+  for (const s of [...target.combat.statuses]) applyEffects(ctx.db.status(s.dataId).onDamaged ?? [], target, target, ctx);
+}
 
 // ─── Riposte ─────────────────────────────────────────────────────
 

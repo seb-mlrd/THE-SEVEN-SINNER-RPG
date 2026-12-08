@@ -139,7 +139,8 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
   - [x] Paresse : la Torpeur (statut permanent, Éveil en passant son tour, sommeil réparateur sous 50 %), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibrée au simulateur
   - [x] Gourmandise : l'Insatiable (Faim qui aspire les soins, Gavé qui la fait grandir, Engloutir qui dévore les consommables annoncés, Larves sous 50 %), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; renfort des monstres réglable par péché ; équilibrée au simulateur
   - [x] Orgueil : le Couronné (marque chaque round le héros qui a fait le plus de dégâts ; les ennemis le visent ; riposte contre lui), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibré au simulateur
-  - [ ] Colère, Envie, Luxure
+  - [x] Colère : le Furieux (chaque coup reçu lui donne +8 % d'AD, jusqu'à 8 piles ; il faut frapper fort mais rarement), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibré au simulateur
+  - [ ] Envie, Luxure
 
 ### Phase 15 — Profondeur
 - [ ] Critique, précision et esquive ; résistances aux statuts ; nouveaux héros

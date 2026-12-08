@@ -97,6 +97,7 @@ export interface StatusEffectData {   // la définition, dans statuses.json
   healSiphon?: { percent: number; onSiphon?: Effect[] };
   // Quand le porteur subit des dégâts d'un adversaire (portant `against`, s'il est donné), ces effets frappent l'attaquant (le Couronné)
   riposte?: { effects: Effect[]; against?: StatusId };
+  onDamaged?: Effect[];      // appliqués à son porteur chaque fois qu'un coup le touche (pas les dégâts sur la durée) : le Furieux s'enrage
   description?: string;      // explication affichée au survol de l'unité qui le porte
 }
 

@@ -122,6 +122,7 @@ export function validateData(raw: RawData): string[] {
     checkEffects(`statut ${status.id}`, status.onPass);
     checkEffects(`statut ${status.id}`, status.healSiphon?.onSiphon);
     checkEffects(`statut ${status.id}`, status.riposte?.effects);
+    checkEffects(`statut ${status.id}`, status.onDamaged);
     if (status.riposte?.against && !statusIds.has(status.riposte.against)) errors.push(`statut ${status.id} : riposte contre un statut inconnu "${status.riposte.against}"`);
     if (status.healSiphon && (status.healSiphon.percent <= 0 || status.healSiphon.percent > 100)) errors.push(`statut ${status.id} : healSiphon.percent hors de ]0, 100]`);
   }

@@ -274,6 +274,25 @@ Tentations : le banquet abandonné, le garde-manger scellé, le chaudron. Vices 
 
 Tentations : le trône vide, la galerie des portraits, la statue du vainqueur. Vices : Vaniteux, Hautain, Orgueilleux. Objets maudits : Couronne usurpée, Miroir de poche (tirés sur le trône vide).
 
+### La Colère (donjons 13 à 15) — phase 14 [À confirmer]
+
+**Le Furieux** (boss du donjon 15) :
+- **Fureur** (permanent, posé au début du combat) : chaque coup qui le touche lui donne une pile de **Colère montante** (+8 % d'AD par pile, 8 piles au plus, pour tout le combat). Une attaque de zone compte une fois par cible touchée ; les dégâts sur la durée (brûlure, saignement, poison) ne comptent pas.
+- Le joueur doit donc frapper **fort mais rarement** : regrouper ses dégâts sur peu de gros coups, préférer les dégâts sur la durée, et éviter les petites attaques multiples.
+- Compétences : Déferlement (gros coup physique), Carnage (zone, 5 de Corruption), Provocation brutale (coup léger qui peut rendre **Emporté** : +20 % d'attaque, −30 % de défense).
+- Sous 50 % de PV : Rage (4 tours). Inamovible.
+- Brique générique ajoutée : `onDamaged` sur les statuts (effets appliqués au porteur à chaque coup reçu de plus de 0 dégât).
+
+| Monstre | Rôle | Positions | Profil |
+|---|---|---|---|
+| Écorché furieux | Corps à corps | 1–2 | Coup rageur ; Hurlement (Rage sur lui-même). |
+| Molosse enragé | Corps à corps, rapide | 1–2 | Morsure sauvage (saignement), Croc déchirant. |
+| Prêtre de la rage | Soutien | 2–3 | Sermon ardent (Rage sur un allié), Cautérisation (soin) ; coup d'encensoir faible. |
+| Incendiaire | Arrière, statuts | 3–4 | Brandon (brûlure), Invective (Emporté) ; coup de torche. |
+| Colosse de braise | Tank | 1 | Gros PV, vitesse 2 ; Poing brûlant (brûlure), Onde de choc (zone, peut repousser). |
+
+Tentations : l'arène sanglante, la forge des rancœurs, le tambour de guerre. Vices : Irascible, Brutal, Rancunier. Objets maudits : Gantelet de rage, Masque de fureur.
+
 ## 9. Hall
 
 - Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
@@ -473,3 +492,7 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Équilibrage de la Gourmandise et courbe des monstres** (`npm run sim -- --dungeons 9 --seeds 300`). Avec +18 % de stats par donjon sans fin, les donjons 7 et 8 tombaient à 36-56 % même avec d'autres monstres : les héros ne suivent plus. Nouveau réglage `threat.monsterStatsBySin` : le taux de renfort par donjon est donné par péché (18, 18, puis 6 pour la Gourmandise ; les péchés suivants reprennent 18 tant qu'ils ne sont pas réglés). Résultats, équipe de départ / équipe à 4 : donjon 7 à 89-90 %, donjon 8 à 82-84 %, l'Insatiable à 78-79 %. Le simulateur n'achète rien au Colporteur (plus de 600 or inutilisés au donjon 9) : un joueur réel est plus fort. **À revoir** quand les 7 péchés seront écrits : la courbe complète jusqu'au donjon 21.
 
 - [ ] **Équilibrage de l'Orgueil** (`npm run sim -- --dungeons 12 --seeds 300`). Renfort des monstres à 6 % par donjon, comme la Gourmandise (`monsterStatsBySin` : 18, 18, 6, 6). Résultats, équipe de départ / équipe à 4 : donjon 10 à 84-87 %, donjon 11 à 92-97 %, le Couronné à 76 %. Le simulateur ne sait pas jouer la marque (le héros marqué continue de frapper et prend chaque riposte) : un joueur qui la contourne fera mieux.
+
+- [ ] **Équilibrage de la Colère** (`npm run sim -- --dungeons 15 --seeds 600`). Les monstres de la Colère ont déjà de fortes stats de base : le renfort par donjon est mis à **0 %** pour ce péché (`monsterStatsBySin` : 18, 18, 6, 6, 0) ; le passer de 6 à 0 ne change que de quelques points. Le Furieux a 430 PV. Résultats, équipe de départ / équipe à 4 : donjon 13 à 81-83 %, donjon 14 à 84 %, le Furieux à 79-80 %. Les donjons normaux restent un peu sous la cible de 85 % ; le simulateur n'achète rien et frappe sans tenir compte de la Fureur, un joueur réel fera mieux.
+
+- [ ] **Un coup fait toujours au moins 1 dégât** : la Fureur se déclenche donc à chaque coup qui touche, même très faible. Aucune attaque à 0 dégât n'existe aujourd'hui.

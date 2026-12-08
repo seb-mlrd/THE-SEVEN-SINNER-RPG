@@ -451,5 +451,17 @@
   "bestiary.roundStart.allies": "À chaque round, sur ses alliés : {effects}",
   "bestiary.roundStart.foes": "À chaque round, sur toute l'équipe : {effects}",
   "bestiary.roundStart.topDamageFoe": "À chaque round, sur le héros qui a fait le plus de dégâts : {effects}",
-  "bestiary.combatStart.topDamageFoe": "Dès le début du combat, sur le héros le plus dangereux : {effects}"
+  "bestiary.combatStart.topDamageFoe": "Dès le début du combat, sur le héros le plus dangereux : {effects}",
+  "dungeon.colere.1.name": "Les Fosses de combat",
+  "dungeon.colere.1.intro": "Le sable des fosses n'a jamais séché. On entend encore la foule, quelque part, qui réclame du sang.",
+  "dungeon.colere.2.name": "La Forge des Rancœurs",
+  "dungeon.colere.2.intro": "Chaque marteau bat un nom. Chaque nom est une offense qui n'a jamais été pardonnée.",
+  "dungeon.colere.3.name": "Le Cœur du Brasier",
+  "dungeon.colere.3.intro": "La chaleur est insoutenable. Au centre, quelque chose hurle, et ne s'arrête pas pour reprendre son souffle.",
+  "status.short.emporte": "EMP",
+  "status.short.fureur": "FUR",
+  "status.short.colere_montante": "COL",
+  "monster.boss_colere.intro": "Une silhouette massive se retourne, couverte de cicatrices fraîches.\n« Encore une insulte. ENCORE UNE. »\nChaque coup qu'il reçoit l'enrage : frappez fort, mais rarement.",
+  "monster.boss_colere.threshold": "Le Furieux rugit à s'en briser la voix. Ses yeux ne voient plus que du rouge.",
+  "monster.boss_colere.death": "« Je... n'ai pas... fini... »\nIl tombe les poings encore serrés. Le brasier, autour de lui, s'éteint d'un coup."
 }
