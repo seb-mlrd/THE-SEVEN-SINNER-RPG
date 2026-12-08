@@ -8,6 +8,7 @@ import { Rng } from "./rng";
 import { collectGold, collectItem, healParty, recruitHero } from "./rooms";
 import {
   accessibleNodes, combatRewards, combatSetup, completeRoom, failRun, finishDungeon, roomContent, runMap, startRun, storeCombatResult,
+  monsterScaling,
 } from "./run";
 
 const db = getDb();
@@ -132,5 +133,13 @@ describe("run", () => {
     expect(first.getStat("maxHp")).toBe(db.monster("gobelin_thesauriseur").baseStats.maxHp);
     expect(third.getStat("maxHp")).toBe(Math.round(first.getStat("maxHp") * factor));
     expect(third.combat.hp).toBe(third.getStat("maxHp"));
+  });
+
+  it("le renfort des monstres suit le taux de chaque péché", () => {
+    const per = db.rules.dungeonsPerSin;
+    const rate = (d: number) => db.rules.threat.monsterStatsBySin?.[Math.ceil(d / per) - 1] ?? db.rules.threat.monsterStatsPerDungeon;
+    const expected = Array.from({ length: 3 * per - 1 }, (_, i) => rate(i + 2)).reduce((a, b) => a + b, 0);
+    expect(monsterScaling(db, 3 * per)[0].value).toBe(expected);
+    expect(monsterScaling(db, 1)).toEqual([]);
   });
 });

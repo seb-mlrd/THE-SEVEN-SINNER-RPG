@@ -91,7 +91,10 @@ export function roomContent(db: Db, state: GameState, nodeId: string): RoomConte
 
 /** Les monstres gagnent en PV, AD et AP de donjon en donjon, pour suivre les niveaux des héros. */
 export function monsterScaling(db: Db, dungeon: number): StatModifier[] {
-  const value = db.rules.threat.monsterStatsPerDungeon * (dungeon - 1);
+  // Chaque donjon après le premier ajoute le taux de son péché : la courbe peut ralentir plus loin dans le jeu.
+  const { monsterStatsPerDungeon: base, monsterStatsBySin: bySin } = db.rules.threat;
+  let value = 0;
+  for (let d = 2; d <= dungeon; d++) value += bySin?.[Math.ceil(d / db.rules.dungeonsPerSin) - 1] ?? base;
   if (value <= 0) return [];
   return (["maxHp", "ad", "ap"] as const).map((stat) => ({ stat, type: "percent", value }));
 }

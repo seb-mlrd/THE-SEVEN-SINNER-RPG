@@ -3,6 +3,7 @@ import type { Character } from "../Character";
 import type { StatusEffectData } from "../types";
 import type { EffectContext } from "./context";
 import { computeDamage } from "./damage";
+import { receiveHeal } from "./effects";
 
 /**
  * Pose un statut. Cumulable : +1 pile jusqu'à maxStacks, la durée repart et la puissance devient celle du dernier lanceur.
@@ -56,9 +57,7 @@ export function tickStatuses(unit: Character, ctx: EffectContext): { skipTurn: b
       unit.combat.hp = Math.max(0, unit.combat.hp - dmg);
       ctx.bus.emit("damage", { sourceId: s.sourceId, targetId: unit.uid, amount: dmg, damageType: type, statusId: s.dataId });
     } else if (data.kind === "hot" && amount > 0) {
-      const healed = Math.min(Math.round(amount), unit.getStat("maxHp") - unit.combat.hp);
-      unit.combat.hp += healed;
-      ctx.bus.emit("heal", { sourceId: s.sourceId, targetId: unit.uid, amount: healed, statusId: s.dataId });
+      receiveHeal(unit, Math.round(amount), s.sourceId, ctx, s.dataId);
     }
     if (!data.permanent) s.turnsLeft--;
   }

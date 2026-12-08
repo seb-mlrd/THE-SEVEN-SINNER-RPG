@@ -99,8 +99,9 @@ export function validateData(raw: RawData): string[] {
   const itemIds = ids(raw.items), statusIds = ids(raw.statuses), skillIds = ids(raw.skills);
   const heroIds = ids(raw.heroes), monsterIds = ids(raw.monsters);
 
-  const checkEffects = (where: string, effects: Effect[] | undefined) => {
+  const checkEffects = (where: string, effects: Effect[] | undefined): void => {
     for (const e of effects ?? []) {
+      if (e.type === "devourItem") checkEffects(where, e.onDevour);
       if (e.type === "applyStatus" && !statusIds.has(e.statusId)) errors.push(`${where} : statut inconnu "${e.statusId}"`);
       if (e.type === "summon" && !raw.monsters.some((m) => m.id === e.monsterId)) errors.push(`${where} : monstre appelé inconnu "${e.monsterId}"`);
     }
@@ -117,7 +118,11 @@ export function validateData(raw: RawData): string[] {
     if (item.onCombatStart && !item.slot) errors.push(`objet ${item.id} : onCombatStart demande un équipement`);
   }
   for (const skill of raw.skills) checkEffects(`compétence ${skill.id}`, skill.effects);
-  for (const status of raw.statuses) checkEffects(`statut ${status.id}`, status.onPass);
+  for (const status of raw.statuses) {
+    checkEffects(`statut ${status.id}`, status.onPass);
+    checkEffects(`statut ${status.id}`, status.healSiphon?.onSiphon);
+    if (status.healSiphon && (status.healSiphon.percent <= 0 || status.healSiphon.percent > 100)) errors.push(`statut ${status.id} : healSiphon.percent hors de ]0, 100]`);
+  }
   for (const hero of raw.heroes) {
     for (const s of hero.skills) checkRef(`héros ${hero.id}`, skillIds, s, "compétence");
     if (hero.firstNames.length === 0) errors.push(`héros ${hero.id} : réserve de prénoms vide`);

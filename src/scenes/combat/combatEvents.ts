@@ -123,6 +123,15 @@ export function listenCombatEvents(bus: EventBus, host: CombatEventHost): void {
     const item = db.item(e.itemId).name;
     log.push(hasText(key) ? t(key, { item }) : t("log.stolen", { name: name(e.thiefId), item }));
   });
+  onImpact("item_devoured", (e) => {
+    view(e.eaterId)?.playAnim("theft");
+    view(e.eaterId)?.floatText(db.item(e.itemId).name, COLORS.statusDamage);
+    playSfx(scene, "steal");
+    const key = `monster.${view(e.eaterId)?.unit.data.id}.devour`;
+    const item = db.item(e.itemId).name;
+    log.push(hasText(key) ? t(key, { item }) : t("log.devoured", { name: name(e.eaterId), item }));
+  });
+  onImpact("heal_siphoned", (e) => log.push(t("log.siphoned", { name: name(e.toId), target: name(e.fromId), amount: e.amount })));
   onImpact("items_returned", () => log.push(t("log.returned")));
   onImpact("unit_displaced", (e) => log.push(t(e.to > e.from ? "log.pushed" : "log.pulled", { target: name(e.targetId), to: e.to })));
   onImpact("displace_resisted", (e) => log.push(t("log.immovable", { target: name(e.targetId) })));

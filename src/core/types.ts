@@ -49,6 +49,7 @@ export type Effect =
   | { type: "applyStatus"; statusId: StatusId; turns: number; chance?: number; scaling?: StatKey; ratio?: number; flat?: number }
   | { type: "cleanse" }                                                          // retire les statuts néfastes
   | { type: "stealItem" }                                                        // vole 1 objet convoité du sac (le plus cher), rendu à la mort du voleur
+  | { type: "devourItem"; onDevour?: Effect[] }                                  // avale le consommable le plus cher du sac (perdu) ; onDevour s'applique au dévoreur
   | { type: "summon"; monsterId: string; count: number }                         // appelle des monstres à l'arrière de la ligne (4 unités au plus)
   // Déplacements (DESIGN.md § 7) : push recule la cible de `distance` positions, pull l'avance ; chance : 0 à 1
   | { type: "push"; distance: number; chance?: number }
@@ -92,6 +93,8 @@ export interface StatusEffectData {   // la définition, dans statuses.json
   harmful: boolean;          // true = retiré par "cleanse"
   permanent?: boolean;       // ne s'écoule pas et ne se retire pas (règle de boss) ; dure tout le combat
   onPass?: Effect[];         // appliqués à son porteur quand il passe son tour (Torpeur : l'Éveil)
+  // Une part des soins reçus par le porteur va à celui qui a posé le statut, qui reçoit aussi onSiphon (l'Insatiable)
+  healSiphon?: { percent: number; onSiphon?: Effect[] };
   description?: string;      // explication affichée au survol de l'unité qui le porte
 }
 
@@ -280,6 +283,7 @@ export interface RulesData {
     eliteMultiplier: number;
     maxEnemies: number;
     monsterStatsPerDungeon: number; // % de PV max, AD et AP en plus pour les monstres, par donjon au-delà du premier
+    monsterStatsBySin?: number[];   // remplace ce % pour les donjons de chaque péché (dans l'ordre de sins.json) ; manquant = monsterStatsPerDungeon
     handmadeChance: number;   // chance (0 à 1) de tirer une rencontre composée à la main, si l'une tient dans le budget
   };
   healRoomPercent: number;

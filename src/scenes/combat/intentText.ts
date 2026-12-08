@@ -22,7 +22,7 @@ function range(r: { min: number; max: number }): string {
 /** Badge au-dessus de l'ennemi : action (et dégâts prévus) puis cible. */
 export function intentBadge(db: Db, intent: IntentInfo, nameOf: (uid: string) => string): { lines: [string, string]; color: string } {
   const action = intent.kind === "steal" && intent.coveted
-    ? t("intent.covets", { item: db.item(intent.coveted).name })
+    ? t(intent.devours ? "intent.devours" : "intent.covets", { item: db.item(intent.coveted).name })
     : t(`intent.kind.${intent.kind}`) + (intent.damage ? ` ${range(intent.damage)}` : "");
   let target = "";
   if (intent.kind !== "move" && intent.kind !== "pass" && intent.targetIds.length > 0) {
@@ -40,6 +40,10 @@ export function intentTooltipLines(db: Db, intent: IntentInfo, nameOf: (uid: str
   const lines = [t("intent.tooltip.skill", { skill: intent.skillId ? db.skill(intent.skillId).name : t(`intent.kind.${intent.kind}`) })];
   if (intent.targetIds.length > 0) lines.push(t("intent.tooltip.target", { targets: intent.targetIds.map(nameOf).join(", ") }));
   if (intent.damage) lines.push(t("intent.tooltip.damage", { range: range(intent.damage) }));
-  if (intent.kind === "steal") lines.push(intent.coveted ? t("intent.tooltip.covets", { item: db.item(intent.coveted).name }) : t("intent.tooltip.nothingToSteal"));
+  if (intent.kind === "steal") {
+    const item = intent.coveted ? db.item(intent.coveted).name : "";
+    lines.push(!intent.coveted ? t(intent.devours ? "intent.tooltip.nothingToDevour" : "intent.tooltip.nothingToSteal")
+      : t(intent.devours ? "intent.tooltip.devours" : "intent.tooltip.covets", { item }));
+  }
   return lines;
 }

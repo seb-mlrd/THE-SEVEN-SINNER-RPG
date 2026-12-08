@@ -783,13 +783,318 @@ Side view, everything stays on the same ground line.
 
 ---
 
+# MONSTRES — Thème : Gourmandise (donjons 7 à 9)
+
+Couleur d'accent : **`sickly orange`** à la place de l'or terni. Ambiance : cuisines souterraines, réfectoires pourrissants, chair, graisse, mouches. Rien de comique : la faim est une torture, pas une farce.
+
+## 17. Goinfre — corps à corps, positions 1-2
+
+Il fonce ventre en avant (Coup de panse, qui peut repousser) et mord sans mâcher (Morsure goulue, saignement).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a grotesquely obese man in a torn stained butcher's apron, bare greasy arms, a distended belly straining his rags,
+a stained napkin still tied around his thick neck, broken teeth, small hungry eyes in a swollen face,
+bits of food and grime on his chin, heavy hunched silhouette.
+Muted desaturated palette: dirty browns, pale greasy skin, dark reds, sickly orange accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A grotesquely obese man in a butcher's apron charges belly-first.
+He starts standing heavily, arms hanging at his sides.
+He leans back, gathering his weight, then he lunges forward to the left and slams his huge belly into the space in front of him,
+his jaws snapping shut in a wide bite at the same moment,
+and he waddles back and returns to his original stance, chewing.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A grotesquely obese man in a butcher's apron is struck by a blow from the left.
+His huge belly ripples, he staggers backwards to the right, wheezing, his napkin flaps,
+then he steadies himself with a grunt and returns to his standing pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 18. Larve gloutonne — corps à corps, positions 1-2 (Character Type : Custom)
+
+Rapide et fragile ; elle suce et empoisonne (Succion). L'Insatiable en appelle deux sous 50 % de PV.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different creature:
+a pale bloated maggot the size of a large dog, translucent wrinkled skin showing dark organs inside,
+a round lamprey-like mouth ringed with tiny teeth, short stubby legs along its belly,
+glistening with slime, low and plump silhouette.
+Muted desaturated palette: sickly pale yellows, greyish whites, dark reds, sickly orange accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A pale bloated maggot pulses in place, its body contracting and swelling,
+its round toothed mouth opening and closing slowly, its stubby legs twitching.
+It does not move from its spot. The motion is slow and looping smoothly.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, body stays on the same ground line.
+```
+
+**Attaque :**
+```
+A pale bloated maggot lunges to bite.
+It starts resting low on the ground.
+It rears up its front end, its round mouth opening wide to show rings of tiny teeth,
+then it lunges forward to the left and latches onto the space in front of it, its body pulsing as it sucks,
+and it lets go and slides back into its resting pose.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, body stays on the same ground line.
+```
+
+**Coup reçu :**
+```
+A pale bloated maggot is struck by a blow from the left.
+Its soft body squashes and recoils backwards to the right, a spurt of slime flying off,
+then it swells back to shape and returns to its resting pose.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, body stays on the same ground line.
+```
+
+## 19. Cuisinier damné — soutien, positions 2-3
+
+Il nourrit ses alliés : il les soigne (Ragoût infâme) et les met en rage (Festin) ; il frappe peu, avec sa louche.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a gaunt undead cook in a filthy stained apron and a collapsed chef's hat, grey sunken skin,
+a large iron ladle in one hand, a small steaming cauldron hanging from a chain in the other,
+knives and hooks at his belt, a grim fixed smile, tall stooped silhouette.
+Muted desaturated palette: greasy browns, cold greys, dark reds, sickly orange steam accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque (sort de soutien) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+Une seule animation d'attaque pour ses trois compétences : le geste reste neutre, une louche servie.
+
+**Attaque :**
+```
+A gaunt undead cook serves a ladle of stew.
+He starts standing still, the ladle in one hand and the small cauldron hanging from the other.
+He dips the ladle into the steaming cauldron, lifts it high with a flourish,
+then he swings it forward to the left, flinging a thick splash of stew and sickly orange steam in front of him,
+and he lowers the ladle and returns to his original pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A gaunt undead cook is struck by a blow from the left.
+He staggers backwards to the right, his collapsed hat slides over one eye, the cauldron swings on its chain and slops over,
+then he straightens his hat and returns to his standing pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 20. Essaim de mouches — à l'arrière, pose des statuts, positions 3-4 (Character Type : Custom)
+
+Un nuage de mouches à forme vaguement humaine. Il donne la nausée au premier rang (Nuée bourdonnante) et empoisonne (Piqûre infectée).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different creature:
+a dense swarm of black carrion flies forming the vague shape of a hunched man leaning over a plate,
+the silhouette constantly shifting, a few larger bloated flies visible at its edges,
+a faint rotten haze around it, no solid body, eerie flickering silhouette.
+Muted desaturated palette: blacks, dark greys, dirty greens, faint sickly orange haze.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) : un essaim ne respire pas | [ ] |
+| Attaque (sort) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A swarm of black flies shaped like a hunched man hovers in place,
+the flies constantly buzzing and shifting while the overall shape stays the same, a few flies drifting away and returning.
+It does not move from its spot. The motion is restless and looping smoothly.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view.
+```
+
+**Attaque :**
+```
+A swarm of black flies shaped like a hunched man attacks.
+It starts hovering in its hunched shape.
+The shape stretches and leans forward, then a thick stream of flies bursts out toward the left in a buzzing cloud with a faint sickly orange haze,
+and the flies swirl back and the swarm reforms into its hunched shape.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view.
+```
+
+**Coup reçu :**
+```
+A swarm of black flies shaped like a hunched man is struck by a blow from the left.
+The swarm scatters outward to the right in a burst of flies, losing its shape for a moment,
+then the flies gather back together and the swarm reforms into its hunched shape.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view.
+```
+
+## 21. Panse ambulante — corps à corps, tank, position 1
+
+Un ventre énorme sur des jambes, cousu d'autres ventres. Gros PV, très lent (Écrasement ventru, Régurgitation qui donne la nausée).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different creature:
+a huge walking stomach on two thick stumpy legs, its body made of several bloated bellies crudely stitched together with rope,
+a wide mouth split across the top of the belly, small useless arms, swollen veins and stretched grey skin,
+massive heavy silhouette.
+Muted desaturated palette: grey and purplish flesh, dark reds, dirty browns, sickly orange accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A huge walking stomach on stumpy legs heaves slowly in place, its stitched bellies rising and falling,
+its wide mouth opening slightly with each breath, its small arms twitching.
+It does not move from its spot. The motion is slow, heavy and looping smoothly.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A huge walking stomach on stumpy legs performs a crushing belly slam.
+It starts standing heavily.
+It rocks backwards on its stumpy legs, then throws its whole bloated body forward to the left,
+crashing down onto the ground in front of it with a burst of dust,
+and it slowly rocks back upright and returns to its original stance.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A huge walking stomach on stumpy legs is struck by a blow from the left.
+Its bloated body wobbles and ripples backwards to the right, a stitch tears open slightly,
+then it settles and returns to its standing pose.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+---
+
+# BOSS — Gourmandise
+
+## 22. L'Insatiable — Gourmandise (donjon 9)
+
+Taille : la plus grande disponible. Canvas des animations : agrandir au maximum.
+
+Sa règle : elle aspire une part de chaque soin reçu par l'équipe, et grandit à chaque fois ; elle dévore les consommables du sac (annoncé un tour à l'avance). Sous 50 % de PV, deux Larves gloutonnes sortent de ses plis.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a colossal bloated queen sprawled on a throne made of gnawed bones and broken plates,
+her body an enormous mass of pale folded flesh spilling over the throne, a tarnished crown sunk into her swollen head,
+a huge gaping mouth with too many teeth, long thin greedy arms reaching out with grasping fingers,
+rotting royal robes torn by her size, scraps of food and bones around her, massive grotesque silhouette, embodiment of the sin of Gluttony.
+Muted desaturated palette: pale greyish flesh, dark reds, dirty browns, dominant sickly orange accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) : Morsure vorace | [ ] |
+| **Engloutir** (mécanique) | Custom (prompt ci-dessous) — joué par Engloutir (dévore un objet du sac, annoncé un tour à l'avance) ; sert aussi d'animation « vol » | [ ] |
+| Coup reçu | Custom, ou flash rouge dans Phaser | [ ] |
+| Mort | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A colossal bloated queen sprawled on a throne of bones breathes heavily in place,
+her huge folds of flesh rising and falling, her gaping mouth chewing slowly on nothing,
+her long thin fingers drumming impatiently on the bones of the throne.
+She does not move from her spot. The motion is slow, heavy and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the throne stays on the same ground line.
+```
+
+**Attaque :**
+```
+A colossal bloated queen on a throne of bones performs a devouring bite.
+She starts sprawled on her throne, mouth closed.
+She leans her enormous head forward to the left, her mouth opening impossibly wide,
+then her jaws snap shut on the space in front of her with a violent crunch,
+and she pulls her head back and returns to her sprawled pose, chewing.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the throne stays on the same ground line.
+```
+
+**Engloutir :**
+```
+A colossal bloated queen on a throne of bones snatches and swallows an item.
+She starts sprawled on her throne.
+One of her long thin arms shoots out far to the left, fingers spread and grasping,
+the hand closes on a small glass vial, then the arm pulls back to her face,
+and she tips the vial into her gaping mouth and swallows it whole, her body swelling slightly with satisfaction.
+She then returns to her sprawled pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the throne stays on the same ground line.
+```
+
+**Mort :**
+```
+A colossal bloated queen on a throne of bones dies.
+Her long arms fall limp, her enormous body sags and deflates fold by fold,
+her mass slumps off the throne and spills onto the ground, the tarnished crown rolls from her head,
+until only a heap of grey flesh and broken bones remains beside the empty throne.
+Keep the exact same character design, colors and details while she collapses.
+Side view, everything stays on the same ground line.
+```
+
+---
+
 # À VENIR (après le MVP)
 
-Les 5 autres péchés : leurs monstres thématiques et leurs boss (la Paresse est faite plus haut). Couleur d'accent à utiliser à la place de l'or terni :
+Les 4 autres péchés : leurs monstres thématiques et leurs boss (la Paresse et la Gourmandise sont faites plus haut). Couleur d'accent à utiliser à la place de l'or terni :
 
 | Péché | Boss | Couleur d'accent |
 |---|---|---|
-| Gourmandise | L'Insatiable | `sickly orange` |
 | Orgueil | Le Couronné | `deep royal purple` |
 | Colère | Le Furieux | `burning crimson red` |
 | Envie | Le Miroir | `poisonous dark green` |
@@ -805,4 +1110,5 @@ Les 5 autres péchés : leurs monstres thématiques et leurs boss (la Paresse es
 | 2026-12-05 | Monstres et boss | — | prompts d'action détaillés (départ → préparation → coup → retour) | — |
 | 2026-12-07 | Prêteur sur gages, Huissier spectral | — | prompts ajoutés (nouveaux monstres de l'Avarice, phase 14) | — |
 | 2026-12-07 | Monstres de la Paresse, La Torpeur | — | prompts ajoutés (phase 14) | — |
+| 2026-12-08 | Monstres de la Gourmandise, L'Insatiable | — | prompts ajoutés (phase 14) | — |
 | | | | | |

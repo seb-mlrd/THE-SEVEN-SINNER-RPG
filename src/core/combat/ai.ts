@@ -3,11 +3,13 @@ import type { Character } from "../Character";
 import type { SkillData } from "../types";
 import type { CombatAction } from "./CombatManager";
 import type { EffectContext } from "./context";
+import { devouredSlot } from "./effects";
 import { canUseSkill, lineOf, validTargets, type Lines } from "./targeting";
 
 /** Évite les actions inutiles : soigner quelqu'un qui a tous ses PV, reposer un buff déjà actif sur soi. */
 function isUseful(skill: SkillData, targets: Character[], ctx: EffectContext): boolean {
   if (skill.effects.some((e) => e.type === "stealItem") && !ctx.inventory?.slots.some((s) => s !== null)) return false;
+  if (skill.effects.some((e) => e.type === "devourItem") && devouredSlot(ctx) === null) return false;
   const heals = skill.effects.some((e) => e.type === "heal");
   const onlySupport = skill.effects.every((e) => e.type !== "damage");
   if (skill.targets.side !== "enemy" && heals && onlySupport) {

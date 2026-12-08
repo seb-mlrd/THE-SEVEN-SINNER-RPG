@@ -41,10 +41,7 @@ export function applyEffect(effect: Effect, source: Character, target: Character
     }
     case "heal": {
       if (!target.alive) return;
-      const amount = healAmount(effect, source);
-      const healed = Math.max(0, Math.min(amount, target.getStat("maxHp") - target.combat.hp));
-      target.combat.hp += healed;
-      ctx.bus.emit("heal", { sourceId: source.uid, targetId: target.uid, amount: healed });
+      receiveHeal(target, healAmount(effect, source), source.uid, ctx);
       return;
     }
     case "restoreMana": {
@@ -78,6 +75,18 @@ export function applyEffect(effect: Effect, source: Character, target: Character
       addStack(source.combat.stolenItems, taken.itemId, taken.qty);
       ctx.bus.emit("item_stolen", { thiefId: source.uid, itemId: taken.itemId });
       ctx.bus.emit("inventory_changed", {});
+      return;
+    }
+    case "devourItem": {
+      const inv = ctx.inventory;
+      if (!inv || !source.alive) return;
+      const slot = devouredSlot(ctx);
+      if (slot === null) return;
+      const eaten = inv.remove(slot, 1);
+      if (!eaten) return;
+      ctx.bus.emit("item_devoured", { eaterId: source.uid, itemId: eaten.itemId });
+      ctx.bus.emit("inventory_changed", {});
+      applyEffects(effect.onDevour ?? [], source, source, ctx);
       return;
     }
     case "push":
@@ -114,6 +123,41 @@ export function covetedSlot(ctx: EffectContext): number | null {
     if (best === null || (ctx.db.item(s.itemId).price ?? 0) > (ctx.db.item(slots[best]!.itemId).price ?? 0)) best = i;
   });
   return best;
+}
+
+/** Consommable du sac qu'un dévoreur avale : le plus cher (le premier en cas d'égalité), annoncé à l'avance. */
+export function devouredSlot(ctx: EffectContext): number | null {
+  const slots = ctx.inventory?.slots ?? [];
+  let best: number | null = null;
+  slots.forEach((s, i) => {
+    if (!s || !ctx.db.item(s.itemId).onUse) return;
+    if (best === null || (ctx.db.item(s.itemId).price ?? 0) > (ctx.db.item(slots[best]!.itemId).price ?? 0)) best = i;
+  });
+  return best;
+}
+
+/**
+ * Soin reçu (effet ou statut) : plafonné aux PV max. Un statut `healSiphon` en détourne une part
+ * vers celui qui l'a posé, qui reçoit aussi ses effets `onSiphon`.
+ */
+export function receiveHeal(target: Character, amount: number, sourceId: string, ctx: EffectContext, statusId?: string): void {
+  let kept = amount;
+  for (const s of [...target.combat.statuses]) {
+    const siphon = ctx.db.status(s.dataId).healSiphon;
+    const thief = siphon ? [...(ctx.lines?.heroes ?? []), ...(ctx.lines?.enemies ?? [])].find((u) => u.uid === s.sourceId) : undefined;
+    if (!siphon || !thief?.alive || kept <= 0) continue;
+    const taken = Math.round((kept * siphon.percent) / 100);
+    if (taken <= 0) continue;
+    kept -= taken;
+    const gained = Math.min(taken, thief.getStat("maxHp") - thief.combat.hp);
+    thief.combat.hp += gained;
+    ctx.bus.emit("heal_siphoned", { fromId: target.uid, toId: thief.uid, amount: taken });
+    if (gained > 0) ctx.bus.emit("heal", { sourceId: target.uid, targetId: thief.uid, amount: gained });
+    applyEffects(siphon.onSiphon ?? [], thief, thief, ctx);
+  }
+  const healed = Math.max(0, Math.min(kept, target.getStat("maxHp") - target.combat.hp));
+  target.combat.hp += healed;
+  ctx.bus.emit("heal", { sourceId, targetId: target.uid, amount: healed, ...(statusId ? { statusId } : {}) });
 }
 
 export function applyEffects(effects: readonly Effect[], source: Character, target: Character, ctx: EffectContext): void {

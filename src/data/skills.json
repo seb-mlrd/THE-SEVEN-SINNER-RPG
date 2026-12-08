@@ -101,46 +101,267 @@
   { "id": "pluie_or", "name": "Pluie d'or fondu", "description": "De l'or fondu se déverse sur toute l'équipe.", "icon": "skill_pluie_or", "manaCost": 10,
     "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": true },
     "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5 }, { "type": "corrupt", "amount": 5 }] },
-  {"id": "frappe_ecu", "name": "Frappe de l'écu", "description": "Le bord de l'écu, porté de toute la masse du chevalier.", "icon": "skill_frappe_ecu", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.15}, {"type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.15}]},
-  {"id": "coup_de_massue", "name": "Coup de massue", "description": "Un seul coup, lourd et lent, qui laisse l'ennemi hébété.", "icon": "skill_coup_de_massue", "manaCost": 5, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.9}, {"type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.85}]},
-  {"id": "defi", "name": "Défi", "description": "Il lève son arme et appelle les coups. La foi lui rend un peu de souffle.", "icon": "skill_defi", "manaCost": 4, "usableFrom": [1, 2, 3, 4], "targets": {"side": "self", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "applyStatus", "statusId": "provocation", "turns": 3}, {"type": "heal", "scaling": "maxHp", "ratio": 0.1}]},
-  {"id": "rempart", "name": "Rempart", "description": "Il se plante devant les siens ; derrière lui, chacun se sent plus solide.", "icon": "skill_rempart", "manaCost": 7, "usableFrom": [1, 2], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": true}, "effects": [{"type": "applyStatus", "statusId": "rempart", "turns": 2}]},
-  {"id": "charge", "name": "Charge", "description": "Il fonce, l'épaule en avant, et enfonce les rangs adverses.", "icon": "skill_charge", "manaCost": 6, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2, 3], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.9}, {"type": "push", "distance": 1}]},
-  {"id": "taille_affutee", "name": "Taille affûtée", "description": "La lame a été repassée sur la pierre, et ça se voit.", "icon": "skill_taille_affutee", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.15}]},
-  {"id": "entaille_profonde", "name": "Entaille profonde", "description": "Une coupe qui va chercher l'artère.", "icon": "skill_entaille_profonde", "manaCost": 5, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2, 3], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7}, {"type": "applyStatus", "statusId": "saignement", "turns": 3, "scaling": "ad", "ratio": 0.45}]},
-  {"id": "fureur_noire", "name": "Fureur noire", "description": "Une colère froide, qui dure plus longtemps qu'elle ne devrait.", "icon": "skill_fureur_noire", "manaCost": 6, "usableFrom": [1, 2, 3, 4], "targets": {"side": "self", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "applyStatus", "statusId": "rage", "turns": 4}]},
-  {"id": "couteau_lance", "name": "Couteau lancé", "description": "Un couteau sorti de la manche, lancé sans viser longtemps.", "icon": "skill_couteau_lance", "manaCost": 3, "usableFrom": [2, 3, 4], "targets": {"side": "enemy", "positions": [2, 3, 4], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7}]},
-  {"id": "estocade", "name": "Estocade", "description": "Il attend l'ouverture, puis tout le poids du corps passe dans la pointe.", "icon": "skill_estocade", "manaCost": 7, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.6}]},
-  {"id": "chatiment_ardent", "name": "Châtiment ardent", "description": "La lumière frappe, et l'impie se met à brûler.", "icon": "skill_chatiment_ardent", "manaCost": 0, "usableFrom": [1, 2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.75}, {"type": "applyStatus", "statusId": "brulure", "turns": 2, "chance": 0.5, "scaling": "ap", "ratio": 0.2}]},
-  {"id": "priere_fervente", "name": "Prière fervente", "description": "Une prière dite à genoux, la voix brisée, et entendue.", "icon": "skill_priere_fervente", "manaCost": 5, "usableFrom": [2, 3, 4], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "heal", "scaling": "ap", "ratio": 1.5}]},
-  {"id": "purification_sacree", "name": "Purification sacrée", "description": "L'eau bénite lave le mal et referme les plaies.", "icon": "skill_purification_sacree", "manaCost": 4, "usableFrom": [1, 2, 3, 4], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "cleanse"}, {"type": "heal", "scaling": "ap", "ratio": 0.7}]},
-  {"id": "lumiere_aveuglante", "name": "Lumière aveuglante", "description": "La lanterne s'embrase d'un coup ; les premiers rangs reculent, éblouis.", "icon": "skill_lumiere_aveuglante", "manaCost": 6, "usableFrom": [2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2], "aoe": true}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3}, {"type": "applyStatus", "statusId": "affaibli", "turns": 2}]},
-  {"id": "veillee", "name": "Veillée", "description": "Elle chante à voix basse pour tous ; les blessures se referment un peu.", "icon": "skill_veillee", "manaCost": 10, "usableFrom": [3, 4], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": true}, "effects": [{"type": "heal", "scaling": "ap", "ratio": 0.6}]},
-  {"id": "trait_ombre_aigu", "name": "Trait d'ombre aigu", "description": "Un trait d'ombre affilé par des nuits d'étude.", "icon": "skill_trait_ombre_aigu", "manaCost": 0, "usableFrom": [1, 2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.95}]},
-  {"id": "nuee_virulente", "name": "Nuée virulente", "description": "Le nuage est plus épais, et ce qu'il porte plus tenace.", "icon": "skill_nuee_virulente", "manaCost": 8, "usableFrom": [3, 4], "targets": {"side": "enemy", "positions": [2, 3, 4], "aoe": true}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4}, {"type": "applyStatus", "statusId": "poison", "turns": 3, "scaling": "ap", "ratio": 0.35}]},
-  {"id": "eclat_ardent", "name": "Éclat ardent", "description": "L'éclat se brise en braises qui collent à la peau.", "icon": "skill_eclat_ardent", "manaCost": 7, "usableFrom": [2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2], "aoe": true}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.6}, {"type": "applyStatus", "statusId": "brulure", "turns": 2, "scaling": "ap", "ratio": 0.2}]},
-  {"id": "malediction", "name": "Malédiction", "description": "Quelques mots d'un livre interdit, et le bras de l'ennemi faiblit.", "icon": "skill_malediction", "manaCost": 5, "usableFrom": [2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3}, {"type": "applyStatus", "statusId": "affaibli", "turns": 3}]},
-  {"id": "flammes_noires", "name": "Flammes noires", "description": "Un feu sans lumière se répand sur toute la ligne ennemie.", "icon": "skill_flammes_noires", "manaCost": 9, "usableFrom": [3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": true}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.35}, {"type": "applyStatus", "statusId": "brulure", "turns": 2, "scaling": "ap", "ratio": 0.2}]},
-  {"id": "main_avide", "name": "Main avide", "description": "Une main gantée d'or se tend vers votre sac, et ce qu'elle prend ne revient pas.", "icon": "skill_main_avide", "manaCost": 0, "usableFrom": [1, 2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.4}, {"type": "stealItem"}]},
-  {"id": "remise_de_dette", "name": "Remise de dette", "description": "Il raye une ligne de son registre ; les plaies de son débiteur se referment.", "icon": "skill_remise_de_dette", "manaCost": 0, "usableFrom": [2, 3, 4], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "heal", "scaling": "ap", "ratio": 1.1}]},
-  {"id": "caution", "name": "Caution", "description": "Il se porte garant : son allié devient difficile à entamer.", "icon": "skill_caution", "manaCost": 0, "usableFrom": [2, 3, 4], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "applyStatus", "statusId": "rempart", "turns": 2}]},
-  {"id": "coup_de_registre", "name": "Coup de registre", "description": "Un lourd registre relié de fer, abattu à deux mains.", "icon": "skill_coup_de_registre", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6}]},
-  {"id": "sommation", "name": "Sommation", "description": "Une voix sans corps lit un acte de saisie ; la victime sent ses forces la quitter.", "icon": "skill_sommation", "manaCost": 0, "usableFrom": [3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4}, {"type": "applyStatus", "statusId": "affaibli", "turns": 2, "chance": 0.7}]},
-  {"id": "fievre_de_l_or", "name": "Fièvre de l'or", "description": "Une poussière dorée s'insinue dans les plaies et les fait brûler.", "icon": "skill_fievre_de_l_or", "manaCost": 0, "usableFrom": [3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3}, {"type": "applyStatus", "statusId": "brulure", "turns": 3, "scaling": "ap", "ratio": 0.3}]},
-  {"id": "toucher_glacial", "name": "Toucher glacial", "description": "Il ne fait qu'effleurer, mais le froid reste.", "icon": "skill_toucher_glacial", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5}]},
-  {"id": "affaissement", "name": "Affaissement", "description": "Il s'effondre sur sa victime de tout son poids, sans se presser de se relever.", "icon": "skill_affaissement", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.8}, {"type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.5}]},
-  {"id": "etreinte_molle", "name": "Étreinte molle", "description": "Des bras sans force, mais qui ne lâchent pas.", "icon": "skill_etreinte_molle", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.1}]},
-  {"id": "bave_de_suie", "name": "Bave de suie", "description": "Une bave noire et tiède qui ronge lentement.", "icon": "skill_bave_de_suie", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5}, {"type": "applyStatus", "statusId": "poison", "turns": 3, "scaling": "ad", "ratio": 0.35}]},
-  {"id": "reptation", "name": "Reptation", "description": "Elle glisse sous les pieds du premier rang et le fait trébucher.", "icon": "skill_reptation", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.4}, {"type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.7}]},
-  {"id": "berceuse", "name": "Berceuse", "description": "Un chant bas et monotone ; les plaies se referment à mesure qu'on s'endort.", "icon": "skill_berceuse", "manaCost": 0, "usableFrom": [2, 3, 4], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "applyStatus", "statusId": "regeneration", "turns": 3, "scaling": "ap", "ratio": 0.5}]},
-  {"id": "couverture", "name": "Couverture", "description": "Il drape son allié d'une couverture grise et lourde, qui arrête les coups.", "icon": "skill_couverture", "manaCost": 0, "usableFrom": [2, 3, 4], "targets": {"side": "ally", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "applyStatus", "statusId": "rempart", "turns": 2}]},
-  {"id": "coup_de_cierge", "name": "Coup de cierge", "description": "Un lourd cierge éteint, manié sans conviction.", "icon": "skill_coup_de_cierge", "manaCost": 0, "usableFrom": [1, 2, 3], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6}]},
-  {"id": "brume_soporifique", "name": "Brume soporifique", "description": "Une brume grise roule sur le premier rang et alourdit les membres.", "icon": "skill_brume_soporifique", "manaCost": 0, "usableFrom": [3, 4], "targets": {"side": "enemy", "positions": [1, 2], "aoe": true}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3}, {"type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.6}]},
-  {"id": "fil_de_sommeil", "name": "Fil de sommeil", "description": "Un fil invisible se noue aux paupières de sa proie.", "icon": "skill_fil_de_sommeil", "manaCost": 0, "usableFrom": [3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3}, {"type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.35}]},
-  {"id": "griffe_de_brume", "name": "Griffe de brume", "description": "Des doigts de brume, plus froids que coupants.", "icon": "skill_griffe_de_brume", "manaCost": 0, "usableFrom": [1, 2], "targets": {"side": "enemy", "positions": [1], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5}]},
-  {"id": "poing_de_pierre", "name": "Poing de pierre", "description": "Un poing de marbre, lent à se lever, lent à retomber.", "icon": "skill_poing_de_pierre", "manaCost": 0, "usableFrom": [1], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.2}]},
-  {"id": "pesanteur", "name": "Pesanteur", "description": "Le gisant se rallonge sur le sol ; tout autour, l'air devient lourd.", "icon": "skill_pesanteur", "manaCost": 0, "usableFrom": [1], "targets": {"side": "enemy", "positions": [1, 2], "aoe": true}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5}, {"type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.5}]},
-  {"id": "ecrasement_lent", "name": "Écrasement lent", "description": "Une masse grise s'abat sans hâte, et rien ne l'arrête.", "icon": "skill_ecrasement_lent", "manaCost": 0, "usableFrom": [1, 2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2], "aoe": false}, "effects": [{"type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.2}]},
-  {"id": "baillement", "name": "Bâillement", "description": "Un souffle immense et tiède emplit la salle ; chacun se sent glisser.", "icon": "skill_baillement", "manaCost": 10, "usableFrom": [1, 2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": true}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4}, {"type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.5}, {"type": "corrupt", "amount": 5}]},
-  {"id": "berceuse_funebre", "name": "Berceuse funèbre", "description": "Une voix de mère morte murmure un nom ; celui qui l'entend ferme les yeux.", "icon": "skill_berceuse_funebre", "manaCost": 0, "usableFrom": [1, 2, 3, 4], "targets": {"side": "enemy", "positions": [1, 2, 3, 4], "aoe": false}, "effects": [{"type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4}, {"type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.4}]}
+  { "id": "frappe_ecu", "name": "Frappe de l'écu", "description": "Le bord de l'écu, porté de toute la masse du chevalier.", "icon": "skill_frappe_ecu", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.15 },
+      { "type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.15 }
+    ] },
+  { "id": "coup_de_massue", "name": "Coup de massue", "description": "Un seul coup, lourd et lent, qui laisse l'ennemi hébété.", "icon": "skill_coup_de_massue", "manaCost": 5,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.9 },
+      { "type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.85 }
+    ] },
+  { "id": "defi", "name": "Défi", "description": "Il lève son arme et appelle les coups. La foi lui rend un peu de souffle.", "icon": "skill_defi", "manaCost": 4,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "self", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "applyStatus", "statusId": "provocation", "turns": 3 },
+      { "type": "heal", "scaling": "maxHp", "ratio": 0.1 }
+    ] },
+  { "id": "rempart", "name": "Rempart", "description": "Il se plante devant les siens ; derrière lui, chacun se sent plus solide.", "icon": "skill_rempart", "manaCost": 7,
+    "usableFrom": [1, 2], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": true },
+    "effects": [{ "type": "applyStatus", "statusId": "rempart", "turns": 2 }] },
+  { "id": "charge", "name": "Charge", "description": "Il fonce, l'épaule en avant, et enfonce les rangs adverses.", "icon": "skill_charge", "manaCost": 6,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2, 3], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.9 },
+      { "type": "push", "distance": 1 }
+    ] },
+  { "id": "taille_affutee", "name": "Taille affûtée", "description": "La lame a été repassée sur la pierre, et ça se voit.", "icon": "skill_taille_affutee", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.15 }] },
+  { "id": "entaille_profonde", "name": "Entaille profonde", "description": "Une coupe qui va chercher l'artère.", "icon": "skill_entaille_profonde", "manaCost": 5,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2, 3], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 },
+      { "type": "applyStatus", "statusId": "saignement", "turns": 3, "scaling": "ad", "ratio": 0.45 }
+    ] },
+  { "id": "fureur_noire", "name": "Fureur noire", "description": "Une colère froide, qui dure plus longtemps qu'elle ne devrait.", "icon": "skill_fureur_noire", "manaCost": 6,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "self", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "applyStatus", "statusId": "rage", "turns": 4 }] },
+  { "id": "couteau_lance", "name": "Couteau lancé", "description": "Un couteau sorti de la manche, lancé sans viser longtemps.", "icon": "skill_couteau_lance", "manaCost": 3,
+    "usableFrom": [2, 3, 4], "targets": { "side": "enemy", "positions": [2, 3, 4], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 }] },
+  { "id": "estocade", "name": "Estocade", "description": "Il attend l'ouverture, puis tout le poids du corps passe dans la pointe.", "icon": "skill_estocade", "manaCost": 7,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.6 }] },
+  { "id": "chatiment_ardent", "name": "Châtiment ardent", "description": "La lumière frappe, et l'impie se met à brûler.", "icon": "skill_chatiment_ardent", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.75 },
+      { "type": "applyStatus", "statusId": "brulure", "turns": 2, "chance": 0.5, "scaling": "ap", "ratio": 0.2 }
+    ] },
+  { "id": "priere_fervente", "name": "Prière fervente", "description": "Une prière dite à genoux, la voix brisée, et entendue.", "icon": "skill_priere_fervente", "manaCost": 5,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "heal", "scaling": "ap", "ratio": 1.5 }] },
+  { "id": "purification_sacree", "name": "Purification sacrée", "description": "L'eau bénite lave le mal et referme les plaies.", "icon": "skill_purification_sacree", "manaCost": 4,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "cleanse" },
+      { "type": "heal", "scaling": "ap", "ratio": 0.7 }
+    ] },
+  { "id": "lumiere_aveuglante", "name": "Lumière aveuglante", "description": "La lanterne s'embrase d'un coup ; les premiers rangs reculent, éblouis.", "icon": "skill_lumiere_aveuglante", "manaCost": 6,
+    "usableFrom": [2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3 },
+      { "type": "applyStatus", "statusId": "affaibli", "turns": 2 }
+    ] },
+  { "id": "veillee", "name": "Veillée", "description": "Elle chante à voix basse pour tous ; les blessures se referment un peu.", "icon": "skill_veillee", "manaCost": 10,
+    "usableFrom": [3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": true },
+    "effects": [{ "type": "heal", "scaling": "ap", "ratio": 0.6 }] },
+  { "id": "trait_ombre_aigu", "name": "Trait d'ombre aigu", "description": "Un trait d'ombre affilé par des nuits d'étude.", "icon": "skill_trait_ombre_aigu", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.95 }] },
+  { "id": "nuee_virulente", "name": "Nuée virulente", "description": "Le nuage est plus épais, et ce qu'il porte plus tenace.", "icon": "skill_nuee_virulente", "manaCost": 8,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [2, 3, 4], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4 },
+      { "type": "applyStatus", "statusId": "poison", "turns": 3, "scaling": "ap", "ratio": 0.35 }
+    ] },
+  { "id": "eclat_ardent", "name": "Éclat ardent", "description": "L'éclat se brise en braises qui collent à la peau.", "icon": "skill_eclat_ardent", "manaCost": 7,
+    "usableFrom": [2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.6 },
+      { "type": "applyStatus", "statusId": "brulure", "turns": 2, "scaling": "ap", "ratio": 0.2 }
+    ] },
+  { "id": "malediction", "name": "Malédiction", "description": "Quelques mots d'un livre interdit, et le bras de l'ennemi faiblit.", "icon": "skill_malediction", "manaCost": 5,
+    "usableFrom": [2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3 },
+      { "type": "applyStatus", "statusId": "affaibli", "turns": 3 }
+    ] },
+  { "id": "flammes_noires", "name": "Flammes noires", "description": "Un feu sans lumière se répand sur toute la ligne ennemie.", "icon": "skill_flammes_noires", "manaCost": 9,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.35 },
+      { "type": "applyStatus", "statusId": "brulure", "turns": 2, "scaling": "ap", "ratio": 0.2 }
+    ] },
+  { "id": "main_avide", "name": "Main avide", "description": "Une main gantée d'or se tend vers votre sac, et ce qu'elle prend ne revient pas.", "icon": "skill_main_avide", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.4 },
+      { "type": "stealItem" }
+    ] },
+  { "id": "remise_de_dette", "name": "Remise de dette", "description": "Il raye une ligne de son registre ; les plaies de son débiteur se referment.", "icon": "skill_remise_de_dette", "manaCost": 0,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "heal", "scaling": "ap", "ratio": 1.1 }] },
+  { "id": "caution", "name": "Caution", "description": "Il se porte garant : son allié devient difficile à entamer.", "icon": "skill_caution", "manaCost": 0,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "applyStatus", "statusId": "rempart", "turns": 2 }] },
+  { "id": "coup_de_registre", "name": "Coup de registre", "description": "Un lourd registre relié de fer, abattu à deux mains.", "icon": "skill_coup_de_registre", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6 }] },
+  { "id": "sommation", "name": "Sommation", "description": "Une voix sans corps lit un acte de saisie ; la victime sent ses forces la quitter.", "icon": "skill_sommation", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4 },
+      { "type": "applyStatus", "statusId": "affaibli", "turns": 2, "chance": 0.7 }
+    ] },
+  { "id": "fievre_de_l_or", "name": "Fièvre de l'or", "description": "Une poussière dorée s'insinue dans les plaies et les fait brûler.", "icon": "skill_fievre_de_l_or", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3 },
+      { "type": "applyStatus", "statusId": "brulure", "turns": 3, "scaling": "ap", "ratio": 0.3 }
+    ] },
+  { "id": "toucher_glacial", "name": "Toucher glacial", "description": "Il ne fait qu'effleurer, mais le froid reste.", "icon": "skill_toucher_glacial", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5 }] },
+  { "id": "affaissement", "name": "Affaissement", "description": "Il s'effondre sur sa victime de tout son poids, sans se presser de se relever.", "icon": "skill_affaissement", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.8 },
+      { "type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.5 }
+    ] },
+  { "id": "etreinte_molle", "name": "Étreinte molle", "description": "Des bras sans force, mais qui ne lâchent pas.", "icon": "skill_etreinte_molle", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.1 }] },
+  { "id": "bave_de_suie", "name": "Bave de suie", "description": "Une bave noire et tiède qui ronge lentement.", "icon": "skill_bave_de_suie", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5 },
+      { "type": "applyStatus", "statusId": "poison", "turns": 3, "scaling": "ad", "ratio": 0.35 }
+    ] },
+  { "id": "reptation", "name": "Reptation", "description": "Elle glisse sous les pieds du premier rang et le fait trébucher.", "icon": "skill_reptation", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.4 },
+      { "type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.7 }
+    ] },
+  { "id": "berceuse", "name": "Berceuse", "description": "Un chant bas et monotone ; les plaies se referment à mesure qu'on s'endort.", "icon": "skill_berceuse", "manaCost": 0,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "applyStatus", "statusId": "regeneration", "turns": 3, "scaling": "ap", "ratio": 0.5 }] },
+  { "id": "couverture", "name": "Couverture", "description": "Il drape son allié d'une couverture grise et lourde, qui arrête les coups.", "icon": "skill_couverture", "manaCost": 0,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "applyStatus", "statusId": "rempart", "turns": 2 }] },
+  { "id": "coup_de_cierge", "name": "Coup de cierge", "description": "Un lourd cierge éteint, manié sans conviction.", "icon": "skill_coup_de_cierge", "manaCost": 0,
+    "usableFrom": [1, 2, 3], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6 }] },
+  { "id": "brume_soporifique", "name": "Brume soporifique", "description": "Une brume grise roule sur le premier rang et alourdit les membres.", "icon": "skill_brume_soporifique", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3 },
+      { "type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.6 }
+    ] },
+  { "id": "fil_de_sommeil", "name": "Fil de sommeil", "description": "Un fil invisible se noue aux paupières de sa proie.", "icon": "skill_fil_de_sommeil", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3 },
+      { "type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.35 }
+    ] },
+  { "id": "griffe_de_brume", "name": "Griffe de brume", "description": "Des doigts de brume, plus froids que coupants.", "icon": "skill_griffe_de_brume", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5 }] },
+  { "id": "poing_de_pierre", "name": "Poing de pierre", "description": "Un poing de marbre, lent à se lever, lent à retomber.", "icon": "skill_poing_de_pierre", "manaCost": 0,
+    "usableFrom": [1], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.2 }] },
+  { "id": "pesanteur", "name": "Pesanteur", "description": "Le gisant se rallonge sur le sol ; tout autour, l'air devient lourd.", "icon": "skill_pesanteur", "manaCost": 0,
+    "usableFrom": [1], "targets": { "side": "enemy", "positions": [1, 2], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5 },
+      { "type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.5 }
+    ] },
+  { "id": "ecrasement_lent", "name": "Écrasement lent", "description": "Une masse grise s'abat sans hâte, et rien ne l'arrête.", "icon": "skill_ecrasement_lent", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.2 }] },
+  { "id": "baillement", "name": "Bâillement", "description": "Un souffle immense et tiède emplit la salle ; chacun se sent glisser.", "icon": "skill_baillement", "manaCost": 10,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4 },
+      { "type": "applyStatus", "statusId": "engourdi", "turns": 2, "chance": 0.5 },
+      { "type": "corrupt", "amount": 5 }
+    ] },
+  { "id": "berceuse_funebre", "name": "Berceuse funèbre", "description": "Une voix de mère morte murmure un nom ; celui qui l'entend ferme les yeux.", "icon": "skill_berceuse_funebre", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.4 },
+      { "type": "applyStatus", "statusId": "etourdissement", "turns": 1, "chance": 0.4 }
+    ] },
+  { "id": "coup_de_panse", "name": "Coup de panse", "description": "Il se jette ventre en avant, de tout son poids.", "icon": "skill_coup_de_panse", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.7 },
+      { "type": "push", "distance": 1, "chance": 0.5 }
+    ] },
+  { "id": "morsure_goulue", "name": "Morsure goulue", "description": "Il mord sans mâcher, et arrache ce qu'il mord.", "icon": "skill_morsure_goulue", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.9 },
+      { "type": "applyStatus", "statusId": "saignement", "turns": 2, "chance": 0.5, "scaling": "ad", "ratio": 0.3 }
+    ] },
+  { "id": "succion", "name": "Succion", "description": "Une bouche ronde se colle à la plaie et ne la lâche plus.", "icon": "skill_succion", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6 },
+      { "type": "applyStatus", "statusId": "poison", "turns": 3, "scaling": "ad", "ratio": 0.3 }
+    ] },
+  { "id": "ragout_infame", "name": "Ragoût infâme", "description": "Une louche de quelque chose de chaud ; l'allié se sent mieux, il ne veut pas savoir pourquoi.", "icon": "skill_ragout_infame", "manaCost": 0,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "heal", "scaling": "ap", "ratio": 1.0 }] },
+  { "id": "festin", "name": "Festin", "description": "Il gave son allié de viande crue ; la force revient, avec la fureur.", "icon": "skill_festin", "manaCost": 0,
+    "usableFrom": [2, 3, 4], "targets": { "side": "ally", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [{ "type": "applyStatus", "statusId": "rage", "turns": 2 }] },
+  { "id": "coup_de_louche", "name": "Coup de louche", "description": "Une louche de fer, lourde de graisse.", "icon": "skill_coup_de_louche", "manaCost": 0,
+    "usableFrom": [1, 2, 3], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.6 }] },
+  { "id": "nuee_bourdonnante", "name": "Nuée bourdonnante", "description": "Un nuage de mouches s'abat sur le premier rang ; l'odeur seule donne la nausée.", "icon": "skill_nuee_bourdonnante", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3 },
+      { "type": "applyStatus", "statusId": "nausee", "turns": 2, "chance": 0.4 }
+    ] },
+  { "id": "piqure_infectee", "name": "Piqûre infectée", "description": "Une mouche plus grosse que les autres plante son dard et pond.", "icon": "skill_piqure_infectee", "manaCost": 0,
+    "usableFrom": [3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.3 },
+      { "type": "applyStatus", "statusId": "poison", "turns": 3, "scaling": "ap", "ratio": 0.35 }
+    ] },
+  { "id": "bourdonnement", "name": "Bourdonnement", "description": "L'essaim se rabat sur celui qui est trop près.", "icon": "skill_bourdonnement", "manaCost": 0,
+    "usableFrom": [1, 2], "targets": { "side": "enemy", "positions": [1], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.5 }] },
+  { "id": "ecrasement_ventru", "name": "Écrasement ventru", "description": "Une masse de chair s'effondre sur le premier rang.", "icon": "skill_ecrasement_ventru", "manaCost": 0,
+    "usableFrom": [1], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.2 }] },
+  { "id": "regurgitation", "name": "Régurgitation", "description": "Ce qu'il a avalé revient, sur tout le premier rang.", "icon": "skill_regurgitation", "manaCost": 0,
+    "usableFrom": [1], "targets": { "side": "enemy", "positions": [1, 2], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.5 },
+      { "type": "applyStatus", "statusId": "nausee", "turns": 2, "chance": 0.5 }
+    ] },
+  { "id": "morsure_vorace", "name": "Morsure vorace", "description": "Une mâchoire immense se referme, et elle a encore faim.", "icon": "skill_morsure_vorace", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2], "aoe": false },
+    "effects": [{ "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 1.2 }] },
+  { "id": "engloutir", "name": "Engloutir", "description": "Une main grasse fouille votre sac et porte à sa bouche ce qu'elle trouve de meilleur.", "icon": "skill_engloutir", "manaCost": 0,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": false },
+    "effects": [
+      { "type": "damage", "damageType": "physical", "scaling": "ad", "ratio": 0.4 },
+      { "type": "devourItem", "onDevour": [{ "type": "heal", "flat": 15 }, { "type": "applyStatus", "statusId": "gave", "turns": 1 }] }
+    ] },
+  { "id": "haleine_putride", "name": "Haleine putride", "description": "Un souffle de charnier emplit la salle.", "icon": "skill_haleine_putride", "manaCost": 10,
+    "usableFrom": [1, 2, 3, 4], "targets": { "side": "enemy", "positions": [1, 2, 3, 4], "aoe": true },
+    "effects": [
+      { "type": "damage", "damageType": "magic", "scaling": "ap", "ratio": 0.35 },
+      { "type": "applyStatus", "statusId": "nausee", "turns": 2, "chance": 0.5 },
+      { "type": "corrupt", "amount": 5 }
+    ] }
 ]

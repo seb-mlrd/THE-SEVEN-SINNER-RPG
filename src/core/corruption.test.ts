@@ -57,7 +57,9 @@ describe("corruption", () => {
 
   it("péché sans vice : la jauge reste bloquée au seuil", () => {
     const s = newGame(db, 4);
-    s.dungeon = db.rules.dungeonsPerSin * 2 + 1; // Gourmandise : aucun vice écrit
+    const empty = db.sins.findIndex((sin) => ![...db.vices.values()].some((v) => v.sin === sin.id));
+    expect(empty).toBeGreaterThanOrEqual(0); // un péché pas encore écrit
+    s.dungeon = db.rules.dungeonsPerSin * empty + 1;
     const r = addCorruption(db, s, s.party[0], max + 20);
     expect(r).toMatchObject({ vice: null, corruption: max });
   });

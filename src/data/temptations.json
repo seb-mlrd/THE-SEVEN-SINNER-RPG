@@ -31,7 +31,77 @@
           "effects": [{ "type": "hpPercent", "percent": -30, "target": "chosen" }, { "type": "loot", "count": 1, "equipment": true }] } }
     ]
   },
-  {"id": "lit_de_plumes", "sin": "paresse", "title": "Le lit de plumes", "text": "Au milieu d'un dortoir en ruine, un seul lit est fait. Les draps sont propres, l'oreiller creusé comme si quelqu'un venait de le quitter. Il fait chaud, ici.", "choices": [{"label": "S'y étendre un instant", "outcome": {"text": "Un instant seulement. Quand il se relève, ses plaies se sont refermées, mais quelque chose en lui n'a pas voulu se lever.", "effects": [{"type": "hpPercent", "percent": 60, "target": "chosen"}, {"type": "corruption", "amount": 25, "target": "chosen"}]}}, {"label": "S'asseoir au bord", "outcome": {"text": "Il s'assoit, juste le temps de reprendre son souffle. Le matelas l'appelle ; il résiste, de justesse.", "effects": [{"type": "hpPercent", "percent": 20, "target": "chosen"}, {"type": "corruption", "amount": 8, "target": "chosen"}]}}]},
-  {"id": "cloche_muette", "sin": "paresse", "title": "La cloche muette", "text": "Une corde pend d'un clocher effondré. Tout autour, des silhouettes dorment debout, adossées aux murs. Une cloche réveillerait tout le monde.", "choices": [{"label": "Sonner la cloche", "outcome": {"text": "Le glas roule sous les voûtes. Les dormeurs ouvrent les yeux, et ils ne sont pas contents.", "effects": [{"type": "combat", "enemyIds": ["somnambule", "somnambule", "fileuse_de_brume"]}, {"type": "loot", "count": 2}]}}, {"label": "Fouiller les dormeurs", "outcome": {"text": "Des bourses à demi vides, des bagues passées à des doigts gris. Aucun ne bouge. On s'habitue vite à prendre sans rien risquer.", "effects": [{"type": "gold", "amount": 40}, {"type": "corruption", "amount": 15, "target": "chosen"}]}, "risk": {"chance": 0.3, "text": "Un dormeur saisit le poignet du voleur, sans ouvrir les yeux.", "effects": [{"type": "combat", "enemyIds": ["somnambule", "frere_berceur"]}]}}]},
-  {"id": "sablier_arrete", "sin": "paresse", "title": "Le sablier arrêté", "text": "Sur un lutrin, un sablier dont le sable ne tombe plus. Le temps, ici, s'est assis. Les heures passées près de lui ne comptent pas.", "choices": [{"label": "Rester près de lui", "outcome": {"text": "Toute l'équipe s'assoupit contre le lutrin. Au réveil, les corps sont reposés. Personne ne sait combien de temps a passé.", "effects": [{"type": "hpPercent", "percent": 35, "target": "party"}, {"type": "corruption", "amount": 10, "target": "party"}]}}, {"label": "Briser le sablier", "outcome": {"text": "Le verre éclate ; le sable se répand enfin. Dans le sable, quelque chose de lourd, qui ne demande qu'à servir.", "effects": [{"type": "loot", "count": 1, "pool": ["linceul_du_dormeur", "oreiller_de_plomb"]}, {"type": "corruption", "amount": 5, "target": "chosen"}]}}]}
+  {
+    "id": "lit_de_plumes", "sin": "paresse", "title": "Le lit de plumes",
+    "text": "Au milieu d'un dortoir en ruine, un seul lit est fait. Les draps sont propres, l'oreiller creusé comme si quelqu'un venait de le quitter. Il fait chaud, ici.",
+    "choices": [
+      { "label": "S'y étendre un instant",
+        "outcome": { "text": "Un instant seulement. Quand il se relève, ses plaies se sont refermées, mais quelque chose en lui n'a pas voulu se lever.",
+          "effects": [{ "type": "hpPercent", "percent": 60, "target": "chosen" }, { "type": "corruption", "amount": 25, "target": "chosen" }] } },
+      { "label": "S'asseoir au bord",
+        "outcome": { "text": "Il s'assoit, juste le temps de reprendre son souffle. Le matelas l'appelle ; il résiste, de justesse.",
+          "effects": [{ "type": "hpPercent", "percent": 20, "target": "chosen" }, { "type": "corruption", "amount": 8, "target": "chosen" }] } }
+    ]
+  },
+  {
+    "id": "cloche_muette", "sin": "paresse", "title": "La cloche muette",
+    "text": "Une corde pend d'un clocher effondré. Tout autour, des silhouettes dorment debout, adossées aux murs. Une cloche réveillerait tout le monde.",
+    "choices": [
+      { "label": "Sonner la cloche",
+        "outcome": { "text": "Le glas roule sous les voûtes. Les dormeurs ouvrent les yeux, et ils ne sont pas contents.",
+          "effects": [{ "type": "combat", "enemyIds": ["somnambule", "somnambule", "fileuse_de_brume"] }, { "type": "loot", "count": 2 }] } },
+      { "label": "Fouiller les dormeurs",
+        "outcome": { "text": "Des bourses à demi vides, des bagues passées à des doigts gris. Aucun ne bouge. On s'habitue vite à prendre sans rien risquer.",
+          "effects": [{ "type": "gold", "amount": 40 }, { "type": "corruption", "amount": 15, "target": "chosen" }] },
+        "risk": { "chance": 0.3, "text": "Un dormeur saisit le poignet du voleur, sans ouvrir les yeux.",
+          "effects": [{ "type": "combat", "enemyIds": ["somnambule", "frere_berceur"] }] } }
+    ]
+  },
+  {
+    "id": "sablier_arrete", "sin": "paresse", "title": "Le sablier arrêté",
+    "text": "Sur un lutrin, un sablier dont le sable ne tombe plus. Le temps, ici, s'est assis. Les heures passées près de lui ne comptent pas.",
+    "choices": [
+      { "label": "Rester près de lui",
+        "outcome": { "text": "Toute l'équipe s'assoupit contre le lutrin. Au réveil, les corps sont reposés. Personne ne sait combien de temps a passé.",
+          "effects": [{ "type": "hpPercent", "percent": 35, "target": "party" }, { "type": "corruption", "amount": 10, "target": "party" }] } },
+      { "label": "Briser le sablier",
+        "outcome": { "text": "Le verre éclate ; le sable se répand enfin. Dans le sable, quelque chose de lourd, qui ne demande qu'à servir.",
+          "effects": [{ "type": "loot", "count": 1, "pool": ["linceul_du_dormeur", "oreiller_de_plomb"] }, { "type": "corruption", "amount": 5, "target": "chosen" }] } }
+    ]
+  },
+  {
+    "id": "banquet_abandonne", "sin": "gourmandise", "title": "Le banquet abandonné",
+    "text": "Une longue table dressée pour un festin. Les plats fument encore ; les chaises sont tirées, comme si les convives venaient de se lever. Aucun n'est revenu.",
+    "choices": [
+      { "label": "Faire honneur au festin",
+        "outcome": { "text": "Tout le monde mange, beaucoup, trop. Les corps se refont des forces ; les regards restent posés sur les plats vides.",
+          "effects": [{ "type": "hpPercent", "percent": 40, "target": "party" }, { "type": "corruption", "amount": 12, "target": "party" }] } },
+      { "label": "Prendre une miche de pain",
+        "outcome": { "text": "Rien qu'un morceau de pain, rompu en vitesse. Il a le goût de la cendre, mais il nourrit.",
+          "effects": [{ "type": "hpPercent", "percent": 20, "target": "chosen" }, { "type": "corruption", "amount": 4, "target": "chosen" }] } }
+    ]
+  },
+  {
+    "id": "garde_manger_scelle", "sin": "gourmandise", "title": "Le garde-manger scellé",
+    "text": "Une porte basse, ferrée, d'où suinte une odeur de viande. Derrière, on devine des étagères chargées, et quelque chose qui mâche.",
+    "choices": [
+      { "label": "Forcer la porte",
+        "outcome": { "text": "Des fioles, des pots, des remèdes entassés par quelqu'un qui n'en voulait rien laisser.",
+          "effects": [{ "type": "loot", "count": 2, "pool": ["potion_soin", "onguent", "elixir_mana"] }, { "type": "corruption", "amount": 5, "target": "chosen" }] },
+        "risk": { "chance": 0.35, "text": "La porte cède sur une panse énorme, la bouche pleine. Elle n'aime pas qu'on la dérange.",
+          "effects": [{ "type": "combat", "enemyIds": ["panse_ambulante", "larve_gloutonne"] }] } }
+    ]
+  },
+  {
+    "id": "chaudron_bouillonnant", "sin": "gourmandise", "title": "Le chaudron",
+    "text": "Un chaudron noir bouillonne sur un feu qui ne s'éteint pas. Dans le bouillon, des formes remontent et replongent, et quelque chose brille au fond.",
+    "choices": [
+      { "label": "Goûter le bouillon",
+        "outcome": { "text": "C'est brûlant, c'est épais, c'est délicieux. Il en reprend deux fois avant qu'on l'arrête.",
+          "effects": [{ "type": "hpPercent", "percent": 50, "target": "chosen" }, { "type": "corruption", "amount": 20, "target": "chosen" }] } },
+      { "label": "Plonger le bras jusqu'au fond",
+        "outcome": { "text": "La brûlure monte jusqu'à l'épaule. La main revient serrée sur un objet lourd, encore chaud.",
+          "effects": [{ "type": "hpPercent", "percent": -25, "target": "chosen" }, { "type": "loot", "count": 1, "pool": ["ceinture_de_l_ogre", "coupe_du_festin"] }] } }
+    ]
+  }
 ]

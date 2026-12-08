@@ -137,7 +137,8 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 - [x] Quelques rencontres composées à la main, mêlées au tirage par budget de menace
 - [ ] Les 6 autres boss et leurs mécaniques, leurs monstres, leurs tentations et leurs vices, et l'équilibrage du budget de menace sur toute la progression
   - [x] Paresse : la Torpeur (statut permanent, Éveil en passant son tour, sommeil réparateur sous 50 %), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibrée au simulateur
-  - [ ] Gourmandise, Orgueil, Colère, Envie, Luxure
+  - [x] Gourmandise : l'Insatiable (Faim qui aspire les soins, Gavé qui la fait grandir, Engloutir qui dévore les consommables annoncés, Larves sous 50 %), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; renfort des monstres réglable par péché ; équilibrée au simulateur
+  - [ ] Orgueil, Colère, Envie, Luxure
 
 ### Phase 15 — Profondeur
 - [ ] Critique, précision et esquive ; résistances aux statuts ; nouveaux héros

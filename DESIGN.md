@@ -233,6 +233,26 @@ Le Prêteur sur gages et l'Huissier spectral (phase 14) donnent une vraie questi
 
 Tentations : le lit de plumes, la cloche muette, le sablier arrêté (se reposer soigne, mais corrompt). Vices : Indolent, Somnolent, Apathique. Objets maudits : Linceul du dormeur, Oreiller de plomb (tirés dans le sablier).
 
+### La Gourmandise (donjons 7 à 9) — phase 14 [À confirmer]
+
+**L'Insatiable** (boss du donjon 9) :
+- Dès le début du combat, toute l'équipe reçoit la **Faim** (permanente, non purifiable) : l'Insatiable aspire **40 %** de chaque soin reçu par un héros (compétence, potion ou régénération), et gagne une pile de **Gavé** à chaque fois.
+- **Gavé** : +6 % d'AD et d'AP, +4 % de PV max par pile, 6 piles au plus, pour tout le combat. Soigner pendant ce combat coûte donc deux fois : il faut frapper fort plutôt que tenir.
+- **Engloutir** : elle avale le **consommable le plus cher** du sac (perdu pour de bon, jamais rendu), se soigne de 15 PV et gagne une pile de Gavé. C'est annoncé un tour à l'avance (« Dévorera : … ») : on peut boire la potion avant. Sans consommable, elle ne le tente pas.
+- Autres compétences : Morsure vorace (physique, positions 1-2), Haleine putride (magique sur toute l'équipe, peut donner la Nausée, 5 de Corruption).
+- Sous 50 % de PV, deux **Larves gloutonnes** sortent de ses plis.
+- Briques génériques ajoutées : `healSiphon` sur les statuts (part des soins détournée vers le poseur, effets `onSiphon`), effet `devourItem` (avec `onDevour` sur le dévoreur).
+
+| Monstre | Rôle | Positions | Profil |
+|---|---|---|---|
+| Goinfre | Corps à corps | 1–2 | Coup de panse (peut repousser), Morsure goulue (saignement). |
+| Larve gloutonne | Corps à corps | 1–2 | Rapide et fragile ; Succion (poison). Renfort de l'Insatiable. |
+| Cuisinier damné | Soutien | 2–3 | Ragoût infâme (soin), Festin (Rage sur un allié) ; coup de louche faible. |
+| Essaim de mouches | Arrière, statuts | 3–4 | Nuée bourdonnante (zone, Nausée : −20 % défense et résistance magique), Piqûre infectée (poison). |
+| Panse ambulante | Tank | 1 | Gros PV, vitesse 1 ; Écrasement ventru, Régurgitation (zone, Nausée). |
+
+Tentations : le banquet abandonné, le garde-manger scellé, le chaudron. Vices : Glouton, Vorace, Repu. Objets maudits : Ceinture de l'ogre, Coupe du festin (tirés dans le chaudron).
+
 ## 9. Hall
 
 - Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
@@ -428,3 +448,5 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Équilibrage de la Paresse** (`npm run sim -- --dungeons 6 --seeds 200`). Le simulateur passe désormais son tour quand cela rapporte un statut que le héros n'a pas (l'Éveil). Résultats, équipe de départ / équipe à 4 : donjons 4 et 5 à 93-94 %, la Torpeur à 77-78 %. Le Thésaurier reste à 81-88 %. Le simulateur ne rejoue pas après une défaite : la part de campagnes complètes (53-60 %) sous-estime donc le joueur, qui garde son niveau et ses jalons.
 
 - [ ] **Carte du gouffre** (menu, hall et carte) : les 7 péchés en colonnes, leurs 3 donjons descendant vers leur boss, puis le Manoir. Donjons purgés, prochain donjon (qui pulse), à venir. Un péché pas encore atteint garde ses secrets : nom de son boss en « ??? », donjons sans nom ni description. La porte du Manoir s'ouvre quand les 21 donjons sont finis (le Manoir lui-même reste à concevoir).
+
+- [ ] **Équilibrage de la Gourmandise et courbe des monstres** (`npm run sim -- --dungeons 9 --seeds 300`). Avec +18 % de stats par donjon sans fin, les donjons 7 et 8 tombaient à 36-56 % même avec d'autres monstres : les héros ne suivent plus. Nouveau réglage `threat.monsterStatsBySin` : le taux de renfort par donjon est donné par péché (18, 18, puis 6 pour la Gourmandise ; les péchés suivants reprennent 18 tant qu'ils ne sont pas réglés). Résultats, équipe de départ / équipe à 4 : donjon 7 à 89-90 %, donjon 8 à 82-84 %, l'Insatiable à 78-79 %. Le simulateur n'achète rien au Colporteur (plus de 600 or inutilisés au donjon 9) : un joueur réel est plus fort. **À revoir** quand les 7 péchés seront écrits : la courbe complète jusqu'au donjon 21.

@@ -17,6 +17,8 @@ export interface IntentInfo {
   damage: { min: number; max: number } | null;
   /** Vol annoncé : l'objet convoité dans le sac (null si le sac est vide). */
   coveted?: ItemId | null;
+  /** L'objet convoité sera dévoré (perdu pour de bon) plutôt que volé. */
+  devours?: boolean;
 }
 
 /** Carte des événements : nom → contenu. Les unités sont désignées par leur uid. */
@@ -44,6 +46,8 @@ export interface GameEvents {
   unit_summoned: { sourceId: string; unitId: string };
   hp_threshold: { unitId: string };
   item_stolen: { thiefId: string; itemId: ItemId };
+  item_devoured: { eaterId: string; itemId: ItemId };
+  heal_siphoned: { fromId: string; toId: string; amount: number };
   items_returned: { thiefId: string; items: ItemStack[] };
   inventory_changed: Record<string, never>;
   combat_ended: { victory: boolean };

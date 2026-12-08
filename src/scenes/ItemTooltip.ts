@@ -52,6 +52,10 @@ export function effectLine(db: Db, e: Effect): string {
     case "restoreMana": return t("itemTip.effect.restoreMana", { amount: e.flat });
     case "cleanse": return t("tooltip.cleanse");
     case "stealItem": return t("itemTip.effect.stealItem");
+    case "devourItem": {
+      const after = (e.onDevour ?? []).map((x) => effectLine(db, x)).join(", ");
+      return after ? t("itemTip.effect.devourItemThen", { effects: after }) : t("itemTip.effect.devourItem");
+    }
     case "push":
     case "pull": return displaceLine(e.type, e.distance, e.chance);
     case "corrupt": return t("tooltip.corrupt", { amount: e.amount });
