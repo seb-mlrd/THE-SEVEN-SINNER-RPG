@@ -1,114 +1,52 @@
 // Application des effets génériques (objets, compétences, boss).
 import type { Character } from "../Character";
 import { addStack } from "../stacks";
-import type { Effect } from "../types";
+import type { Effect, ItemStack, StatKey } from "../types";
 import type { EffectContext } from "./context";
 import { computeDamage } from "./damage";
 import { displace } from "./displace";
 import { addStatus, cleanse } from "./statuses";
 
-type DamageEffect = Extract<Effect, { type: "damage" }>;
-type HealEffect = Extract<Effect, { type: "heal" }>;
-type StatusEffectDef = Extract<Effect, { type: "applyStatus" }>;
+type EffectType = Effect["type"];
+type EffectOf<K extends EffectType> = Extract<Effect, { type: K }>;
+type Handler<K extends EffectType> = (effect: EffectOf<K>, source: Character, target: Character, ctx: EffectContext) => void;
+
+// ─── Calculs (aussi utilisés par les aperçus et les intentions) ──
 
 /** Dégâts qu'un effet infligerait à une cible (formule de DESIGN.md § 7). */
-export function damageAmount(effect: DamageEffect, source: Character, target: Character): number {
+export function damageAmount(effect: EffectOf<"damage">, source: Character, target: Character): number {
   const raw = source.getStat(effect.scaling) * effect.ratio;
   const reduction = target.getStat(effect.damageType === "physical" ? "defense" : "magicRes");
   return computeDamage(raw, reduction);
 }
 
-/** Soin brut d'un effet, avant plafonnement aux PV max. */
-export function healAmount(effect: HealEffect, source: Character): number {
+/** Valeur `flat + stat(scaling) × ratio` du lanceur, arrondie. */
+function scaledAmount(effect: { scaling?: StatKey; ratio?: number; flat?: number }, source: Character): number {
   const scaled = effect.scaling ? source.getStat(effect.scaling) * (effect.ratio ?? 1) : 0;
   return Math.round((effect.flat ?? 0) + scaled);
+}
+
+/** Soin brut d'un effet, avant plafonnement aux PV max. */
+export function healAmount(effect: EffectOf<"heal">, source: Character): number {
+  return scaledAmount(effect, source);
 }
 
 /** Puissance d'un statut calculée au moment de la pose. */
-export function statusPower(effect: StatusEffectDef, source: Character): number {
-  const scaled = effect.scaling ? source.getStat(effect.scaling) * (effect.ratio ?? 1) : 0;
-  return Math.round((effect.flat ?? 0) + scaled);
+export function statusPower(effect: EffectOf<"applyStatus">, source: Character): number {
+  return scaledAmount(effect, source);
 }
 
-export function applyEffect(effect: Effect, source: Character, target: Character, ctx: EffectContext): void {
-  switch (effect.type) {
-    case "damage": {
-      if (!target.alive) return;
-      const amount = damageAmount(effect, source, target);
-      target.combat.hp = Math.max(0, target.combat.hp - amount);
-      ctx.bus.emit("damage", { sourceId: source.uid, targetId: target.uid, amount, damageType: effect.damageType });
-      return;
-    }
-    case "heal": {
-      if (!target.alive) return;
-      receiveHeal(target, healAmount(effect, source), source.uid, ctx);
-      return;
-    }
-    case "restoreMana": {
-      if (!target.alive) return;
-      target.combat.mana = Math.min(target.getStat("maxMana"), target.combat.mana + effect.flat);
-      ctx.bus.emit("mana_changed", { unitId: target.uid, mana: target.combat.mana });
-      return;
-    }
-    case "applyStatus": {
-      if (!target.alive) return;
-      if (effect.chance !== undefined && !ctx.rng.chance(effect.chance)) {
-        ctx.bus.emit("status_resisted", { targetId: target.uid, statusId: effect.statusId });
-        return;
-      }
-      const power = statusPower(effect, source);
-      addStatus(target, ctx.db.status(effect.statusId), effect.turns, power, source.uid, ctx);
-      return;
-    }
-    case "cleanse": {
-      if (!target.alive) return;
-      cleanse(target, ctx);
-      return;
-    }
-    case "stealItem": {
-      const inv = ctx.inventory;
-      if (!inv || !source.alive) return;
-      const slot = covetedSlot(ctx);
-      if (slot === null) return;
-      const taken = inv.remove(slot, 1);
-      if (!taken) return;
-      addStack(source.combat.stolenItems, taken.itemId, taken.qty);
-      ctx.bus.emit("item_stolen", { thiefId: source.uid, itemId: taken.itemId });
-      ctx.bus.emit("inventory_changed", {});
-      return;
-    }
-    case "devourItem": {
-      const inv = ctx.inventory;
-      if (!inv || !source.alive) return;
-      const slot = devouredSlot(ctx);
-      if (slot === null) return;
-      const eaten = inv.remove(slot, 1);
-      if (!eaten) return;
-      ctx.bus.emit("item_devoured", { eaterId: source.uid, itemId: eaten.itemId });
-      ctx.bus.emit("inventory_changed", {});
-      applyEffects(effect.onDevour ?? [], source, source, ctx);
-      return;
-    }
-    case "push":
-    case "pull":
-      displace(effect, source, target, ctx);
-      return;
-    case "summon": {
-      if (!source.alive || !ctx.summon) return;
-      for (let i = 0; i < effect.count; i++) {
-        const unit = ctx.summon(source, effect.monsterId);
-        if (!unit) return;
-        ctx.bus.emit("unit_summoned", { sourceId: source.uid, unitId: unit.uid });
-      }
-      return;
-    }
-    case "corrupt": {
-      if (target.side !== "hero" || effect.amount <= 0) return;
-      target.combat.corruption += effect.amount;
-      ctx.bus.emit("corruption_gained", { targetId: target.uid, amount: effect.amount });
-      return;
-    }
-  }
+// ─── Sac de l'équipe (vol, dévoration) ───────────────────────────
+
+/** Case du sac contenant l'objet le plus cher parmi ceux retenus (la première en cas d'égalité). */
+function mostValuableSlot(ctx: EffectContext, eligible: (itemId: string) => boolean): number | null {
+  const slots = ctx.inventory?.slots ?? [];
+  const price = (i: number): number => ctx.db.item(slots[i]!.itemId).price ?? 0;
+  let best: number | null = null;
+  slots.forEach((s, i) => {
+    if (s && eligible(s.itemId) && (best === null || price(i) > price(best))) best = i;
+  });
+  return best;
 }
 
 /**
@@ -116,24 +54,111 @@ export function applyEffect(effect: Effect, source: Character, target: Character
  * Déterministe, pour que le vol puisse être annoncé un tour à l'avance (DESIGN.md § 8).
  */
 export function covetedSlot(ctx: EffectContext): number | null {
-  const slots = ctx.inventory?.slots ?? [];
-  let best: number | null = null;
-  slots.forEach((s, i) => {
-    if (!s) return;
-    if (best === null || (ctx.db.item(s.itemId).price ?? 0) > (ctx.db.item(slots[best]!.itemId).price ?? 0)) best = i;
-  });
-  return best;
+  return mostValuableSlot(ctx, () => true);
 }
 
 /** Consommable du sac qu'un dévoreur avale : le plus cher (le premier en cas d'égalité), annoncé à l'avance. */
 export function devouredSlot(ctx: EffectContext): number | null {
-  const slots = ctx.inventory?.slots ?? [];
-  let best: number | null = null;
-  slots.forEach((s, i) => {
-    if (!s || !ctx.db.item(s.itemId).onUse) return;
-    if (best === null || (ctx.db.item(s.itemId).price ?? 0) > (ctx.db.item(slots[best]!.itemId).price ?? 0)) best = i;
-  });
-  return best;
+  return mostValuableSlot(ctx, (itemId) => ctx.db.item(itemId).onUse !== undefined);
+}
+
+/** Retire un objet d'une case du sac ; `announce` émet l'événement propre à l'effet, avant la mise à jour du sac. */
+function takeFromBag(ctx: EffectContext, slot: number | null, announce: (taken: ItemStack) => void): ItemStack | null {
+  if (slot === null || !ctx.inventory) return null;
+  const taken = ctx.inventory.remove(slot, 1);
+  if (!taken) return null;
+  announce(taken);
+  ctx.bus.emit("inventory_changed", {});
+  return taken;
+}
+
+// ─── Handlers : un par type d'effet ──────────────────────────────
+
+/** L'effet ne s'applique qu'à une cible vivante. */
+function onLivingTarget<K extends EffectType>(handler: Handler<K>): Handler<K> {
+  return (effect, source, target, ctx) => {
+    if (target.alive) handler(effect, source, target, ctx);
+  };
+}
+
+/** L'effet n'a lieu que si son lanceur est vivant. */
+function byLivingSource<K extends EffectType>(handler: Handler<K>): Handler<K> {
+  return (effect, source, target, ctx) => {
+    if (source.alive) handler(effect, source, target, ctx);
+  };
+}
+
+// Le type de la table oblige à fournir un handler pour chaque type d'`Effect` (sinon, erreur de compilation).
+const handlers: { [K in EffectType]: Handler<K> } = {
+  damage: onLivingTarget((effect, source, target, ctx) => {
+    const amount = damageAmount(effect, source, target);
+    target.combat.hp = Math.max(0, target.combat.hp - amount);
+    ctx.bus.emit("damage", { sourceId: source.uid, targetId: target.uid, amount, damageType: effect.damageType });
+  }),
+
+  heal: onLivingTarget((effect, source, target, ctx) => {
+    receiveHeal(target, healAmount(effect, source), source.uid, ctx);
+  }),
+
+  restoreMana: onLivingTarget((effect, _source, target, ctx) => {
+    target.combat.mana = Math.min(target.getStat("maxMana"), target.combat.mana + effect.flat);
+    ctx.bus.emit("mana_changed", { unitId: target.uid, mana: target.combat.mana });
+  }),
+
+  applyStatus: onLivingTarget((effect, source, target, ctx) => {
+    if (effect.chance !== undefined && !ctx.rng.chance(effect.chance)) {
+      ctx.bus.emit("status_resisted", { targetId: target.uid, statusId: effect.statusId });
+      return;
+    }
+    addStatus(target, ctx.db.status(effect.statusId), effect.turns, statusPower(effect, source), source.uid, ctx);
+  }),
+
+  cleanse: onLivingTarget((_effect, _source, target, ctx) => {
+    cleanse(target, ctx);
+  }),
+
+  stealItem: byLivingSource((_effect, source, _target, ctx) => {
+    takeFromBag(ctx, covetedSlot(ctx), (taken) => {
+      addStack(source.combat.stolenItems, taken.itemId, taken.qty);
+      ctx.bus.emit("item_stolen", { thiefId: source.uid, itemId: taken.itemId });
+    });
+  }),
+
+  devourItem: byLivingSource((effect, source, _target, ctx) => {
+    const eaten = takeFromBag(ctx, devouredSlot(ctx), (taken) => {
+      ctx.bus.emit("item_devoured", { eaterId: source.uid, itemId: taken.itemId });
+    });
+    if (eaten) applyEffects(effect.onDevour ?? [], source, source, ctx);
+  }),
+
+  push: displace,
+  pull: displace,
+
+  summon: byLivingSource((effect, source, _target, ctx) => {
+    if (!ctx.summon) return;
+    for (let i = 0; i < effect.count; i++) {
+      const unit = ctx.summon(source, effect.monsterId);
+      if (!unit) return;
+      ctx.bus.emit("unit_summoned", { sourceId: source.uid, unitId: unit.uid });
+    }
+  }),
+
+  corrupt: (effect, _source, target, ctx) => {
+    if (target.side !== "hero" || effect.amount <= 0) return;
+    target.combat.corruption += effect.amount;
+    ctx.bus.emit("corruption_gained", { targetId: target.uid, amount: effect.amount });
+  },
+};
+
+// ─── Points d'entrée ─────────────────────────────────────────────
+
+export function applyEffect(effect: Effect, source: Character, target: Character, ctx: EffectContext): void {
+  // TypeScript ne relie pas `handlers[effect.type]` au type précis de `effect` : la table, elle, est vérifiée.
+  (handlers[effect.type] as Handler<EffectType>)(effect, source, target, ctx);
+}
+
+export function applyEffects(effects: readonly Effect[], source: Character, target: Character, ctx: EffectContext): void {
+  for (const e of effects) applyEffect(e, source, target, ctx);
 }
 
 /**
@@ -158,10 +183,6 @@ export function receiveHeal(target: Character, amount: number, sourceId: string,
   const healed = Math.max(0, Math.min(kept, target.getStat("maxHp") - target.combat.hp));
   target.combat.hp += healed;
   ctx.bus.emit("heal", { sourceId, targetId: target.uid, amount: healed, ...(statusId ? { statusId } : {}) });
-}
-
-export function applyEffects(effects: readonly Effect[], source: Character, target: Character, ctx: EffectContext): void {
-  for (const e of effects) applyEffect(e, source, target, ctx);
 }
 
 /** À la mort d'un voleur, les objets volés reviennent dans l'inventaire de run (ce qui ne rentre pas est perdu). */
