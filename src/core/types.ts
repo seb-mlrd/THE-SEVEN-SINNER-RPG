@@ -80,7 +80,7 @@ export interface ItemStack {
 }
 
 // ─── Effets de statut ────────────────────────────────────────────
-export type StatusKind = "dot" | "hot" | "modifier" | "stun" | "taunt"; // taunt : les ennemis doivent cibler ce personnage
+export type StatusKind = "dot" | "hot" | "modifier" | "stun" | "taunt" | "mark"; // taunt : les ennemis doivent cibler ce personnage ; mark : ils le visent en priorité
 
 export interface StatusEffectData {   // la définition, dans statuses.json
   id: StatusId;              // "poison", "saignement", "rage"...
@@ -95,6 +95,8 @@ export interface StatusEffectData {   // la définition, dans statuses.json
   onPass?: Effect[];         // appliqués à son porteur quand il passe son tour (Torpeur : l'Éveil)
   // Une part des soins reçus par le porteur va à celui qui a posé le statut, qui reçoit aussi onSiphon (l'Insatiable)
   healSiphon?: { percent: number; onSiphon?: Effect[] };
+  // Quand le porteur subit des dégâts d'un adversaire (portant `against`, s'il est donné), ces effets frappent l'attaquant (le Couronné)
+  riposte?: { effects: Effect[]; against?: StatusId };
   description?: string;      // explication affichée au survol de l'unité qui le porte
 }
 
@@ -165,8 +167,18 @@ export interface MonsterData { // dans monsters.json
   gold?: { min: number; max: number };
   onTurnStart?: Effect[];    // effets appliqués au début de chacun de ses tours (mécaniques de boss)
   onHpBelow?: { percent: number; effects: Effect[] }; // une seule fois, quand ses PV passent sous ce % (sur lui-même)
-  onCombatStart?: { target: "self" | "allies" | "foes"; effects: Effect[] }; // au début du combat (règle de boss : la Torpeur ralentit les héros)
+  onCombatStart?: TriggeredEffects; // au début du combat (règle de boss : la Torpeur ralentit les héros)
+  onRoundStart?: TriggeredEffects;  // au début de chaque round, avant les intentions (le Couronné marque le héros qui a fait le plus de dégâts)
   immovable?: boolean;       // ne peut être ni poussé ni tiré (boss)
+}
+
+/** Qui une règle de monstre vise : lui-même, ses alliés, ses adversaires, ou l'adversaire qui a fait le plus de dégâts au round précédent. */
+export type RuleTarget = "self" | "allies" | "foes" | "topDamageFoe";
+
+/** Effets d'une règle de monstre, appliqués à un moment donné du combat. */
+export interface TriggeredEffects {
+  target: RuleTarget;
+  effects: Effect[];
 }
 
 /** Rencontre composée à la main, dans encounters.json ; son coût est la somme des threatCost de ses monstres. */

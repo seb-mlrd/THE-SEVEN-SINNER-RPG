@@ -94,6 +94,7 @@ const handlers: { [K in EffectType]: Handler<K> } = {
     const amount = damageAmount(effect, source, target);
     target.combat.hp = Math.max(0, target.combat.hp - amount);
     ctx.bus.emit("damage", { sourceId: source.uid, targetId: target.uid, amount, damageType: effect.damageType });
+    riposte(target, source, ctx);
   }),
 
   heal: onLivingTarget((effect, source, target, ctx) => {
@@ -149,6 +150,27 @@ const handlers: { [K in EffectType]: Handler<K> } = {
     ctx.bus.emit("corruption_gained", { targetId: target.uid, amount: effect.amount });
   },
 };
+
+// ─── Riposte ─────────────────────────────────────────────────────
+
+/** Une riposte ne déclenche pas d'autre riposte : pas de ping-pong entre deux porteurs. */
+let riposting = false;
+
+/** Le défenseur encore debout riposte contre un attaquant adverse, si un de ses statuts le prévoit. */
+function riposte(defender: Character, attacker: Character, ctx: EffectContext): void {
+  if (riposting || !defender.alive || !attacker.alive || defender.side === attacker.side) return;
+  for (const s of [...defender.combat.statuses]) {
+    const rule = ctx.db.status(s.dataId).riposte;
+    if (!rule || (rule.against && !attacker.combat.statuses.some((x) => x.dataId === rule.against))) continue;
+    riposting = true;
+    try {
+      ctx.bus.emit("riposte", { unitId: defender.uid, targetId: attacker.uid });
+      applyEffects(rule.effects, defender, attacker, ctx);
+    } finally {
+      riposting = false;
+    }
+  }
+}
 
 // ─── Points d'entrée ─────────────────────────────────────────────
 

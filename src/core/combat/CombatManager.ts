@@ -8,6 +8,7 @@ import type { Rng } from "../rng";
 import type { MonsterData, Position } from "../types";
 import { chooseAiAction } from "./ai";
 import type { EffectContext } from "./context";
+import { DamageTally, applyRules } from "./rules";
 import { applyEffects, returnStolenItems } from "./effects";
 import { describeIntent } from "./intents";
 import { tickStatuses } from "./statuses";
@@ -50,6 +51,7 @@ export class CombatManager implements Lines {
   private readonly planned = new Map<string, CombatAction>();
   /** Unités dont le déclencheur onHpBelow a déjà joué (une seule fois par combat). */
   private readonly triggered = new Set<string>();
+  private readonly tally = new DamageTally();
   private summoned = 0;
 
   constructor(opts: CombatOptions) {
@@ -57,6 +59,7 @@ export class CombatManager implements Lines {
     this.enemies = [...opts.enemies];
     this.ctx = { db: opts.db, rng: opts.rng, bus: opts.bus, inventory: opts.inventory, lines: this, summon: (src, id) => this.summon(src, id) };
     for (const u of [...opts.heroes, ...opts.enemies]) this.units.set(u.uid, u);
+    opts.bus.on("damage", (e) => this.tally.record(e.sourceId, e.amount));
   }
 
   unit(uid: string): Character | undefined {
@@ -76,12 +79,7 @@ export class CombatManager implements Lines {
       }
     }
     // Règles de boss posées d'entrée (la Torpeur ralentit toute l'équipe).
-    for (const enemy of this.enemies) {
-      const rule = (enemy.data as Partial<MonsterData>).onCombatStart;
-      if (!rule) continue;
-      const targets = rule.target === "self" ? [enemy] : rule.target === "allies" ? this.enemies : this.heroes;
-      for (const target of [...targets]) applyEffects(rule.effects, enemy, target, this.ctx);
-    }
+    applyRules(this, "onCombatStart", this.tally, this.ctx);
     this.phase = "ROUND_START";
     this.advance();
   }
@@ -232,6 +230,10 @@ export class CombatManager implements Lines {
           this.round++;
           const order = this.queue.newRound([...this.heroes, ...this.enemies], this.ctx.rng);
           this.ctx.bus.emit("round_started", { round: this.round, order });
+          // Règles de début de round (le Couronné marque qui a fait le plus de dégâts), avant les intentions.
+          this.tally.roll();
+          applyRules(this, "onRoundStart", this.tally, this.ctx);
+          this.processDeaths();
           this.planIntents();
           this.phase = "TURN_START";
           break;

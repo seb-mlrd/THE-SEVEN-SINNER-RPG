@@ -172,6 +172,7 @@ export class BestiaryScene extends Phaser.Scene {
     y += 20;
 
     if (m.immovable) line(t("bestiary.immovable"));
+    if (m.onRoundStart) line(t(`bestiary.roundStart.${m.onRoundStart.target}`, { effects: m.onRoundStart.effects.map((e) => effectLine(db, e)).join(", ") }));
     if (m.onCombatStart) line(t(`bestiary.combatStart.${m.onCombatStart.target}`, { effects: m.onCombatStart.effects.map((e) => effectLine(db, e)).join(", ") }));
     if (m.onHpBelow) line(t("bestiary.threshold", { percent: m.onHpBelow.percent, effects: m.onHpBelow.effects.map((e) => effectLine(db, e)).join(", ") }));
     if (m.onTurnStart?.length) line(t("bestiary.everyTurn", { effects: m.onTurnStart.map((e) => effectLine(db, e)).join(", ") }));

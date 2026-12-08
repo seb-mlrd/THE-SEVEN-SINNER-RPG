@@ -434,5 +434,22 @@
   "monster.boss_gourmandise.intro": "Une masse énorme se retourne au milieu des os rongés.\n« Encore. ENCORE. »\nUne part de chaque soin que vous recevez la nourrit. Chaque potion qu'elle avale la fait grandir.",
   "monster.boss_gourmandise.threshold": "L'Insatiable hurle de faim. Des larves pâles suintent de ses plis et rampent vers vous.",
   "monster.boss_gourmandise.devour": "L'Insatiable plonge la main dans votre sac et avale {item}.",
-  "monster.boss_gourmandise.death": "« J'ai... encore... faim... »\nLa masse s'affaisse sur elle-même. Pour la première fois, rien ne bouge dans le Ventre."
+  "monster.boss_gourmandise.death": "« J'ai... encore... faim... »\nLa masse s'affaisse sur elle-même. Pour la première fois, rien ne bouge dans le Ventre.",
+  "dungeon.orgueil.1.name": "La Galerie des Glaces",
+  "dungeon.orgueil.1.intro": "Mille reflets vous suivent dans les miroirs. Aucun ne vous ressemble tout à fait.",
+  "dungeon.orgueil.2.name": "La Cour des Vanités",
+  "dungeon.orgueil.2.intro": "Une cour entière attend un souverain. Les courtisans sont morts debout, le sourire figé.",
+  "dungeon.orgueil.3.name": "La Salle du Trône",
+  "dungeon.orgueil.3.intro": "Tout ici a été bâti pour un seul regard. Le sien.",
+  "status.short.marque": "MRQ",
+  "status.short.superbe": "SUP",
+  "monster.boss_orgueil.intro": "Une silhouette couronnée se lève d'un trône trop grand pour elle.\n« Qui ose briller en ma présence ? »\nCelui qui frappe le plus fort sera marqué, et le Couronné lui rendra chaque coup.",
+  "monster.boss_orgueil.threshold": "Le Couronné rajuste sa couronne d'une main tremblante. « Vous allez payer cet affront. »",
+  "monster.boss_orgueil.death": "« Je... suis... le roi... »\nLa couronne roule sur les marches du trône. Elle n'a jamais été qu'en fer peint.",
+  "log.riposte": "{name} riposte contre {target}",
+  "bestiary.roundStart.self": "À chaque round, sur lui-même : {effects}",
+  "bestiary.roundStart.allies": "À chaque round, sur ses alliés : {effects}",
+  "bestiary.roundStart.foes": "À chaque round, sur toute l'équipe : {effects}",
+  "bestiary.roundStart.topDamageFoe": "À chaque round, sur le héros qui a fait le plus de dégâts : {effects}",
+  "bestiary.combatStart.topDamageFoe": "Dès le début du combat, sur le héros le plus dangereux : {effects}"
 }

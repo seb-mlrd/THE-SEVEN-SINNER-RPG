@@ -48,6 +48,7 @@ export interface GameEvents {
   item_stolen: { thiefId: string; itemId: ItemId };
   item_devoured: { eaterId: string; itemId: ItemId };
   heal_siphoned: { fromId: string; toId: string; amount: number };
+  riposte: { unitId: string; targetId: string };
   items_returned: { thiefId: string; items: ItemStack[] };
   inventory_changed: Record<string, never>;
   combat_ended: { victory: boolean };

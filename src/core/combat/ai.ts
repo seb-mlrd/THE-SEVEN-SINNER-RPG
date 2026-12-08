@@ -1,4 +1,4 @@
-// IA ennemie (DESIGN.md § 7) : compétence au hasard parmi les utilisables, cible aux PV les plus bas.
+// IA ennemie (DESIGN.md § 7) : compétence au hasard parmi les utilisables, cible marquée d'abord, puis aux PV les plus bas.
 import type { Character } from "../Character";
 import type { SkillData } from "../types";
 import type { CombatAction } from "./CombatManager";
@@ -37,8 +37,10 @@ export function chooseAiAction(lines: Lines, unit: Character, ctx: EffectContext
   }
   const skill = ctx.rng.pick(usable);
   const targets = validTargets(lines, unit, skill, ctx);
+  // Une cible marquée (statut de type « mark ») passe avant les autres ; puis les PV les plus bas.
+  const marked = (c: Character) => Number(c.combat.statuses.some((s) => ctx.db.status(s.dataId).kind === "mark"));
   const byLowHp = skill.targets.side === "enemy"
-    ? [...targets].sort((a, b) => a.combat.hp - b.combat.hp)
+    ? [...targets].sort((a, b) => marked(b) - marked(a) || a.combat.hp - b.combat.hp)
     : [...targets].sort((a, b) => hpRatio(a) - hpRatio(b));
   return { type: "skill", skillId: skill.id, targetId: byLowHp[0].uid };
 }

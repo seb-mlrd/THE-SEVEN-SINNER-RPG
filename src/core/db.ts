@@ -121,6 +121,8 @@ export function validateData(raw: RawData): string[] {
   for (const status of raw.statuses) {
     checkEffects(`statut ${status.id}`, status.onPass);
     checkEffects(`statut ${status.id}`, status.healSiphon?.onSiphon);
+    checkEffects(`statut ${status.id}`, status.riposte?.effects);
+    if (status.riposte?.against && !statusIds.has(status.riposte.against)) errors.push(`statut ${status.id} : riposte contre un statut inconnu "${status.riposte.against}"`);
     if (status.healSiphon && (status.healSiphon.percent <= 0 || status.healSiphon.percent > 100)) errors.push(`statut ${status.id} : healSiphon.percent hors de ]0, 100]`);
   }
   for (const hero of raw.heroes) {
@@ -143,6 +145,7 @@ export function validateData(raw: RawData): string[] {
     checkEffects(`monstre ${m.id}`, m.onTurnStart);
     checkEffects(`monstre ${m.id}`, m.onHpBelow?.effects);
     checkEffects(`monstre ${m.id}`, m.onCombatStart?.effects);
+    checkEffects(`monstre ${m.id}`, m.onRoundStart?.effects);
     if (m.onHpBelow && (m.onHpBelow.percent <= 0 || m.onHpBelow.percent >= 100)) errors.push(`monstre ${m.id} : onHpBelow.percent hors de ]0, 100[`);
     if (m.sin && !raw.sins.some((sin) => sin.id === m.sin)) errors.push(`monstre ${m.id} : péché inconnu "${m.sin}"`);
     if (m.positions.length === 0 || m.positions.some((p) => p < 1 || p > 4)) errors.push(`monstre ${m.id} : positions invalides`);

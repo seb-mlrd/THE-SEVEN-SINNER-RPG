@@ -1089,13 +1089,308 @@ Side view, everything stays on the same ground line.
 
 ---
 
+# MONSTRES — Thème : Orgueil (donjons 10 à 12)
+
+Couleur d'accent : **`deep royal purple`** à la place de l'or terni. Ambiance : galeries de miroirs, cours de palais mortes, statues, blasons, dorures écaillées. Les poses sont droites, hautaines, théâtrales.
+
+## 23. Chevalier vaniteux — corps à corps, positions 1-2
+
+Il frappe avec dédain (Estoc dédaigneux) et se protège derrière son écu armorié (Garde hautaine : Rempart sur lui-même).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a knight in ornate polished plate armor engraved with his own coat of arms, a tall plumed helmet with the visor raised,
+a proud pale face with a sneer, a long thin sword held elegantly, a large heraldic shield with a purple and silver crest,
+a flowing purple cape, upright arrogant silhouette.
+Muted desaturated palette: cold steel greys, tarnished silver, dark purples, deep royal purple accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+An arrogant knight in ornate plate armor performs a disdainful thrust.
+He starts standing upright, shield raised, sword held low.
+He lifts his chin, draws the sword back with a slow elegant flourish,
+then he thrusts it straight forward to the left in one precise motion,
+and he withdraws the sword with a little flick and returns to his proud stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+An arrogant knight in ornate plate armor is struck by a blow from the left.
+He steps back to the right behind his shield, his plume shaking, an outraged expression on his face,
+then he straightens his armor with a disdainful gesture and returns to his proud stance.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 24. Duelliste déchu — corps à corps, rapide, positions 1-2
+
+Rapide et fragile ; il ouvre la chair (Fente, saignement) et garde un coup pour la fin (Botte secrète).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a gaunt dead duelist in a once-elegant slashed doublet and a wide feathered hat, pale grey skin, a thin mustache,
+a long rapier in one hand and a parrying dagger in the other, a fatal wound still visible through his doublet,
+lean graceful silhouette in a fencing stance.
+Muted desaturated palette: faded blacks, cold greys, dark reds, deep royal purple accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) : garde d'escrime | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A gaunt dead duelist stands in a fencing guard, rapier pointed forward, dagger held back,
+shifting his weight lightly from one foot to the other, the tip of his rapier making small circles.
+He does not move from his spot. The motion is light, tense and looping smoothly.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A gaunt dead duelist performs a fencing lunge.
+He starts in his fencing guard.
+He springs forward in a long low lunge to the left, his rapier extended in a straight line, his back arm raised for balance,
+the blade flicking in a quick slash at the end of the lunge,
+then he recovers back into his fencing guard.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A gaunt dead duelist is struck by a blow from the left.
+He twists and steps back to the right, his hat tipping, his dagger raised too late,
+then he snaps back into his fencing guard with a cold glare.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 25. Héraut couronné — soutien, positions 2-3
+
+Il galvanise ses alliés (Fanfare : Rage) et les soigne de ses louanges (Éloge) ; il frappe peu, avec la hampe de sa bannière.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+an undead herald in a faded tabard embroidered with a crown, a tall narrow paper crown on his skull-like head,
+a long banner pole with a tattered purple banner in one hand, a dented brass horn hanging at his side,
+hollow eyes, jaw open as if still proclaiming, tall thin solemn silhouette.
+Muted desaturated palette: faded purples, tarnished brass, bone white, dark greys, deep royal purple accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque (sort de soutien) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+Une seule animation d'attaque pour ses trois compétences : il lève sa bannière et sonne du cor.
+
+**Attaque :**
+```
+An undead herald raises his banner and blows his horn.
+He starts standing still, the banner pole in one hand.
+He plants the banner pole firmly, lifts the dented brass horn to his jaw and blows,
+the tattered banner whips in a gust, a faint deep purple glow spreading toward the left,
+then he lowers the horn and returns to his original pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+An undead herald is struck by a blow from the left.
+He reels backwards to the right, his paper crown crumples, his banner sways,
+then he steadies the banner, straightens his crown and returns to his solemn pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 26. Juge d'argent — à l'arrière, pose des statuts, positions 3-4
+
+Il désigne un coupable (Condamnation : Marqué, que tous les ennemis visent) et écrase le premier rang de son mépris (Affaibli).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a tall gaunt judge in long black and deep purple robes with a high ermine collar, a silver mask with a cold expressionless face,
+a powdered wig, a long silver gavel in one hand and a scroll of sentences in the other,
+rigid imposing silhouette.
+Muted desaturated palette: blacks, tarnished silver, ivory, deep royal purple accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque (sort) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A masked judge pronounces a sentence.
+He starts standing rigidly, the gavel in one hand and the scroll in the other.
+He raises the silver gavel high above his head,
+then he points it forward to the left like an accusing finger, a cold deep purple light flashing from his silver mask,
+and he lowers the gavel and returns to his rigid pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A masked judge is struck by a blow from the left.
+He staggers backwards to the right, his silver mask tilts, his scroll unrolls and flutters,
+then he straightens his mask with a slow cold gesture and returns to his rigid pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 27. Statue de gloire — corps à corps, tank, position 1
+
+Une statue de héros oublié, animée par son propre orgueil. Grosse défense, très lente (Coup de socle, Éclat de marbre qui peut étourdir).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a heroic marble statue of a nameless champion striking a triumphant pose, one arm raised holding a laurel wreath,
+a cracked marble cloak, gilded details flaking off, standing on a heavy square pedestal that it drags along,
+blank white eyes, chipped nose, massive rigid silhouette.
+Muted desaturated palette: white and grey marble, flaking gold leaf, dark shadows, deep royal purple accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) : une statue ne respire pas | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A heroic marble statue holds its triumphant pose almost perfectly still,
+a flake of gold leaf drifts down from its cloak, its raised arm trembles very slightly with a grinding sound.
+It does not move from its spot. The motion is minimal and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the pedestal stays on the same ground line.
+```
+
+**Attaque :**
+```
+A heroic marble statue performs a crushing blow.
+It starts in its triumphant pose.
+It slowly leans its whole body forward to the left, lifting the front of its heavy pedestal,
+then slams the pedestal down onto the ground in front of it with a burst of marble shards and dust,
+and it slowly straightens back into its triumphant pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the pedestal stays on the same ground line.
+```
+
+**Coup reçu :**
+```
+A heroic marble statue is struck by a blow from the left.
+It barely moves, a chip of marble flies off to the right, a new crack runs across its face,
+then it settles back into its triumphant pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the pedestal stays on the same ground line.
+```
+
+---
+
+# BOSS — Orgueil
+
+## 28. Le Couronné — Orgueil (donjon 12)
+
+Taille : la plus grande disponible. Canvas des animations : agrandir au maximum.
+
+Sa règle : à chaque round, il marque le héros qui a fait le plus de dégâts au round précédent ; les ennemis visent ce héros en priorité, et le Couronné riposte à chacun de ses coups. Sous 50 % de PV, il entre en rage et se protège.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a tall gaunt self-crowned king in magnificent but decaying royal regalia, a towering spiked crown too large for his head,
+a long ermine-trimmed deep purple mantle trailing behind him, a heavy jeweled longsword held point-down before him,
+a cold beautiful face frozen in contempt, rings on every finger, a broken mirror shard hanging from a chain at his chest,
+majestic imposing silhouette, embodiment of the sin of Pride.
+Muted desaturated palette: tarnished gold, ivory, cold greys, dominant deep royal purple accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) : Sentence | [ ] |
+| **Riposte** (mécanique) | Custom (prompt ci-dessous) — jouée quand il riposte contre un héros marqué | [ ] |
+| Coup reçu | Custom, ou flash rouge dans Phaser | [ ] |
+| Mort | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A tall self-crowned king stands majestically in place, both hands resting on the pommel of his sword planted point-down,
+his chin raised, his mantle stirring slightly, his cold eyes slowly scanning from side to side with contempt.
+He does not move from his spot. The motion is slow, regal and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A tall self-crowned king delivers a sentence with his sword.
+He starts standing with both hands on the pommel of his planted sword.
+He lifts the heavy sword high above his head with both hands, his mantle sweeping behind him,
+then brings it down in a slow, crushing vertical cut in front of him to the left,
+and he plants the sword point-down again and returns to his majestic stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Riposte :**
+```
+A tall self-crowned king ripostes with contempt.
+He starts standing with both hands on the pommel of his planted sword.
+Without moving his feet, he snaps the sword up and lashes out in one fast horizontal backhand cut toward the left,
+a flash of deep purple light following the blade,
+then he immediately plants the sword back down and resumes his majestic stance, chin raised.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Mort :**
+```
+A tall self-crowned king dies.
+He staggers, his sword slips from his hands and falls, he drops to his knees,
+his towering crown slides from his head and rolls on the ground, revealing it was only painted iron,
+and he collapses face-down onto his trailing mantle and lies still.
+Keep the exact same character design, colors and details while he collapses.
+Side view, everything stays on the same ground line.
+```
+
+---
+
 # À VENIR (après le MVP)
 
-Les 4 autres péchés : leurs monstres thématiques et leurs boss (la Paresse et la Gourmandise sont faites plus haut). Couleur d'accent à utiliser à la place de l'or terni :
+Les 3 autres péchés : leurs monstres thématiques et leurs boss (la Paresse, la Gourmandise et l'Orgueil sont faits plus haut). Couleur d'accent à utiliser à la place de l'or terni :
 
 | Péché | Boss | Couleur d'accent |
 |---|---|---|
-| Orgueil | Le Couronné | `deep royal purple` |
 | Colère | Le Furieux | `burning crimson red` |
 | Envie | Le Miroir | `poisonous dark green` |
 | Luxure | La Charmeresse | `dark rose pink` |
@@ -1111,4 +1406,5 @@ Les 4 autres péchés : leurs monstres thématiques et leurs boss (la Paresse et
 | 2026-12-07 | Prêteur sur gages, Huissier spectral | — | prompts ajoutés (nouveaux monstres de l'Avarice, phase 14) | — |
 | 2026-12-07 | Monstres de la Paresse, La Torpeur | — | prompts ajoutés (phase 14) | — |
 | 2026-12-08 | Monstres de la Gourmandise, L'Insatiable | — | prompts ajoutés (phase 14) | — |
+| 2026-12-08 | Monstres de l'Orgueil, Le Couronné | — | prompts ajoutés (phase 14) | — |
 | | | | | |

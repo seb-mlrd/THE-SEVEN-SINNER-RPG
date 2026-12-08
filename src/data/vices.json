@@ -25,5 +25,8 @@
     "modifiers": [{ "stat": "ad", "type": "flat", "value": 3 }, { "stat": "magicRes", "type": "flat", "value": -4 }] },
   { "id": "repu", "name": "Repu", "sin": "gourmandise",
     "description": "Lourd et satisfait, il ne court plus après rien, pas même la magie.",
-    "modifiers": [{ "stat": "maxHp", "type": "flat", "value": 6 }, { "stat": "maxMana", "type": "flat", "value": -6 }] }
+    "modifiers": [{ "stat": "maxHp", "type": "flat", "value": 6 }, { "stat": "maxMana", "type": "flat", "value": -6 }] },
+  {"id": "vaniteux", "name": "Vaniteux", "sin": "orgueil", "description": "Il frappe pour être vu, et oublie de parer.", "modifiers": [{"stat": "ad", "type": "flat", "value": 3}, {"stat": "defense", "type": "flat", "value": -3}]},
+  {"id": "hautain", "name": "Hautain", "sin": "orgueil", "description": "Il ne s'abaisse plus à courir ; les sorts glissent sur son dédain.", "modifiers": [{"stat": "magicRes", "type": "flat", "value": 4}, {"stat": "speed", "type": "flat", "value": -2}]},
+  {"id": "orgueilleux", "name": "Orgueilleux", "sin": "orgueil", "description": "Sa magie enfle avec son ego ; son corps, lui, n'a pas suivi.", "modifiers": [{"stat": "ap", "type": "flat", "value": 3}, {"stat": "maxHp", "type": "flat", "value": -8}]}
 ]

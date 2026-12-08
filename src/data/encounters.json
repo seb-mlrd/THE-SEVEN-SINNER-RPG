@@ -11,5 +11,9 @@
   {"id": "la_tablee", "sin": "gourmandise", "enemyIds": ["goinfre", "goinfre", "cuisinier_damne", "essaim_de_mouches"]},
   {"id": "les_cuisines", "sin": "gourmandise", "enemyIds": ["larve_gloutonne", "cuisinier_damne", "essaim_de_mouches", "essaim_de_mouches"]},
   {"id": "le_garde_manger", "sin": "gourmandise", "enemyIds": ["panse_ambulante", "larve_gloutonne", "cuisinier_damne"]},
-  {"id": "la_curee", "sin": "gourmandise", "enemyIds": ["larve_gloutonne", "larve_gloutonne", "essaim_de_mouches"]}
+  {"id": "la_curee", "sin": "gourmandise", "enemyIds": ["larve_gloutonne", "larve_gloutonne", "essaim_de_mouches"]},
+  {"id": "la_garde_d_honneur", "sin": "orgueil", "enemyIds": ["chevalier_vaniteux", "chevalier_vaniteux", "herault_couronne", "juge_d_argent"]},
+  {"id": "le_tribunal", "sin": "orgueil", "enemyIds": ["duelliste_dechu", "herault_couronne", "juge_d_argent", "juge_d_argent"]},
+  {"id": "la_galerie_des_gloires", "sin": "orgueil", "enemyIds": ["statue_de_gloire", "duelliste_dechu", "herault_couronne"]},
+  {"id": "le_duel", "sin": "orgueil", "enemyIds": ["duelliste_dechu", "duelliste_dechu", "juge_d_argent"]}
 ]

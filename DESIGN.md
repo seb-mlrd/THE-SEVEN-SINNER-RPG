@@ -253,6 +253,27 @@ Tentations : le lit de plumes, la cloche muette, le sablier arrêté (se reposer
 
 Tentations : le banquet abandonné, le garde-manger scellé, le chaudron. Vices : Glouton, Vorace, Repu. Objets maudits : Ceinture de l'ogre, Coupe du festin (tirés dans le chaudron).
 
+### L'Orgueil (donjons 10 à 12) — phase 14 [À confirmer]
+
+**Le Couronné** (boss du donjon 12) :
+- Au **début de chaque round**, il **marque** le héros qui a fait le plus de dégâts au round précédent (statuts compris ; personne au round 1, ni si aucun héros n'a frappé).
+- **Marqué** (1 round) : les ennemis le visent **en priorité** (l'IA choisit d'abord une cible marquée, puis les PV les plus bas) et il encaisse plus (−20 % de défense et de résistance magique).
+- **Superbe** (permanent, sur le Couronné) : il **riposte** à chaque coup que lui porte un héros marqué (40 % de son AD). Une riposte n'en déclenche jamais une autre.
+- Le joueur répartit donc ses dégâts, ou fait changer de rôle le héros marqué pour un round : protéger, soigner, échanger de place, plutôt que frapper.
+- Compétences : Sentence (physique, positions 1-2), Décret (magique sur toute l'équipe, peut affaiblir, 5 de Corruption), Génuflexion (magique sur une cible, peut étourdir).
+- Sous 50 % de PV, l'orgueil blessé : Rage et Rempart sur lui-même.
+- Briques génériques ajoutées : déclencheur `onRoundStart` sur les monstres ; cible de règle `topDamageFoe` ; statut de type `mark` ; `riposte` sur les statuts (avec `against` : seulement contre un attaquant qui porte ce statut).
+
+| Monstre | Rôle | Positions | Profil |
+|---|---|---|---|
+| Chevalier vaniteux | Corps à corps | 1–2 | Estoc dédaigneux ; Garde hautaine (Rempart sur lui-même). |
+| Duelliste déchu | Corps à corps, rapide | 1–2 | Fente (saignement, jusqu'à la position 3), Botte secrète (gros coup depuis la position 1). |
+| Héraut couronné | Soutien | 2–3 | Fanfare (Rage sur un allié), Éloge (soin) ; coup de hampe faible. |
+| Juge d'argent | Arrière, statuts | 3–4 | Condamnation (Marqué : tous les ennemis le visent), Mépris (zone, Affaibli). |
+| Statue de gloire | Tank | 1 | Très grosse défense, vitesse 1 ; Coup de socle, Éclat de marbre (zone, peut étourdir). |
+
+Tentations : le trône vide, la galerie des portraits, la statue du vainqueur. Vices : Vaniteux, Hautain, Orgueilleux. Objets maudits : Couronne usurpée, Miroir de poche (tirés sur le trône vide).
+
 ## 9. Hall
 
 - Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
@@ -450,3 +471,5 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Carte du gouffre** (menu, hall et carte) : les 7 péchés en colonnes, leurs 3 donjons descendant vers leur boss, puis le Manoir. Donjons purgés, prochain donjon (qui pulse), à venir. Un péché pas encore atteint garde ses secrets : nom de son boss en « ??? », donjons sans nom ni description. La porte du Manoir s'ouvre quand les 21 donjons sont finis (le Manoir lui-même reste à concevoir).
 
 - [ ] **Équilibrage de la Gourmandise et courbe des monstres** (`npm run sim -- --dungeons 9 --seeds 300`). Avec +18 % de stats par donjon sans fin, les donjons 7 et 8 tombaient à 36-56 % même avec d'autres monstres : les héros ne suivent plus. Nouveau réglage `threat.monsterStatsBySin` : le taux de renfort par donjon est donné par péché (18, 18, puis 6 pour la Gourmandise ; les péchés suivants reprennent 18 tant qu'ils ne sont pas réglés). Résultats, équipe de départ / équipe à 4 : donjon 7 à 89-90 %, donjon 8 à 82-84 %, l'Insatiable à 78-79 %. Le simulateur n'achète rien au Colporteur (plus de 600 or inutilisés au donjon 9) : un joueur réel est plus fort. **À revoir** quand les 7 péchés seront écrits : la courbe complète jusqu'au donjon 21.
+
+- [ ] **Équilibrage de l'Orgueil** (`npm run sim -- --dungeons 12 --seeds 300`). Renfort des monstres à 6 % par donjon, comme la Gourmandise (`monsterStatsBySin` : 18, 18, 6, 6). Résultats, équipe de départ / équipe à 4 : donjon 10 à 84-87 %, donjon 11 à 92-97 %, le Couronné à 76 %. Le simulateur ne sait pas jouer la marque (le héros marqué continue de frapper et prend chaque riposte) : un joueur qui la contourne fera mieux.

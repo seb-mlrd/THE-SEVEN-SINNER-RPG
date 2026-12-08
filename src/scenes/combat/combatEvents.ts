@@ -132,6 +132,7 @@ export function listenCombatEvents(bus: EventBus, host: CombatEventHost): void {
     log.push(hasText(key) ? t(key, { item }) : t("log.devoured", { name: name(e.eaterId), item }));
   });
   onImpact("heal_siphoned", (e) => log.push(t("log.siphoned", { name: name(e.toId), target: name(e.fromId), amount: e.amount })));
+  onImpact("riposte", (e) => log.push(t("log.riposte", { name: name(e.unitId), target: name(e.targetId) })));
   onImpact("items_returned", () => log.push(t("log.returned")));
   onImpact("unit_displaced", (e) => log.push(t(e.to > e.from ? "log.pushed" : "log.pulled", { target: name(e.targetId), to: e.to })));
   onImpact("displace_resisted", (e) => log.push(t("log.immovable", { target: name(e.targetId) })));
