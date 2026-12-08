@@ -468,13 +468,327 @@ Side view, everything stays on the same ground line.
 
 ---
 
+# MONSTRES — Thème : Paresse (donjons 4 à 6)
+
+Couleur d'accent : **`muted blue-grey`** à la place de l'or terni. Ambiance : cloître abandonné, dortoirs poussiéreux, brume, sommeil sans fin. Les poses restent lourdes et lentes, même en attaque.
+
+## 11. Somnambule — corps à corps, positions 1-2
+
+Il marche les yeux clos et s'effondre sur sa victime (Étreinte molle, Affaissement, qui engourdit).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a gaunt sleepwalking man in a long torn grey nightshirt, eyes closed, head lolling to one side,
+arms hanging limply forward, bare dirty feet, thin dusty hair, a frayed blanket draped over one shoulder,
+slack expressionless face, slouched shambling silhouette.
+Muted desaturated palette: cold greys, dusty whites, muted blue-grey accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) : il oscille, le template respirerait trop vif | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A gaunt sleepwalking man in a torn nightshirt sways slowly in place with his eyes closed,
+his head lolling gently from side to side, his limp arms swinging slightly, his blanket slipping on his shoulder.
+He does not move from his spot. The motion is slow, drowsy and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A gaunt sleepwalking man with closed eyes lunges in a heavy collapse.
+He starts standing limply, arms hanging forward.
+He tilts slowly forward to the left as if falling asleep on his feet,
+then his whole body drops heavily onto the space in front of him, limp arms wrapping around it,
+and he slowly pushes himself back up and returns to his swaying pose, eyes still closed.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A gaunt sleepwalking man with closed eyes is struck by a blow from the left.
+His body jerks backwards to the right like a puppet, his head snaps back,
+he does not open his eyes, then he slowly sways back into his drowsy standing pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 12. Limace de suie — corps à corps, positions 1-2 (Character Type : Custom)
+
+Une limace énorme nourrie de cendres froides. Elle empoisonne (Bave de suie) et fait trébucher (Reptation, qui engourdit).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different creature:
+a huge black slug as large as a crouching man, its glistening body coated in soot and cold ash,
+a trail of dark slime beneath it, two drooping eye stalks, a wide toothless mouth dripping black ooze,
+fragments of broken roof tiles and burnt wood stuck in its back, low and long silhouette.
+Muted desaturated palette: charcoal blacks, ash greys, muted blue-grey highlights on the slime.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A huge soot-covered slug pulses slowly in place, its body swelling and contracting,
+its drooping eye stalks swaying, a drop of black slime falling from its mouth.
+It does not move from its spot. The motion is slow and looping smoothly.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, body stays on the same ground line.
+```
+
+**Attaque :**
+```
+A huge soot-covered slug spits and lunges.
+It starts resting low on the ground.
+It rears the front half of its body up, its mouth opening wide,
+then it slams forward to the left and spits a thick stream of black ooze in front of it,
+and it slowly sinks back down into its resting pose.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, body stays on the same ground line.
+```
+
+**Coup reçu :**
+```
+A huge soot-covered slug is struck by a blow from the left.
+Its soft body caves in where it is hit and ripples backwards to the right, a puff of ash bursting off its back,
+its eye stalks retract, then its body slowly swells back to shape and returns to its resting pose.
+Keep the exact same creature design, proportions, colors and details in every frame.
+The creature faces left the whole time. Side view, body stays on the same ground line.
+```
+
+## 13. Frère berceur — soutien, positions 2-3
+
+Un moine qui veille sur le sommeil des autres. Il soigne (Berceuse, régénération) et protège (Couverture) ; il frappe peu, avec un cierge éteint.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+an old heavy-lidded monk in a long dusty grey habit with a deep hood, a rope belt with a small hand bell,
+a tall unlit church candle held like a staff in one hand, a folded grey wool blanket over his other arm,
+half-closed sleepy eyes, soft round face, calm and unsettling, stooped silhouette.
+Muted desaturated palette: dusty greys, faded browns, muted blue-grey accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque (sort de soutien) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+Une seule animation d'attaque sert à ses trois compétences : le geste reste neutre, une bénédiction lente.
+
+**Attaque :**
+```
+An old sleepy monk holding a tall unlit candle performs a slow blessing.
+He starts standing still, the candle in one hand, the folded blanket over the other arm.
+He raises the candle slowly and sways it from side to side as if rocking a cradle,
+a faint pale blue-grey mist drifting from the wick toward the left,
+then he lowers the candle and returns to his original pose, eyes half-closed.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+An old sleepy monk is struck by a blow from the left.
+He staggers backwards to the right, his hood slips, the small bell at his belt rings,
+he clutches his candle to keep his balance, then calmly straightens his hood and returns to his standing pose.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 14. Fileuse de brume — à l'arrière, pose des statuts, positions 3-4
+
+Elle tisse le brouillard entre les lits. Elle engourdit le premier rang (Brume soporifique) et endort une cible (Fil de sommeil, qui étourdit).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a tall emaciated woman in a long tattered grey veil and layered gauze robes, her face hidden behind the veil except for pale lips,
+long thin fingers holding a spindle from which pale threads of mist unravel,
+wisps of fog trailing from the hem of her robes, very long fingernails, eerie elegant silhouette.
+Muted desaturated palette: pale greys, ivory, muted blue-grey mist.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque (sort) | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A tall veiled woman slowly spins a spindle in place, pale threads of mist unwinding and drifting around her,
+her veil and gauze robes stirring softly as if in a slow breeze.
+She does not move from her spot. The motion is slow, hypnotic and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A tall veiled woman casts a spell of sleep with her spindle.
+She starts standing still, holding her spindle in front of her.
+She lifts the spindle high and spins it quickly, gathering a thick coil of pale mist threads,
+then she flicks her long fingers forward to the left and the threads shoot out in a drifting web of blue-grey fog,
+and she lowers the spindle and returns to her original pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A tall veiled woman is struck by a blow from the left.
+She bends backwards to the right, her veil whips around her face, the mist threads snap and scatter,
+then she slowly gathers the threads back onto her spindle and returns to her standing pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 15. Gisant éveillé — corps à corps, tank, position 1
+
+Un chevalier de marbre levé de son tombeau, arrêté à mi-chemin. Très résistant, très lent (Poing de pierre, Pesanteur qui engourdit le premier rang).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a heavy marble statue of a knight from a tomb effigy, come half to life, cracked grey stone armor,
+hands still partly joined as if in prayer, a stone sword fused to his chest, a lion carved at his feet broken off,
+dust and moss in the cracks, blank carved eyes, massive slow and imposing silhouette.
+Muted desaturated palette: cold marble greys, dark moss green-grey, muted blue-grey shadows.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) : une statue ne respire pas | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A heavy marble knight statue stands almost perfectly still,
+a faint trickle of dust falls from the cracks of his armor, his head turns very slightly with a grinding motion.
+He does not move from his spot. The motion is minimal, heavy and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Attaque :**
+```
+A heavy marble knight statue performs a slow crushing punch.
+He starts standing still, hands joined in front of his chest.
+He slowly separates his stone hands with a cracking of marble and raises one fist high,
+then he brings the fist down heavily in front of him to the left, a cloud of dust bursting on impact,
+and he slowly returns his hands together to his original pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A heavy marble knight statue is struck by a blow from the left.
+He barely moves, a chip of marble flies off his shoulder to the right, new cracks spread across his armor,
+dust pours from the cracks, then he settles back into his still pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+---
+
+# BOSS — Paresse
+
+## 16. La Torpeur — Paresse (donjon 6)
+
+Taille : la plus grande disponible. Une forme énorme, à demi allongée, qui ne se lève jamais complètement. Canvas des animations : agrandir au maximum.
+
+Sa règle : toute l'équipe est ralentie (−30 % de vitesse) ; un héros qui passe son tour s'éveille (+50 % d'attaque et de puissance). Sous 50 % de PV, elle se rendort et ses plaies se referment.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+an immense pale sleeping giantess half-reclining on a decaying stone bed, wrapped in heavy grey shrouds thick with dust and cobwebs,
+long tangled grey hair spilling to the floor, heavy closed eyelids, a slack sorrowful face,
+enormous limp arms resting on the bed, several sleeping figures tangled in her shrouds,
+a cracked bronze church bell hanging from the headboard, massive low and sprawling silhouette, embodiment of the sin of Sloth.
+Muted desaturated palette: dusty greys, pale ivory skin, dominant muted blue-grey accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) : Écrasement lent | [ ] |
+| **Bâillement** (sort) | Custom (prompt ci-dessous) — joué par Bâillement et Berceuse funèbre | [ ] |
+| Coup reçu | Custom, ou flash rouge dans Phaser | [ ] |
+| Mort | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+An immense sleeping giantess half-reclining on a stone bed breathes slowly and deeply,
+her chest rising and falling under the dusty shrouds, a strand of hair stirring with each breath,
+the sleeping figures in her shrouds shifting slightly, the cracked bell swaying faintly.
+She does not move from her spot. The motion is very slow, heavy and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the bed stays on the same ground line.
+```
+
+**Attaque :**
+```
+An immense sleeping giantess performs a slow crushing blow without waking.
+She starts reclining still, her enormous arm resting on the bed.
+She slowly lifts the enormous limp arm, dust and cobwebs falling from it,
+then lets it fall heavily in front of her to the left, crushing the ground with a burst of dust,
+and she slowly drags the arm back onto the bed and returns to her sleeping pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the bed stays on the same ground line.
+```
+
+**Bâillement :**
+```
+An immense sleeping giantess yawns.
+She starts reclining still with her eyes closed.
+She slowly tilts her head back and opens her mouth in an enormous yawn,
+a heavy wave of pale blue-grey mist rolls out of her mouth toward the left and spreads along the ground,
+then she closes her mouth, her head sinks back down and she returns to her sleeping pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, the bed stays on the same ground line.
+```
+
+**Mort :**
+```
+An immense sleeping giantess dies.
+Her breathing slows and stops, her enormous arm slides off the bed,
+her body slowly deflates and sinks into the shrouds, which collapse into a heap of dust and grey cloth,
+the sleeping figures crumble to dust, and the cracked bell falls and lies on top of the heap.
+Keep the exact same character design, colors and details while she collapses.
+Side view, everything stays on the same ground line.
+```
+
+---
+
 # À VENIR (après le MVP)
 
-Les 6 autres péchés : leurs monstres thématiques et leurs boss. Couleur d'accent à utiliser à la place de l'or terni :
+Les 5 autres péchés : leurs monstres thématiques et leurs boss (la Paresse est faite plus haut). Couleur d'accent à utiliser à la place de l'or terni :
 
 | Péché | Boss | Couleur d'accent |
 |---|---|---|
-| Paresse | La Torpeur | `muted blue-grey` |
 | Gourmandise | L'Insatiable | `sickly orange` |
 | Orgueil | Le Couronné | `deep royal purple` |
 | Colère | Le Furieux | `burning crimson red` |
@@ -490,4 +804,5 @@ Les 6 autres péchés : leurs monstres thématiques et leurs boss. Couleur d'acc
 | 2026-12-04 | Gardien | Text, v3 | — | ✅ retenu |
 | 2026-12-05 | Monstres et boss | — | prompts d'action détaillés (départ → préparation → coup → retour) | — |
 | 2026-12-07 | Prêteur sur gages, Huissier spectral | — | prompts ajoutés (nouveaux monstres de l'Avarice, phase 14) | — |
+| 2026-12-07 | Monstres de la Paresse, La Torpeur | — | prompts ajoutés (phase 14) | — |
 | | | | | |

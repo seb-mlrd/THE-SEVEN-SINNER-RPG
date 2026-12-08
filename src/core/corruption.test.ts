@@ -57,7 +57,7 @@ describe("corruption", () => {
 
   it("péché sans vice : la jauge reste bloquée au seuil", () => {
     const s = newGame(db, 4);
-    s.dungeon = db.rules.dungeonsPerSin + 1; // Paresse : aucun vice écrit
+    s.dungeon = db.rules.dungeonsPerSin * 2 + 1; // Gourmandise : aucun vice écrit
     const r = addCorruption(db, s, s.party[0], max + 20);
     expect(r).toMatchObject({ vice: null, corruption: max });
   });

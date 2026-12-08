@@ -1,4 +1,4 @@
-// Menu du jeu, ouvert depuis le hall ou la carte : bestiaire, jalons, volume du son, retour à l'écran titre.
+// Menu du jeu, ouvert depuis le hall ou la carte : bestiaire, carte du gouffre, jalons, volume du son, retour à l'écran titre.
 import Phaser from "phaser";
 import { t } from "../core/i18n";
 import { VOLUME_STEPS, audioSettings, setVolume, type AudioSettings } from "./audioSettings";
@@ -29,7 +29,7 @@ export class GameMenu {
 
   constructor(scene: Phaser.Scene, opts: GameMenuOptions) {
     this.scene = scene;
-    const height = PAD + 20 + STEP * 2 + 8 + 20 * 2 + 10 + STEP * 2 + PAD - 6;
+    const height = PAD + 20 + STEP * 3 + 8 + 20 * 2 + 10 + STEP * 2 + PAD - 6;
     const left = (W - WIDTH) / 2, top = Math.round((H - height) / 2);
     // Le voile intercepte les clics destinés à la scène dessous ; un clic dessus ferme le menu.
     this.add(scene.add.rectangle(0, 0, W, H, 0x000000, 0.65).setOrigin(0).setInteractive().on("pointerdown", () => this.close()));
@@ -41,6 +41,11 @@ export class GameMenu {
     this.add(new Button(scene, bx, y, bw, BUTTON_H, t("menu.bestiary"), () => {
       this.close();
       goTo(scene, "BestiaryScene", { back: opts.from, hero: opts.hero });
+    }));
+    y += STEP;
+    this.add(new Button(scene, bx, y, bw, BUTTON_H, t("menu.worldMap"), () => {
+      this.close();
+      goTo(scene, "WorldMapScene", { back: opts.from, hero: opts.hero });
     }));
     y += STEP;
     this.add(new Button(scene, bx, y, bw, BUTTON_H, t("menu.milestones"), () => {

@@ -98,10 +98,12 @@ export class SkillsScene extends Phaser.Scene {
       text(this, RIGHT_X + 6, TOP + 24, t(pending > 0 ? "skills.poolEmpty" : "skills.noUpgrade"), { size: 8, color: COLORS.dim, wrap: COL_W - 12 });
       return;
     }
-    text(this, RIGHT_X + 6, TOP + 22, t("skills.choose"), { size: 8, color: COLORS.dim, wrap: COL_W - 12 });
+    // Les choix commencent sous l'explication, quelle que soit sa hauteur, avec une marge.
+    const help = text(this, RIGHT_X + 6, TOP + 22, t("skills.choose"), { size: 8, color: COLORS.dim, wrap: COL_W - 12 });
+    const first = help.y + help.height + 10;
     offers.forEach((offer, i) => {
       const skill = db.skill(offer.skill);
-      const y = TOP + 40 + i * (ROW_STEP + 10);
+      const y = first + i * (ROW_STEP + 12);
       const note = offer.replaces ? t("skills.replaces", { skill: db.skill(offer.replaces).name }) : t("skills.newSkill");
       new Button(this, RIGHT_X + 4, y, COL_W - 8, ROW_H + 8, `${skill.name}\n${note}`, () => { if (chooseUpgrade(db, state, this.uid, offer.skill)) this.refresh(); }, 9)
         .onHover(() => this.tooltip.show(skillInfoText(db, skill, note), RIGHT_X - 2, y, 1, 0), () => this.tooltip.hide());

@@ -1,6 +1,6 @@
 [
   { "id": "avarice", "name": "Avarice", "color": "#c9a227", "bossId": "boss_avarice" },
-  { "id": "paresse", "name": "Paresse", "color": "#6b7a8a" },
+  { "id": "paresse", "name": "Paresse", "color": "#6b7a8a", "bossId": "boss_paresse" },
   { "id": "gourmandise", "name": "Gourmandise", "color": "#c46a2b" },
   { "id": "orgueil", "name": "Orgueil", "color": "#6e3f8f" },
   { "id": "colere", "name": "Colère", "color": "#9e2a2a" },

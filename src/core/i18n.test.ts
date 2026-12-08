@@ -32,7 +32,9 @@ describe("i18n", () => {
       ...["rewards", "companion", "combat"].flatMap((k) => [`roomScene.title.${k}`, `roomScene.desc.${k}`]),
       ...db.sins.flatMap((sin) => [`sin.${sin.id}.definite`, `sin.${sin.id}.defeated`]),
       ...[...db.heroes.keys()].flatMap((id) => [`heroClass.${id}.definite`, `hero.${id}.recruit`]),
-      ...[1, 2, 3].flatMap((i) => [`dungeon.avarice.${i}.name`, `dungeon.avarice.${i}.intro`]),
+      // chaque péché qui a son boss a ses donjons nommés
+      ...db.sins.filter((sin) => sin.bossId).flatMap((sin) => [1, 2, 3].flatMap((i) => [`dungeon.${sin.id}.${i}.name`, `dungeon.${sin.id}.${i}.intro`])),
+      ...db.sins.filter((sin) => sin.bossId).flatMap((sin) => ["intro", "death"].map((k) => `monster.${sin.bossId}.${k}`)),
       ...[1, 2, 3, 4, 5, 6].map((n) => `number.${n}`),
       ...["enemy", "ally", "self"].map((s) => `combat.side.${s}`),
       "combat.victory", "combat.defeat",

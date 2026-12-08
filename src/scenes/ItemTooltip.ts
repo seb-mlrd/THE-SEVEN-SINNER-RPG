@@ -58,7 +58,7 @@ export function effectLine(db: Db, e: Effect): string {
     case "summon": return t("tooltip.summon", { count: e.count, monster: db.monster(e.monsterId).name });
     case "applyStatus": {
       const status = db.status(e.statusId);
-      let line = t("tooltip.status", { status: status.name, turns: e.turns });
+      let line = status.permanent ? t("tooltip.statusPermanent", { status: status.name }) : t("tooltip.status", { status: status.name, turns: e.turns });
       if ((status.kind === "dot" || status.kind === "hot") && (e.flat || e.scaling)) line += t("tooltip.perTurn", { power: scaled(e.flat, e.scaling, e.ratio) });
       if (e.chance !== undefined && e.chance < 1) line += t("tooltip.chance", { chance: Math.round(e.chance * 100) });
       return line;

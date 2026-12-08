@@ -7,10 +7,10 @@ import { fullName } from "../core/names";
 import { collectGold, collectItem, healParty, recruitHero, replaceRunSlot, type Rewards } from "../core/rooms";
 import { completeRoom, finishDungeon, type RoomContent } from "../core/run";
 import type { ItemStack } from "../core/types";
-import type { HallReport } from "./HallScene";
+import type { HallReport } from "./ReportDialog";
 import { itemTooltipText } from "./ItemTooltip";
 import { playMusic } from "./music";
-import { progressLines } from "./progressText";
+import { progressSections } from "./progressText";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, goTo, panel, text } from "./ui";
@@ -219,17 +219,25 @@ export class RoomScene extends Phaser.Scene {
     }
     const outcome = finishDungeon(db, state);
     session.save();
-    const lines = [t("hall.return.text")];
+    const sinLines: string[] = [];
+    let sinColor: string = COLORS.gold;
     if (outcome.sinDefeated) {
       const sin = db.sins.find((s) => s.id === outcome.sinDefeated)!;
       const remaining = db.sins.length - state.defeatedSins.length;
       const defeated = hasText(`sin.${sin.id}.defeated`) ? t(`sin.${sin.id}.defeated`) : capitalize(sin.name);
       const left = remaining > 0 ? t("hall.sinsRemaining", { count: hasText(`number.${remaining}`) ? t(`number.${remaining}`) : remaining }) : t("hall.sinsRemaining.none");
-      lines.push(`${defeated} ${left}`);
+      sinLines.push(`${defeated} ${left}`);
+      sinColor = sin.color;
     }
-    lines.push(t("hall.dungeonCleared", { dungeon: outcome.dungeon, gold: outcome.gold }));
-    lines.push(...progressLines(db, state, outcome.levelUps, outcome.milestones));
-    const report: HallReport = { title: t("hall.return.title"), lines };
+    const report: HallReport = {
+      title: t("hall.return.title"),
+      intro: t("hall.return.text"),
+      sections: [
+        { heading: t("report.sin"), color: sinColor, lines: sinLines },
+        { heading: t("report.loot"), color: COLORS.gold, lines: [t("hall.dungeonCleared", { dungeon: outcome.dungeon, gold: outcome.gold })] },
+        ...progressSections(db, state, outcome.levelUps, outcome.milestones),
+      ],
+    };
     goTo(this, "HallScene", { report });
   }
 }

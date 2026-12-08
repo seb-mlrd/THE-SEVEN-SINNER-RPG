@@ -3,6 +3,7 @@ import Phaser from "phaser";
 import type { Character } from "../../core/Character";
 import type { HeroData, MonsterData } from "../../core/types";
 import { t } from "../../core/i18n";
+import { session } from "../session";
 import type { AnimState } from "../sprites";
 import { BOSS_COLOR, COLORS, FONT, MONSTER_COLOR, ROLE_COLORS, fitOneLine } from "../ui";
 import { UnitSprite } from "./UnitSprite";
@@ -23,10 +24,24 @@ const NAME_MAX_WIDTH = UNIT_SPACING - 2;
 /** Hauteur du nom au-dessus de la zone de l'unité (les têtes des sprites dépassent de cette zone). */
 const NAME_OFFSET = 18;
 
+/** Recul du boss par rapport à l'équipe, et place qu'il occupe devant les unités qui se tiennent derrière lui. */
+const BOSS_GAP = 40;
+const BEHIND_BOSS_GAP = 88;
+const BEHIND_BOSS_SPACING = 56;
+
+/** Vrai quand la ligne ennemie est menée par un boss (toujours en position 1 : il est immobile). */
+let bossLine = false;
+export function setBossLine(value: boolean): void {
+  bossLine = value;
+}
+
 export function unitX(side: Character["side"], index: number): number {
   // Symétrie : héros à gauche, ennemis à droite, la position 1 de chaque camp au plus près du centre.
-  const offset = FRONT_GAP + index * UNIT_SPACING;
-  return side === "hero" ? CENTER_X - offset : CENTER_X + offset;
+  if (side === "hero") return CENTER_X - FRONT_GAP - index * UNIT_SPACING;
+  if (!bossLine) return CENTER_X + FRONT_GAP + index * UNIT_SPACING;
+  // Le boss, plus grand, se tient en retrait ; ses renforts se serrent derrière lui pour rester dans l'écran.
+  const bossX = CENTER_X + FRONT_GAP + BOSS_GAP;
+  return index === 0 ? bossX : bossX + BEHIND_BOSS_GAP + (index - 1) * BEHIND_BOSS_SPACING;
 }
 
 export class UnitView extends Phaser.GameObjects.Container {
@@ -94,7 +109,7 @@ export class UnitView extends Phaser.GameObjects.Container {
     this.hpText.setText(`${Math.max(0, u.combat.hp)}/${maxHp}`);
     this.statusText.setText(
       u.combat.statuses
-        .map((s) => `${t(`status.short.${s.dataId}`)}${s.stacks > 1 ? `×${s.stacks}` : ""}:${s.turnsLeft}`)
+        .map((s) => `${t(`status.short.${s.dataId}`)}${s.stacks > 1 ? `×${s.stacks}` : ""}${session.db.status(s.dataId).permanent ? "" : `:${s.turnsLeft}`}`)
         .join(" "),
     );
   }

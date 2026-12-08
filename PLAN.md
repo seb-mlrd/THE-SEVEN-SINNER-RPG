@@ -136,6 +136,8 @@ Commencée avant la fin de la phase 9, à la demande explicite (exception à l'o
 - [x] Le Thésaurier revu (`DESIGN.md` § 8) : vol annoncé un tour à l'avance, appel de 2 Gobelins sous 50 % de PV ; déclencheur générique `onHpBelow` et effet `summon`, en données
 - [x] Quelques rencontres composées à la main, mêlées au tirage par budget de menace
 - [ ] Les 6 autres boss et leurs mécaniques, leurs monstres, leurs tentations et leurs vices, et l'équilibrage du budget de menace sur toute la progression
+  - [x] Paresse : la Torpeur (statut permanent, Éveil en passant son tour, sommeil réparateur sous 50 %), 5 monstres, 4 rencontres, 3 tentations, 3 vices, 2 objets maudits ; équilibrée au simulateur
+  - [ ] Gourmandise, Orgueil, Colère, Envie, Luxure
 
 ### Phase 15 — Profondeur
 - [ ] Critique, précision et esquive ; résistances aux statuts ; nouveaux héros

@@ -7,5 +7,8 @@
   { "id": "provocation", "name": "Provocation", "kind": "taunt", "modifiers": [{ "stat": "defense", "type": "percent", "value": 20 }], "stackable": false, "harmful": false },
   { "id": "rempart", "name": "Rempart", "kind": "modifier", "modifiers": [{ "stat": "defense", "type": "percent", "value": 30 }, { "stat": "magicRes", "type": "percent", "value": 20 }], "stackable": false, "harmful": false },
   { "id": "affaibli", "name": "Affaibli", "kind": "modifier", "modifiers": [{ "stat": "ad", "type": "percent", "value": -25 }, { "stat": "ap", "type": "percent", "value": -25 }], "stackable": false, "harmful": true },
-  { "id": "brulure", "name": "Brûlure", "kind": "dot", "damageType": "magic", "stackable": true, "maxStacks": 2, "harmful": true }
+  { "id": "brulure", "name": "Brûlure", "kind": "dot", "damageType": "magic", "stackable": true, "maxStacks": 2, "harmful": true },
+  {"id": "engourdi", "name": "Engourdi", "kind": "modifier", "modifiers": [{"stat": "speed", "type": "percent", "value": -40}], "stackable": false, "harmful": true, "description": "Les membres pèsent comme du plomb : −40 % de vitesse."},
+  {"id": "torpeur", "name": "Torpeur", "kind": "modifier", "modifiers": [{"stat": "speed", "type": "percent", "value": -30}], "stackable": false, "harmful": true, "permanent": true, "onPass": [{"type": "applyStatus", "statusId": "eveil", "turns": 3}, {"type": "restoreMana", "flat": 10}], "description": "−30 % de vitesse tant que la Torpeur vit ; rien ne la dissipe. Passer son tour éveille le héros : +50 % d'attaque et de puissance, +100 % de vitesse pendant 2 tours, et 10 de mana."},
+  {"id": "eveil", "name": "Éveil", "kind": "modifier", "modifiers": [{"stat": "ad", "type": "percent", "value": 50}, {"stat": "ap", "type": "percent", "value": 50}, {"stat": "speed", "type": "percent", "value": 100}], "stackable": false, "harmful": false, "description": "Arraché au sommeil : +50 % d'attaque et de puissance, +100 % de vitesse."}
 ]

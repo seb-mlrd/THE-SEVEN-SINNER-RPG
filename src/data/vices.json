@@ -7,5 +7,8 @@
     "modifiers": [{ "stat": "defense", "type": "flat", "value": 3 }, { "stat": "speed", "type": "flat", "value": -2 }] },
   { "id": "usurier", "name": "Usurier", "sin": "avarice",
     "description": "Chaque sort se paie de sa propre chair, et il compte les intérêts.",
-    "modifiers": [{ "stat": "ap", "type": "flat", "value": 3 }, { "stat": "maxHp", "type": "flat", "value": -8 }] }
+    "modifiers": [{ "stat": "ap", "type": "flat", "value": 3 }, { "stat": "maxHp", "type": "flat", "value": -8 }] },
+  {"id": "indolent", "name": "Indolent", "sin": "paresse", "description": "Il ne se presse plus pour rien, et plus grand-chose ne l'entame.", "modifiers": [{"stat": "speed", "type": "flat", "value": -2}, {"stat": "maxHp", "type": "flat", "value": 8}]},
+  {"id": "somnolent", "name": "Somnolent", "sin": "paresse", "description": "Il frappe comme on se retourne dans son lit : lourdement, et sans viser.", "modifiers": [{"stat": "ad", "type": "flat", "value": -2}, {"stat": "defense", "type": "flat", "value": 3}]},
+  {"id": "apathique", "name": "Apathique", "sin": "paresse", "description": "Plus rien ne le touche, pas même la magie qu'il devrait servir.", "modifiers": [{"stat": "ap", "type": "flat", "value": -3}, {"stat": "magicRes", "type": "flat", "value": 4}]}
 ]

@@ -8,6 +8,7 @@ import { RoomScene } from "./scenes/RoomScene";
 import { ShopScene } from "./scenes/ShopScene";
 import { SkillsScene } from "./scenes/SkillsScene";
 import { BestiaryScene } from "./scenes/BestiaryScene";
+import { WorldMapScene } from "./scenes/WorldMapScene";
 import { TemptationScene } from "./scenes/TemptationScene";
 
 const WIDTH = 640;
@@ -31,7 +32,7 @@ const game = new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
     zoom: integerZoom(),
   },
-  scene: [BootScene, PrologueScene, HallScene, ShopScene, SkillsScene, BestiaryScene, MapScene, CombatScene, RoomScene, TemptationScene],
+  scene: [BootScene, PrologueScene, HallScene, ShopScene, SkillsScene, BestiaryScene, WorldMapScene, MapScene, CombatScene, RoomScene, TemptationScene],
 });
 
 window.addEventListener("resize", () => game.scale.setZoom(integerZoom()));

@@ -14,10 +14,11 @@ import { drawArena, introLine } from "./combat/arena";
 import { CombatLog } from "./combat/CombatLog";
 import { endCombat, summonedName, unitNames } from "./combat/combatOutcome";
 import { listenCombatEvents } from "./combat/combatEvents";
-import { intentBadge, intentTooltipLines } from "./combat/intentText";
+import { intentBadge } from "./combat/intentText";
+import { unitInfoBody } from "./combat/unitInfo";
 import { skillTooltipText } from "./combat/SkillTooltip";
 import { TurnOrderBar } from "./combat/TurnOrderBar";
-import { UnitView, type Highlight } from "./combat/UnitView";
+import { UnitView, setBossLine, type Highlight } from "./combat/UnitView";
 import { combatTrack, playJingle, playMusic } from "./music";
 import { session } from "./session";
 import { Tooltip } from "./Tooltip";
@@ -82,6 +83,7 @@ export class CombatScene extends Phaser.Scene {
     this.tooltip = new Tooltip(this);
 
     this.names = unitNames([...setup.heroes, ...setup.enemies]);
+    setBossLine((setup.enemies[0]?.data as MonsterData | undefined)?.tier === "boss");
     setup.heroes.forEach((u, i) => this.addView(u, i));
     setup.enemies.forEach((u, i) => this.addView(u, i));
     this.listen();
@@ -210,11 +212,7 @@ export class CombatScene extends Phaser.Scene {
     this.updateHighlights(unit);
     // Description et intention du monstre survolé, en haut de l'écran sous la barre d'ordre des tours.
     const view = unit ? this.views.get(unit.uid) : undefined;
-    const intent = unit?.side === "enemy" ? this.cm.intents().find((i) => i.unitId === unit.uid) : undefined;
-    const body = [
-      unit?.side === "enemy" ? (unit.data as MonsterData).description ?? "" : "",
-      intent ? intentTooltipLines(session.db, intent, (uid) => this.name(uid)).join("\n") : "",
-    ].filter((l) => l !== "").join("\n\n");
+    const body = unit ? unitInfoBody(session.db, this.cm, unit, (uid) => this.name(uid)) : "";
     if (body && view) this.tooltip.show({ title: this.name(unit!.uid), body, warning: null }, view.x - 118, 42, 0, 0);
     else this.tooltip.hide();
   }

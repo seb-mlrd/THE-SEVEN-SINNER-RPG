@@ -5,21 +5,35 @@ import { t } from "../core/i18n";
 import { milestoneProgress } from "../core/milestones";
 import type { LevelUp } from "../core/progression";
 import type { HallBonus } from "../core/types";
+import type { ReportSection } from "./ReportDialog";
+import { COLORS } from "./ui";
 
 export function bonusText(b: HallBonus): string {
-  return b.type === "shopOffers" ? t("milestone.bonus.shopOffers", { amount: b.amount }) : t(`milestone.bonus.${b.type}`, { percent: b.percent });
+  if (b.type === "shopOffers") return t(b.amount === 1 ? "milestone.bonus.shopOffer" : "milestone.bonus.shopOffers", { amount: b.amount });
+  return t(`milestone.bonus.${b.type}`, { percent: b.percent });
 }
 
-/** Compte rendu de fin de donjon ou de défaite : niveaux gagnés, jalons atteints. */
-export function progressLines(db: Db, state: GameState, levelUps: readonly LevelUp[], milestones: readonly string[]): string[] {
-  const lines = levelUps
-    .filter((l) => l.levels > 0)
-    .map((l) => t("progress.levelUp", { name: findHero(state, l.heroUid).firstName, level: l.level }));
-  for (const id of milestones) {
-    const m = db.milestones.find((x) => x.id === id)!;
-    lines.push(t("progress.milestone", { name: m.name, bonus: bonusText(m.reward) }));
+/** Sections du compte rendu de fin de donjon ou de défaite : niveaux gagnés (regroupés par niveau), jalons atteints. */
+export function progressSections(db: Db, state: GameState, levelUps: readonly LevelUp[], milestones: readonly string[]): ReportSection[] {
+  const byLevel = new Map<number, string[]>();
+  for (const l of levelUps.filter((x) => x.levels > 0)) {
+    byLevel.set(l.level, [...(byLevel.get(l.level) ?? []), findHero(state, l.heroUid).firstName]);
   }
-  return lines;
+  const levels = [...byLevel].sort(([a], [b]) => b - a).map(([level, names]) => t("progress.levelUp", { names: joinNames(names), level }));
+  if (levels.length > 0) levels.push(t("progress.levelUpHint"));
+  const reached = milestones.map((id) => {
+    const m = db.milestones.find((x) => x.id === id)!;
+    return t("progress.milestone", { name: m.name, bonus: bonusText(m.reward) });
+  });
+  return [
+    { heading: t("report.progress"), color: COLORS.heal, lines: levels },
+    { heading: t("report.milestones"), color: COLORS.magic, lines: reached },
+  ];
+}
+
+/** « Aldric, Corvin et Séverine ». */
+function joinNames(names: readonly string[]): string {
+  return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} ${t("report.and")} ${names[names.length - 1]}`;
 }
 
 /** Liste des jalons pour le hall : atteints ou non, avec leur avancement. */

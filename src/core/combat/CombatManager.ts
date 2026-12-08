@@ -75,6 +75,13 @@ export class CombatManager implements Lines {
         if (effects) applyEffects(effects, hero, hero, this.ctx);
       }
     }
+    // Règles de boss posées d'entrée (la Torpeur ralentit toute l'équipe).
+    for (const enemy of this.enemies) {
+      const rule = (enemy.data as Partial<MonsterData>).onCombatStart;
+      if (!rule) continue;
+      const targets = rule.target === "self" ? [enemy] : rule.target === "allies" ? this.enemies : this.heroes;
+      for (const target of [...targets]) applyEffects(rule.effects, enemy, target, this.ctx);
+    }
     this.phase = "ROUND_START";
     this.advance();
   }
@@ -184,6 +191,8 @@ export class CombatManager implements Lines {
     switch (action.type) {
       case "pass":
         bus.emit("action_used", { unitId: unit.uid, kind: "pass", targetIds: [] });
+        // Un statut peut récompenser le repos (Torpeur → Éveil).
+        for (const s of [...unit.combat.statuses]) applyEffects(this.ctx.db.status(s.dataId).onPass ?? [], unit, unit, this.ctx);
         break;
       case "skill": {
         const skill = this.ctx.db.skill(action.skillId);

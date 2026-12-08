@@ -5,10 +5,11 @@ import { t } from "../../core/i18n";
 import { combatRewards, failRun, storeCombatResult } from "../../core/run";
 import type { MonsterData } from "../../core/types";
 import { corruptionLines } from "../corruptionText";
-import type { HallReport } from "../HallScene";
-import { progressLines } from "../progressText";
+import type { HallReport, ReportSection } from "../ReportDialog";
+import { progressSections } from "../progressText";
 import type { RoomSceneData } from "../RoomScene";
 import { session } from "../session";
+import { COLORS } from "../ui";
 
 /** Noms affichés : « Gobelin thésauriseur 1 », « Gobelin thésauriseur 2 » quand plusieurs unités portent le même nom. */
 export function unitNames(units: readonly Character[]): Map<string, string> {
@@ -43,8 +44,10 @@ export function endCombat(cm: CombatManager, nodeId: string, heroes: readonly Ch
   }
   const defeat = failRun(db, state);
   session.save();
-  const lines = [t("hall.defeat.text"), ...corruptionLines(db, state, corruption)];
-  if (defeat.goldKept > 0) lines.push(t("hall.defeatGold", { gold: defeat.goldKept }));
-  lines.push(...progressLines(db, state, defeat.levelUps, defeat.milestones));
-  return { scene: "HallScene", data: { report: { title: t("hall.defeat.title"), lines } } };
+  const sections: ReportSection[] = [
+    { heading: t("report.corruption"), color: COLORS.blood, lines: corruptionLines(db, state, corruption) },
+    { heading: t("report.loot"), color: COLORS.gold, lines: defeat.goldKept > 0 ? [t("hall.defeatGold", { gold: defeat.goldKept })] : [] },
+    ...progressSections(db, state, defeat.levelUps, defeat.milestones),
+  ];
+  return { scene: "HallScene", data: { report: { title: t("hall.defeat.title"), intro: t("hall.defeat.text"), sections } } };
 }

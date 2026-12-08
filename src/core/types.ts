@@ -90,6 +90,9 @@ export interface StatusEffectData {   // la définition, dans statuses.json
   stackable: boolean;
   maxStacks?: number;
   harmful: boolean;          // true = retiré par "cleanse"
+  permanent?: boolean;       // ne s'écoule pas et ne se retire pas (règle de boss) ; dure tout le combat
+  onPass?: Effect[];         // appliqués à son porteur quand il passe son tour (Torpeur : l'Éveil)
+  description?: string;      // explication affichée au survol de l'unité qui le porte
 }
 
 export interface StatusEffect {       // l'instance, posée sur un personnage
@@ -159,6 +162,7 @@ export interface MonsterData { // dans monsters.json
   gold?: { min: number; max: number };
   onTurnStart?: Effect[];    // effets appliqués au début de chacun de ses tours (mécaniques de boss)
   onHpBelow?: { percent: number; effects: Effect[] }; // une seule fois, quand ses PV passent sous ce % (sur lui-même)
+  onCombatStart?: { target: "self" | "allies" | "foes"; effects: Effect[] }; // au début du combat (règle de boss : la Torpeur ralentit les héros)
   immovable?: boolean;       // ne peut être ni poussé ni tiré (boss)
 }
 

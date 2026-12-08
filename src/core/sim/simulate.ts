@@ -209,13 +209,23 @@ function leastCorrupted(state: GameState): string {
   return standing.sort((a, b) => corruptionOf(state, a) - corruptionOf(state, b))[0];
 }
 
-/** Un tour : potion si un héros est en danger, sinon l'IA. */
+/** Un tour : potion si un héros est en danger, repos s'il est récompensé, sinon l'IA. */
 function playTurn(cm: CombatManager): void {
   if (cm.isPlayerTurn()) {
     const potion = potionAction(cm);
     if (potion && cm.act(potion).ok) return;
+    if (restIsRewarded(cm) && cm.act({ type: "pass" }).ok) return;
   }
   cm.playAiTurn();
+}
+
+/** Passer rapporte un statut (Torpeur → Éveil) que le héros actif n'a pas déjà : le joueur le ferait. */
+function restIsRewarded(cm: CombatManager): boolean {
+  const unit = cm.active;
+  if (!unit) return false;
+  const has = new Set(unit.combat.statuses.map((s) => s.dataId));
+  return unit.combat.statuses.some((s) => (cm.ctx.db.status(s.dataId).onPass ?? [])
+    .some((e) => e.type === "applyStatus" && !has.has(e.statusId)));
 }
 
 function potionAction(cm: CombatManager): CombatAction | null {

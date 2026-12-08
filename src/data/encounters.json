@@ -3,5 +3,9 @@
   {"id": "la_saisie", "sin": "avarice", "enemyIds": ["gobelin_thesauriseur", "gobelin_thesauriseur", "huissier_spectral", "huissier_spectral"]},
   {"id": "la_collecte", "sin": "avarice", "enemyIds": ["gobelin_thesauriseur", "gobelin_thesauriseur", "preteur_gages", "percepteur_os"]},
   {"id": "le_tresor_garde", "sin": "avarice", "enemyIds": ["mimique", "preteur_gages", "huissier_spectral"]},
-  {"id": "l_embuscade_doree", "sin": "avarice", "enemyIds": ["mimique", "gobelin_thesauriseur", "percepteur_os", "percepteur_os"]}
+  {"id": "l_embuscade_doree", "sin": "avarice", "enemyIds": ["mimique", "gobelin_thesauriseur", "percepteur_os", "percepteur_os"]},
+  {"id": "le_dortoir", "sin": "paresse", "enemyIds": ["somnambule", "somnambule", "frere_berceur", "fileuse_de_brume"]},
+  {"id": "la_veillee", "sin": "paresse", "enemyIds": ["limace_de_suie", "frere_berceur", "fileuse_de_brume", "fileuse_de_brume"]},
+  {"id": "le_tombeau_ouvert", "sin": "paresse", "enemyIds": ["gisant_eveille", "somnambule", "frere_berceur"]},
+  {"id": "la_cheminee_froide", "sin": "paresse", "enemyIds": ["limace_de_suie", "limace_de_suie", "fileuse_de_brume"]}
 ]

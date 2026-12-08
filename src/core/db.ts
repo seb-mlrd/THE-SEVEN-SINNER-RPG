@@ -117,6 +117,7 @@ export function validateData(raw: RawData): string[] {
     if (item.onCombatStart && !item.slot) errors.push(`objet ${item.id} : onCombatStart demande un équipement`);
   }
   for (const skill of raw.skills) checkEffects(`compétence ${skill.id}`, skill.effects);
+  for (const status of raw.statuses) checkEffects(`statut ${status.id}`, status.onPass);
   for (const hero of raw.heroes) {
     for (const s of hero.skills) checkRef(`héros ${hero.id}`, skillIds, s, "compétence");
     if (hero.firstNames.length === 0) errors.push(`héros ${hero.id} : réserve de prénoms vide`);
@@ -136,6 +137,7 @@ export function validateData(raw: RawData): string[] {
     for (const l of m.loot ?? []) checkRef(`monstre ${m.id}`, itemIds, l.itemId, "objet");
     checkEffects(`monstre ${m.id}`, m.onTurnStart);
     checkEffects(`monstre ${m.id}`, m.onHpBelow?.effects);
+    checkEffects(`monstre ${m.id}`, m.onCombatStart?.effects);
     if (m.onHpBelow && (m.onHpBelow.percent <= 0 || m.onHpBelow.percent >= 100)) errors.push(`monstre ${m.id} : onHpBelow.percent hors de ]0, 100[`);
     if (m.sin && !raw.sins.some((sin) => sin.id === m.sin)) errors.push(`monstre ${m.id} : péché inconnu "${m.sin}"`);
     if (m.positions.length === 0 || m.positions.some((p) => p < 1 || p > 4)) errors.push(`monstre ${m.id} : positions invalides`);

@@ -24,10 +24,11 @@ export function addStatus(target: Character, data: StatusEffectData, turns: numb
   ctx.bus.emit("status_applied", { sourceId, targetId: target.uid, statusId: data.id, stacks: applied.stacks, turnsLeft: applied.turnsLeft });
 }
 
-/** Retire les statuts néfastes. */
+/** Retire les statuts néfastes, sauf les permanents (règles de boss). */
 export function cleanse(target: Character, ctx: EffectContext): void {
-  const removed = target.combat.statuses.filter((s) => ctx.db.status(s.dataId).harmful);
-  target.combat.statuses = target.combat.statuses.filter((s) => !ctx.db.status(s.dataId).harmful);
+  const removable = (s: { dataId: string }) => { const d = ctx.db.status(s.dataId); return d.harmful && !d.permanent; };
+  const removed = target.combat.statuses.filter(removable);
+  target.combat.statuses = target.combat.statuses.filter((s) => !removable(s));
   for (const s of removed) ctx.bus.emit("status_removed", { targetId: target.uid, statusId: s.dataId });
 }
 
@@ -59,7 +60,7 @@ export function tickStatuses(unit: Character, ctx: EffectContext): { skipTurn: b
       unit.combat.hp += healed;
       ctx.bus.emit("heal", { sourceId: s.sourceId, targetId: unit.uid, amount: healed, statusId: s.dataId });
     }
-    s.turnsLeft--;
+    if (!data.permanent) s.turnsLeft--;
   }
   const expired = unit.combat.statuses.filter((s) => s.turnsLeft <= 0);
   unit.combat.statuses = unit.combat.statuses.filter((s) => s.turnsLeft > 0);

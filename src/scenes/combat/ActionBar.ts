@@ -73,7 +73,7 @@ export function buildActionBar(o: ActionBarOptions): Button[] {
   buttons.push(
     new Button(scene, 10, y, BTN_W, 22, t(inItems ? "combat.back" : "combat.items"), inItems ? back : () => o.select({ kind: "items" })).setEnabled(hasItems || inItems).setSelected(inItems),
     new Button(scene, 10 + COL, y, BTN_W, 22, t(inSwap ? "combat.back" : "combat.swap"), inSwap ? back : () => o.select({ kind: "swap" })).setEnabled(canSwap || inSwap).setSelected(inSwap),
-    new Button(scene, 10 + 2 * COL, y, BTN_W, 22, t("combat.pass"), () => o.play({ type: "pass" })),
+    new Button(scene, 10 + 2 * COL, y, BTN_W, 22, t(passRewarded(active) ? "combat.passRewarded" : "combat.pass"), () => o.play({ type: "pass" })),
   );
 
   if (inItems) {
@@ -93,4 +93,9 @@ export function buildActionBar(o: ActionBarOptions): Button[] {
     });
   }
   return buttons;
+}
+
+/** Un statut du héros récompense le repos (Torpeur → Éveil) : le bouton Passer l'annonce. */
+function passRewarded(unit: Character): boolean {
+  return unit.combat.statuses.some((s) => (session.db.status(s.dataId).onPass?.length ?? 0) > 0);
 }

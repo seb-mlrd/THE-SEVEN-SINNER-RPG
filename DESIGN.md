@@ -214,6 +214,25 @@ Les donjons d'un péché ne tirent que les monstres de ce péché. Tant qu'un p�
 
 Le Prêteur sur gages et l'Huissier spectral (phase 14) donnent une vraie question de cible : le soigneur derrière le Gobelin, ou l'Huissier à l'arrière qui affaiblit. Chaque autre péché aura aussi son monstre de soutien et son monstre de l'arrière.
 
+### La Paresse (donjons 4 à 6) — phase 14 [À confirmer]
+
+**La Torpeur** (boss du donjon 6) :
+- Dès le début du combat, toute l'équipe reçoit le statut **Torpeur** : −30 % de vitesse, **permanent**. Il ne s'écoule pas, et la purification ne le retire pas : c'est la règle du combat.
+- **Passer son tour** sous Torpeur donne l'**Éveil** : +50 % d'AD et d'AP, +100 % de vitesse pendant 2 tours, et +10 de mana. Le bouton « Passer » devient « Passer (Éveil) ». Le joueur choisit donc entre agir tout de suite, ralenti, ou perdre un tour pour frapper fort deux fois.
+- Compétences : Écrasement lent (physique, positions 1-2), Bâillement (magique sur toute l'équipe, peut engourdir, 5 de Corruption), Berceuse funèbre (magique sur une cible, peut étourdir).
+- Sous 50 % de PV, elle **se rendort à moitié** : Régénération et Rempart sur elle-même. Il faut alors la finir vite.
+- Briques génériques ajoutées : `permanent` et `onPass` sur les statuts ; `onCombatStart` sur les monstres (cible : lui-même, ses alliés ou l'équipe adverse).
+
+| Monstre | Rôle | Positions | Profil |
+|---|---|---|---|
+| Somnambule | Corps à corps | 1–2 | Lent, assez solide ; Étreinte molle, Affaissement qui peut engourdir (−40 % de vitesse). |
+| Limace de suie | Corps à corps | 1–2 | Très lente, bonne défense ; Bave de suie (poison), Reptation (engourdit souvent). |
+| Frère berceur | Soutien | 2–3 | Berceuse (Régénération sur un allié), Couverture (Rempart) ; coup de cierge faible. |
+| Fileuse de brume | Arrière, statuts | 3–4 | Brume soporifique (engourdit le premier rang), Fil de sommeil (peut étourdir n'importe qui) ; griffe faible si on la pousse devant. |
+| Gisant éveillé | Tank (rencontre « élite ») | 1 | Statue de marbre : gros PV, grosse défense, vitesse 1 ; Poing de pierre, Pesanteur (zone, engourdit). |
+
+Tentations : le lit de plumes, la cloche muette, le sablier arrêté (se reposer soigne, mais corrompt). Vices : Indolent, Somnolent, Apathique. Objets maudits : Linceul du dormeur, Oreiller de plomb (tirés dans le sablier).
+
 ## 9. Hall
 
 - Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
@@ -405,3 +424,7 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Bestiaire** (hall) : un monstre y est inscrit dès qu'un combat contre lui **commence** (même perdu ou abandonné), y compris quand il est appelé en renfort. Les 7 péchés restent affichés, même sans monstre vu. Les statistiques montrées sont celles du premier donjon. Les sauvegardes antérieures partent d'un bestiaire vide.
 
 - [ ] **Menu** (hall et carte) : Bestiaire, Jalons, volume de la musique et des effets (10 crans chacun), Écran titre (la partie est sauvegardée avant ; « Continuer » la reprend). Les volumes sont une préférence de l'appareil, gardée hors de la sauvegarde de partie. Au hall, la barre du bas ne garde que Colporteur et Partir.
+
+- [ ] **Équilibrage de la Paresse** (`npm run sim -- --dungeons 6 --seeds 200`). Le simulateur passe désormais son tour quand cela rapporte un statut que le héros n'a pas (l'Éveil). Résultats, équipe de départ / équipe à 4 : donjons 4 et 5 à 93-94 %, la Torpeur à 77-78 %. Le Thésaurier reste à 81-88 %. Le simulateur ne rejoue pas après une défaite : la part de campagnes complètes (53-60 %) sous-estime donc le joueur, qui garde son niveau et ses jalons.
+
+- [ ] **Carte du gouffre** (menu, hall et carte) : les 7 péchés en colonnes, leurs 3 donjons descendant vers leur boss, puis le Manoir. Donjons purgés, prochain donjon (qui pulse), à venir. Un péché pas encore atteint garde ses secrets : nom de son boss en « ??? », donjons sans nom ni description. La porte du Manoir s'ouvre quand les 21 donjons sont finis (le Manoir lui-même reste à concevoir).

@@ -15,6 +15,7 @@ import { STAT_KEYS } from "../core/stats";
 import { viceLines } from "./corruptionText";
 import { Dialog } from "./Dialog";
 import { GameMenu } from "./GameMenu";
+import { showReport, type HallReport } from "./ReportDialog";
 import { heroComparison, itemTooltipText } from "./ItemTooltip";
 import { dungeonLore, dungeonTitle, sinDefinite } from "./lore";
 import { playMusic } from "./music";
@@ -22,11 +23,6 @@ import { session } from "./session";
 import { Tooltip } from "./Tooltip";
 import { Button, COLORS, W, goTo, panel, text } from "./ui";
 
-/** Compte rendu affiché en arrivant au hall (fin de donjon, défaite). */
-export interface HallReport {
-  title: string;
-  lines: string[];
-}
 
 interface HallData {
   selected?: string;
@@ -70,7 +66,7 @@ export class HallScene extends Phaser.Scene {
     this.drawActions(selected);
 
     if (!state.hallIntroSeen) this.showIntro();
-    else if (data.report) new Dialog(this, { title: data.report.title, body: data.report.lines.join("\n\n"), buttons: [{ label: t("hall.continue"), onClick: () => {} }] });
+    else if (data.report) showReport(this, data.report, t("hall.continue"));
   }
 
   /** Titre, route du péché, or et menu. */
