@@ -463,5 +463,20 @@
   "status.short.colere_montante": "COL",
   "monster.boss_colere.intro": "Une silhouette massive se retourne, couverte de cicatrices fraîches.\n« Encore une insulte. ENCORE UNE. »\nChaque coup qu'il reçoit l'enrage : frappez fort, mais rarement.",
   "monster.boss_colere.threshold": "Le Furieux rugit à s'en briser la voix. Ses yeux ne voient plus que du rouge.",
-  "monster.boss_colere.death": "« Je... n'ai pas... fini... »\nIl tombe les poings encore serrés. Le brasier, autour de lui, s'éteint d'un coup."
+  "monster.boss_colere.death": "« Je... n'ai pas... fini... »\nIl tombe les poings encore serrés. Le brasier, autour de lui, s'éteint d'un coup.",
+  "dungeon.envie.1.name": "Les Jardins d'à côté",
+  "dungeon.envie.1.intro": "Derrière chaque mur, un jardin plus beau que le vôtre. On ne voit jamais les jardiniers ; on les entend rire.",
+  "dungeon.envie.2.name": "La Galerie des Visages",
+  "dungeon.envie.2.intro": "Des portraits partout, et pas un seul n'a gardé son propre visage. Certains ont pris le vôtre.",
+  "dungeon.envie.3.name": "La Chambre aux Reflets",
+  "dungeon.envie.3.intro": "Un seul miroir, immense. Il ne vous montre pas tels que vous êtes, mais tels qu'il voudrait être.",
+  "status.short.jalousie": "JAL",
+  "status.short.reflet": "REF",
+  "monster.boss_envie.intro": "Le miroir frémit, et votre reflet s'avance sans vous.\n« Tout ce que vous avez, je le veux. Tout ce que vous faites, je le refais. »\nIl prend vos bienfaits à chaque round, et vous rend ce que vous lui lancez.",
+  "monster.boss_envie.threshold": "Le Miroir se fend de part en part. Dans chaque éclat, un visage hurle.",
+  "monster.boss_envie.death": "« Je voulais... seulement... être vous... »\nLe Miroir éclate. Dans les débris, aucun reflet : il n'y avait jamais eu personne derrière.",
+  "tooltip.copyBuffs": "Prend les bienfaits de la cible",
+  "tooltip.mimic": "Rejoue la dernière compétence reçue",
+  "log.buffCopied": "{name} prend {status} à {target}",
+  "log.mimicked": "{name} vous rend {skill}"
 }

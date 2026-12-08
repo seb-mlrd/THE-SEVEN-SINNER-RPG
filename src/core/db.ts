@@ -102,6 +102,7 @@ export function validateData(raw: RawData): string[] {
   const checkEffects = (where: string, effects: Effect[] | undefined): void => {
     for (const e of effects ?? []) {
       if (e.type === "devourItem") checkEffects(where, e.onDevour);
+      if (e.type === "mimic") checkEffects(where, e.otherwise);
       if (e.type === "applyStatus" && !statusIds.has(e.statusId)) errors.push(`${where} : statut inconnu "${e.statusId}"`);
       if (e.type === "summon" && !raw.monsters.some((m) => m.id === e.monsterId)) errors.push(`${where} : monstre appelé inconnu "${e.monsterId}"`);
     }

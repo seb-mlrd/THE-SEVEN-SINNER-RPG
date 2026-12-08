@@ -133,6 +133,11 @@ export function listenCombatEvents(bus: EventBus, host: CombatEventHost): void {
   });
   onImpact("heal_siphoned", (e) => log.push(t("log.siphoned", { name: name(e.toId), target: name(e.fromId), amount: e.amount })));
   onImpact("riposte", (e) => log.push(t("log.riposte", { name: name(e.unitId), target: name(e.targetId) })));
+  onImpact("buff_copied", (e) => log.push(t("log.buffCopied", { name: name(e.unitId), target: name(e.fromId), status: db.status(e.statusId).name })));
+  onImpact("skill_mimicked", (e) => {
+    view(e.unitId)?.floatText(db.skill(e.skillId).name, COLORS.statusDamage);
+    log.push(t("log.mimicked", { name: name(e.unitId), skill: db.skill(e.skillId).name }));
+  });
   onImpact("items_returned", () => log.push(t("log.returned")));
   onImpact("unit_displaced", (e) => log.push(t(e.to > e.from ? "log.pushed" : "log.pulled", { target: name(e.targetId), to: e.to })));
   onImpact("displace_resisted", (e) => log.push(t("log.immovable", { target: name(e.targetId) })));

@@ -19,5 +19,9 @@
   {"id": "la_meute", "sin": "colere", "enemyIds": ["molosse_enrage", "molosse_enrage", "incendiaire"]},
   {"id": "les_fanatiques", "sin": "colere", "enemyIds": ["ecorche_furieux", "ecorche_furieux", "pretre_de_la_rage", "incendiaire"]},
   {"id": "la_forge", "sin": "colere", "enemyIds": ["colosse_de_braise", "molosse_enrage", "pretre_de_la_rage"]},
-  {"id": "l_emeute", "sin": "colere", "enemyIds": ["ecorche_furieux", "molosse_enrage", "incendiaire", "incendiaire"]}
+  {"id": "l_emeute", "sin": "colere", "enemyIds": ["ecorche_furieux", "molosse_enrage", "incendiaire", "incendiaire"]},
+  {"id": "les_jaloux", "sin": "envie", "enemyIds": ["envieux_defigure", "contrefait", "guetteur"]},
+  {"id": "le_voisinage", "sin": "envie", "enemyIds": ["envieux_defigure", "envieux_defigure", "commere", "guetteur"]},
+  {"id": "les_contrefacons", "sin": "envie", "enemyIds": ["contrefait", "contrefait", "commere"]},
+  {"id": "l_aigreur", "sin": "envie", "enemyIds": ["colosse_de_bile", "contrefait", "commere", "guetteur"]}
 ]

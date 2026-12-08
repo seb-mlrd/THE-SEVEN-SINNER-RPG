@@ -1660,13 +1660,289 @@ Side view, everything stays on the same ground line.
 
 ---
 
+# MONSTRES — Thème : Envie (donjons 16 à 18)
+
+Couleur d'accent : **`poisonous dark green`** à la place de l'or terni. Ambiance : jardins derrière des murs trop hauts, fenêtres éclairées vues de dehors, galeries de portraits sans visage, masques de peau, reflets déformés. Les poses sont tordues, penchées vers l'autre, les regards en coin.
+
+## 35. Envieux défiguré — corps à corps, positions 1-2
+
+Il s'est arraché le visage à force de vouloir celui d'un autre. Il griffe pour rendre jaloux (Griffure envieuse : Jalousie) et frappe avec rancœur (Coup amer).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a hunched gaunt man in ragged once-fine clothes stolen from someone else, too large for him,
+his face torn and scratched away by his own nails, long cracked fingernails like claws,
+one bulging jealous eye staring sideways, leaning forward reaching out with one clawed hand.
+Muted desaturated palette: sickly pale skin, dirty greys, faded browns, poisonous dark green accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A hunched faceless man performs a jealous claw swipe.
+He starts leaning forward, one clawed hand reaching out.
+He pulls his arm back, his fingers spread like claws, his jealous eye narrowing,
+then he lunges and rakes his nails across the air in front of him to the left,
+and he pulls back into his hunched stance, staring sideways.
+Keep the exact same character design, proportions, colors and clothing in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A hunched faceless man is struck by a blow from the left.
+He recoils to the right, covering his torn face with both hands,
+then he slowly lowers them and returns to his hunched stance, glaring.
+Keep the exact same character design, proportions, colors and clothing in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 36. Contrefait — corps à corps, positions 1-2
+
+Une copie mal faite d'un homme qui n'existe plus. Il rejoue sur vous la dernière compétence que vous lui avez lancée (Contrefaçon) ; sinon, il frappe dans le dos (Coup en traître : saignement).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a pale humanoid figure that looks like a badly made copy of a man, smooth waxy skin, features slightly misplaced,
+a stitched seam running down the middle of its face, wearing an imitation of a hero's armor made of painted wood and cloth,
+a crude copy of a sword in its hand, an empty polite smile, upright but subtly wrong silhouette.
+Muted desaturated palette: waxy whites, dull greys, faded paint, poisonous dark green accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom : penche la tête d'un côté puis de l'autre, comme s'il observait | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A pale waxy copy of a man performs a mirrored strike.
+He starts standing still, head tilted, watching.
+He slowly raises his crude sword in a stiff, slightly delayed imitation of a hero's stance,
+then he thrusts it forward to the left in one jerky motion,
+and he lowers it and returns to his still, watching pose with an empty smile.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A pale waxy copy of a man is struck by a blow from the left.
+He bends back to the right like soft wax, the seam on his face splitting slightly,
+then he slowly straightens back up, his smile unchanged.
+Keep the exact same character design, proportions, colors and equipment in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 37. Commère — soutien, positions 2-3
+
+Elle sait tout de tout le monde. Elle sème le doute (Murmure perfide : Jalousie) et soigne ses alliés en souriant (Consolation hypocrite) ; coup de canne faible.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a thin old woman in a dark lace shawl and a high-collared mourning dress, a knotted walking cane,
+a sharp hooked nose, narrow knowing eyes, a hand raised to her mouth as if whispering a secret,
+a ring of old keys to other people's houses hanging from her belt, stooped but alert silhouette.
+Muted desaturated palette: faded blacks, dusty greys, yellowed lace, poisonous dark green accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) : murmure | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A thin old woman whispers a poisonous secret.
+She starts stooped, leaning on her cane.
+She leans forward to the left, cups one hand around her mouth and whispers,
+a faint wisp of dark green mist drifting from her lips toward the left,
+then she straightens up with a satisfied smile and returns to her stooped stance.
+Keep the exact same character design, proportions, colors and clothing in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A thin old woman is struck by a blow from the left.
+She totters back to the right, clutching her shawl and her cane, her mouth open in offended outrage,
+then she steadies herself and returns to her stooped stance.
+Keep the exact same character design, proportions, colors and clothing in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 38. Guetteur — à l'arrière, pose des statuts, positions 3-4
+
+Il passe ses nuits à la fenêtre des autres. Il prend vos bienfaits pour lui (Regard d'envie) et empoisonne d'un regard (Œil venimeux).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a tall thin hooded figure carrying a broken window frame on his back like a shrine,
+his face hidden in shadow except for one enormous green-glowing eye, long thin fingers,
+a small brass spyglass hanging around his neck, crouched peering silhouette.
+Muted desaturated palette: dark greys, worn browns, dusty glass, poisonous dark green accents and glow.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Templates → Idle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A hooded watcher casts a venomous stare.
+He starts crouched, peering ahead.
+He slowly raises his head, his single huge eye opening wider and glowing dark green,
+then a beam of sickly green light shoots from his eye toward the left,
+and the glow fades and he lowers his head back into his crouched stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A hooded watcher is struck by a blow from the left.
+He flinches back to the right, shielding his eye with one long hand, the window frame on his back rattling,
+then he slowly peers out again and returns to his crouched stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+## 39. Colosse de bile — corps à corps, tank, position 1
+
+Gonflé de tout ce qu'il n'a jamais eu. Gros PV, très lent (Poing aigre, Crachat de bile : zone, poison).
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a huge bloated brute with sickly greenish-grey skin stretched tight, veins of dark green bile showing through,
+wearing scraps of other people's finery sewn together, a jealous scowl on a small head,
+heavy swollen fists, bile dripping from the corner of his mouth, massive slouching silhouette.
+Muted desaturated palette: sickly greys, dirty yellows, faded stolen fabrics, poisonous dark green accents.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom : respiration lourde, gorge qui se gonfle | [ ] |
+| Attaque | Custom (prompt ci-dessous) | [ ] |
+| Coup reçu | Custom (prompt ci-dessous) | [ ] |
+
+**Attaque :**
+```
+A huge bloated brute spits a gout of bile.
+He starts slouching heavily.
+His throat and cheeks swell up, he leans his head back,
+then he spews a wide spray of dark green bile forward to the left,
+and he wipes his mouth with the back of his fist and returns to his slouching stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+**Coup reçu :**
+```
+A huge bloated brute is struck by a blow from the left.
+His bloated body wobbles, a splash of green bile spatters out to the right,
+then he grunts and settles back into his slouching stance.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, feet stay on the same ground line.
+```
+
+---
+
+# BOSS — Envie
+
+## 40. Le Miroir — Envie (donjon 18)
+
+Taille : la plus grande disponible. Canvas des animations : agrandir au maximum.
+
+Sa règle : au début de chaque round, il prend pour lui les bienfaits que porte l'équipe (Rage, Rempart, Régénération...). Son Reflet rejoue sur un héros la dernière compétence qu'on lui a lancée. Sous 50 % de PV, il entre en rage.
+
+**Prompt du personnage :**
+```
+Same art style as the reference, but a completely different character:
+a tall slender figure made of cracked dark mirror glass, its body reflecting distorted fragments of other people's faces,
+wearing a tattered gown or robe stitched from pieces of stolen clothing, a crown of broken mirror shards,
+long fingers ending in sharp glass points, an empty smooth reflective face with no features of its own,
+hovering slightly above the ground, elegant and unsettling silhouette, embodiment of the sin of Envy.
+Muted desaturated palette: dark silvered glass, cold greys, faded stolen fabrics, dominant poisonous dark green accents and glow.
+Grim, serious, gothic mood inspired by Darkest Dungeon. No bright colors, not cute, not cartoon.
+```
+
+| Animation | Méthode | Statut |
+|---|---|---|
+| Idle | Custom (prompt ci-dessous) | [ ] |
+| Attaque | Custom (prompt ci-dessous) : Éclats | [ ] |
+| **Reflet** (mécanique) | Custom (prompt ci-dessous) — jouée quand il rejoue une compétence | [ ] |
+| Coup reçu | Custom, ou flash vert dans Phaser | [ ] |
+| Mort | Custom (prompt ci-dessous) | [ ] |
+
+**Idle :**
+```
+A tall figure of cracked mirror glass hovers in place,
+the reflections on its body slowly shifting between different faces, its glass fingers twitching,
+its featureless face slowly turning toward the left as if studying someone.
+It does not move from its spot. The motion is slow, eerie and looping smoothly.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, it stays at the same height above the ground.
+```
+
+**Attaque :**
+```
+A tall figure of cracked mirror glass shatters outward.
+It starts hovering still.
+It spreads its arms wide, cracks spreading across its body with a dark green glow,
+then a burst of sharp glass shards flies out from its body toward the left,
+and the cracks slowly close and it returns to its hovering pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, it stays at the same height above the ground.
+```
+
+**Reflet :**
+```
+A tall figure of cracked mirror glass copies an attack.
+It starts hovering still.
+Its featureless face ripples and briefly shows the reflection of a warrior's face,
+its body twists into a mirrored imitation of a hero's attack stance, then it strikes forward to the left with a flash of dark green light,
+and the reflection fades and it returns to its hovering pose.
+Keep the exact same character design, proportions, colors and details in every frame.
+The character faces left the whole time. Side view, it stays at the same height above the ground.
+```
+
+**Mort :**
+```
+A tall figure of cracked mirror glass dies.
+Cracks race across its whole body, the stolen faces in its reflections scream silently,
+it shatters into a cascade of glass shards that fall to the ground,
+leaving only an empty gown and a broken crown lying in the debris, with no reflection in any shard.
+Keep the exact same character design, colors and details while it shatters.
+Side view, everything stays on the same ground line.
+```
+
+---
+
 # À VENIR (après le MVP)
 
-Les 2 autres péchés : leurs monstres thématiques et leurs boss (la Paresse, la Gourmandise, l'Orgueil et la Colère sont faits plus haut). Couleur d'accent à utiliser à la place de l'or terni :
+Le dernier péché : ses monstres thématiques et son boss (la Paresse, la Gourmandise, l'Orgueil, la Colère et l'Envie sont faits plus haut). Couleur d'accent à utiliser à la place de l'or terni :
 
 | Péché | Boss | Couleur d'accent |
 |---|---|---|
-| Envie | Le Miroir | `poisonous dark green` |
 | Luxure | La Charmeresse | `dark rose pink` |
 
 ---
@@ -1682,4 +1958,5 @@ Les 2 autres péchés : leurs monstres thématiques et leurs boss (la Paresse, l
 | 2026-12-08 | Monstres de la Gourmandise, L'Insatiable | — | prompts ajoutés (phase 14) | — |
 | 2026-12-08 | Monstres de l'Orgueil, Le Couronné | — | prompts ajoutés (phase 14) | — |
 | 2026-12-08 | Monstres de la Colère, Le Furieux | — | prompts ajoutés (phase 14) | — |
+| 2026-12-08 | Monstres de l'Envie, Le Miroir | — | prompts ajoutés (phase 14) | — |
 | | | | | |

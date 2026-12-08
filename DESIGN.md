@@ -293,6 +293,27 @@ Tentations : le trône vide, la galerie des portraits, la statue du vainqueur. V
 
 Tentations : l'arène sanglante, la forge des rancœurs, le tambour de guerre. Vices : Irascible, Brutal, Rancunier. Objets maudits : Gantelet de rage, Masque de fureur.
 
+### L'Envie (donjons 16 à 18) — phase 14 [À confirmer]
+
+**Le Miroir** (boss du donjon 18) :
+- **Reflet** (permanent, posé au début du combat, pour l'infobulle) : il rappelle ses deux règles.
+- Au **début de chaque round**, il **prend les bienfaits** que porte l'équipe : chaque statut bénéfique d'un héros qu'il n'a pas déjà, avec sa durée restante et ses piles. Le héros garde le sien. Ni les règles de boss (permanents), ni les provocations, ni les marques.
+- **Reflet** (compétence) : il rejoue sur un héros la **dernière compétence qu'un héros lui a lancée**, avec ses propres stats. S'il n'a encore rien reçu, il frappe de son éclat (dégâts magiques).
+- Le joueur doit donc choisir ses bienfaits (poser Rage ou Rempart juste avant de frapper, pas pour tout le combat), et finir par une compétence faible ou sans danger avant le tour du Miroir.
+- Autres compétences : Éclats (zone, 5 de Corruption), Regard jaloux (peut rendre **Jaloux** : −15 % d'attaque et de puissance).
+- Sous 50 % de PV : Rage (4 tours). Inamovible.
+- Briques génériques ajoutées : effets `copyBuffs` (le lanceur prend les bienfaits de la cible) et `mimic` (rejoue la dernière compétence reçue d'un adversaire, `otherwise` sinon) ; l'état de combat retient `lastSkillTaken`. Le Contrefait et le Guetteur s'en servent aussi.
+
+| Monstre | Rôle | Positions | Profil |
+|---|---|---|---|
+| Envieux défiguré | Corps à corps | 1–2 | Griffure envieuse (Jalousie), Coup amer. |
+| Contrefait | Corps à corps | 1–2 | Contrefaçon (rejoue la dernière compétence reçue), Coup en traître (saignement). |
+| Commère | Soutien | 2–3 | Murmure perfide (Jalousie), Consolation hypocrite (soin) ; coup de canne faible. |
+| Guetteur | Arrière, statuts | 3–4 | Regard d'envie (prend les bienfaits de la cible), Œil venimeux (poison). |
+| Colosse de bile | Tank | 1 | Gros PV, vitesse 2 ; Poing aigre, Crachat de bile (zone, poison). |
+
+Tentations : le jardin du voisin, la galerie des visages, la lettre anonyme. Vices : Jaloux, Médisant, Insatisfait. Objets maudits : Bague volée, Visage d'emprunt (tirés dans la galerie des visages).
+
 ## 9. Hall
 
 - Voir et équiper ses héros (glisser-déposer ou clic depuis le coffre du hall).
@@ -496,3 +517,7 @@ Choix faits pendant le MVP (phases 0 à 8) :
 - [ ] **Équilibrage de la Colère** (`npm run sim -- --dungeons 15 --seeds 600`). Les monstres de la Colère ont déjà de fortes stats de base : le renfort par donjon est mis à **0 %** pour ce péché (`monsterStatsBySin` : 18, 18, 6, 6, 0) ; le passer de 6 à 0 ne change que de quelques points. Le Furieux a 430 PV. Résultats, équipe de départ / équipe à 4 : donjon 13 à 81-83 %, donjon 14 à 84 %, le Furieux à 79-80 %. Les donjons normaux restent un peu sous la cible de 85 % ; le simulateur n'achète rien et frappe sans tenir compte de la Fureur, un joueur réel fera mieux.
 
 - [ ] **Un coup fait toujours au moins 1 dégât** : la Fureur se déclenche donc à chaque coup qui touche, même très faible. Aucune attaque à 0 dégât n'existe aujourd'hui.
+
+- [ ] **Équilibrage de l'Envie** (`npm run sim -- --dungeons 18 --seeds 1200`). Renfort des monstres à 0 % par donjon, comme la Colère (`monsterStatsBySin` : 18, 18, 6, 6, 0, 0). Le Miroir : 440 PV, 13 d'AD et d'AP. Résultats, équipe de départ / équipe à 4 : donjon 16 à 77-80 %, donjon 17 à 83-84 %, donjon 18 (le Miroir) à 77-79 %. La ligne du boss compte tout le donjon : les stats du Miroir y pèsent peu, ses salles normales beaucoup. Le simulateur pose ses bienfaits sans tenir compte du Miroir et lui lance ses plus gros coups : un joueur qui en tient compte fera mieux.
+
+- [ ] **Intention du Reflet** : l'intention annoncée montre la compétence Reflet sans chiffre de dégâts, car la compétence rejouée peut changer avant son tour. À voir si l'on affiche la compétence retenue au moment de l'annonce.

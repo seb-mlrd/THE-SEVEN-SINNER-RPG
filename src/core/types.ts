@@ -51,6 +51,9 @@ export type Effect =
   | { type: "stealItem" }                                                        // vole 1 objet convoité du sac (le plus cher), rendu à la mort du voleur
   | { type: "devourItem"; onDevour?: Effect[] }                                  // avale le consommable le plus cher du sac (perdu) ; onDevour s'applique au dévoreur
   | { type: "summon"; monsterId: string; count: number }                         // appelle des monstres à l'arrière de la ligne (4 unités au plus)
+  | { type: "copyBuffs" }                                                        // le lanceur prend les statuts bénéfiques de la cible qu'il n'a pas déjà (le Miroir)
+  // rejoue sur la cible la dernière compétence qu'un adversaire a lancée sur le lanceur (le Miroir) ; `otherwise` si aucune
+  | { type: "mimic"; otherwise?: Effect[] }
   // Déplacements (DESIGN.md § 7) : push recule la cible de `distance` positions, pull l'avance ; chance : 0 à 1
   | { type: "push"; distance: number; chance?: number }
   | { type: "pull"; distance: number; chance?: number }
@@ -202,6 +205,7 @@ export interface CombatState {
   statuses: StatusEffect[];
   stolenItems: ItemStack[];  // objets volés pendant le combat, rendus à sa mort
   corruption: number;        // Corruption reçue pendant le combat, ajoutée à la jauge du héros à la fin
+  lastSkillTaken?: SkillId;  // dernière compétence d'un adversaire qui l'a visé (le Miroir la rejoue)
 }
 
 // ─── Péchés ──────────────────────────────────────────────────────

@@ -145,6 +145,26 @@ const handlers: { [K in EffectType]: Handler<K> } = {
     }
   }),
 
+  copyBuffs: onLivingTarget(byLivingSource((_effect, source, target, ctx) => {
+    for (const s of [...target.combat.statuses]) {
+      const data = ctx.db.status(s.dataId);
+      // Ni les règles de boss (permanents), ni les provocations ou marques, ni ce qu'il porte déjà.
+      if (data.harmful || data.permanent || data.kind === "taunt" || data.kind === "mark") continue;
+      if (source.combat.statuses.some((x) => x.dataId === s.dataId)) continue;
+      addStatus(source, data, s.turnsLeft, s.power, source.uid, ctx);
+      const copy = source.combat.statuses.find((x) => x.dataId === s.dataId)!;
+      copy.stacks = s.stacks;
+      ctx.bus.emit("buff_copied", { unitId: source.uid, fromId: target.uid, statusId: s.dataId });
+    }
+  })),
+
+  mimic: onLivingTarget(byLivingSource((effect, source, target, ctx) => {
+    const skillId = source.combat.lastSkillTaken;
+    if (!skillId) return applyEffects(effect.otherwise ?? [], source, target, ctx);
+    ctx.bus.emit("skill_mimicked", { unitId: source.uid, skillId, targetId: target.uid });
+    applyEffects(ctx.db.skill(skillId).effects, source, target, ctx);
+  })),
+
   corrupt: (effect, _source, target, ctx) => {
     if (target.side !== "hero" || effect.amount <= 0) return;
     target.combat.corruption += effect.amount;

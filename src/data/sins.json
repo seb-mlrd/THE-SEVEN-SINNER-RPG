@@ -4,6 +4,6 @@
   { "id": "gourmandise", "name": "Gourmandise", "color": "#c46a2b", "bossId": "boss_gourmandise" },
   { "id": "orgueil", "name": "Orgueil", "color": "#6e3f8f", "bossId": "boss_orgueil" },
   { "id": "colere", "name": "Colère", "color": "#9e2a2a", "bossId": "boss_colere" },
-  { "id": "envie", "name": "Envie", "color": "#3f7a4a" },
+  { "id": "envie", "name": "Envie", "color": "#3f7a4a", "bossId": "boss_envie" },
   { "id": "luxure", "name": "Luxure", "color": "#8a3b5c" }
 ]

@@ -198,6 +198,7 @@ export class CombatManager implements Lines {
         unit.combat.mana -= skill.manaCost;
         if (skill.manaCost > 0) bus.emit("mana_changed", { unitId: unit.uid, mana: unit.combat.mana });
         bus.emit("action_used", { unitId: unit.uid, kind: "skill", skillId: skill.id, targetIds: targets.map((t) => t.uid) });
+        for (const t of targets) if (t.side !== unit.side) t.combat.lastSkillTaken = skill.id;
         for (const t of targets) applyEffects(skill.effects, unit, t, this.ctx);
         break;
       }
