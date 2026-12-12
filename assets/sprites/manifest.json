@@ -38,6 +38,16 @@
     "attack": { "file": "monsters/skeleton/attack.png", "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 12, "loop": false, "facing": "left", "footX": 39, "footY": 71 },
     "hit":    { "file": "monsters/skeleton/hit.png",    "frameWidth": 84, "frameHeight": 84, "frames": 9, "fps": 10, "loop": false, "facing": "left", "footX": 39, "footY": 71 }
   },
+  "preteur_gages": {
+    "idle":   { "file": "monsters/pawnbroker/idle.png",   "frameWidth": 88, "frameHeight": 88, "frames": 8, "fps": 8,  "loop": true, "facing": "left", "footX": 40, "footY": 74 },
+    "attack": { "file": "monsters/pawnbroker/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 12, "loop": false, "facing": "left", "impactFrame": 3, "footX": 40, "footY": 74 },
+    "hit":    { "file": "monsters/pawnbroker/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 10, "loop": false, "facing": "left", "footX": 40, "footY": 74 }
+  },
+  "huissier_spectral": {
+    "idle":   { "file": "monsters/spectralusher/idle.png",   "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 8,  "loop": true, "facing": "left", "footX": 44, "footY": 74 },
+    "attack": { "file": "monsters/spectralusher/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 12, "loop": false, "facing": "left", "impactFrame": 6, "footX": 44, "footY": 74 },
+    "hit":    { "file": "monsters/spectralusher/hit.png",    "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 10, "loop": false, "facing": "left", "footX": 44, "footY": 74 }
+  },
   "boss_avarice": {
     "idle":   { "file": "bosses/thesaurier/idle.png",   "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 8,  "loop": true,  "facing": "left", "footX": 45, "footY": 74 },
     "attack": { "file": "bosses/thesaurier/attack.png", "frameWidth": 88, "frameHeight": 88, "frames": 9, "fps": 12, "loop": false, "facing": "left", "footX": 45, "footY": 74 },
